@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ระบบจัดการบัตรตรวจสุขภาพ & สแกนลงทะเบียน (Admin)</title>
+  <title>ระบบจัดการบัตรตรวจสุขภาพ & สแกนลงทะเบียน (Admin v2)</title>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -40,16 +40,18 @@
     .tab-btn.active { background: #0f5132; color: #fff; border-color: #0f5132; }
 
     label { display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-top: 10px; margin-bottom: 4px; }
-    input[type="email"], input[type="password"], input[type="file"], input[type="text"] {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px;
+    input[type="email"], input[type="password"], input[type="file"], input[type="text"], input[type="number"] {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none;
     }
+    input:focus { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12); }
+
     .btn {
       width: 100%; padding: 12px; border: none; border-radius: 12px;
       background: #0f5132; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 12px;
     }
     .btn:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-blue { background: #1d4ed8; }
-    .btn-outline { background: #fff; color: #0f5132; border: 1px solid #0f5132; }
+    .btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
 
     .log-box {
       margin-top: 12px; padding: 12px; border-radius: 10px; background: #f8fafc;
@@ -58,24 +60,43 @@
     .log-ok { background: #ecfdf5; border-color: #86efac; color: #166534; }
     .log-err { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
 
-    /* ส่วนสแกน QR หน้างาน */
     #qr-reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 10px; border: 1px solid #cbd5e1; }
-    .scan-result-card {
-      margin-top: 14px; padding: 16px; border-radius: 14px;
-      background: #f0fdf4; border: 2px solid #16a34a;
+
+    /* Popup Modal กรอกน้ำหนัก ส่วนสูง ความดัน */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 999; padding: 14px;
+    }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 18px;
+      padding: 20px 18px; max-height: 92vh; overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;
     }
     .scan-name { font-size: 19px; font-weight: 800; color: #0f5132; }
-    .scan-meta { font-size: 14px; color: #334155; margin-top: 4px; line-height: 1.5; }
+    .scan-meta { font-size: 13.5px; color: #475569; margin-top: 3px; line-height: 1.45; }
     .prog-tag {
-      display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px;
-      background: #0f5132; color: #fef08a; font-size: 13px; font-weight: 700;
+      display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px;
+      background: #0f5132; color: #fef08a; font-size: 12.5px; font-weight: 700;
     }
     .status-now {
-      display: inline-block; margin-top: 6px; margin-left: 6px; padding: 3px 10px;
-      border-radius: 999px; font-size: 13px; font-weight: 700;
+      display: inline-block; margin-top: 6px; margin-left: 6px; padding: 2px 10px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 700;
     }
     .st-wait { background: #fef3c7; color: #92400e; }
     .st-done { background: #dcfce7; color: #166534; }
+
+    .vital-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;
+    }
+    .vital-grid label { margin-top: 0; }
+    .modal-actions {
+      display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 16px;
+    }
+    .modal-actions .btn { margin-top: 0; }
   </style>
 </head>
 <body>
@@ -110,32 +131,20 @@
       <div id="panelScan" class="card">
         <div class="card-title">📷 สแกน QR Code บนบัตรผู้รับบริการ</div>
         <p style="font-size:13px; color:#475569; margin-bottom:8px;">
-          เมื่อสแกนและกดยืนยัน สถานะบนจอมือถือของผู้รับบริการจะเปลี่ยนเป็น <strong>"ลงทะเบียนสำเร็จ"</strong> แบบ Real-time ทันที
+          เมื่อสแกน QR Code จะมีหน้าต่างเด้งขึ้นให้กรอก <strong>น้ำหนัก ส่วนสูง ความดัน (SBP/DBP)</strong> เพื่อส่งเข้าคิว PAD ในชีท <code>Checkup_2570</code> และเปลี่ยนสถานะบัตรเป็นสีเขียวทันที
         </p>
 
         <button id="btnToggleCam" class="btn btn-blue">เปิดกล้องสแกน QR Code</button>
         <div id="qr-reader" class="hidden"></div>
-
-        <!-- ผลหลังสแกนเจอ -->
-        <div id="scanResultBox" class="scan-result-card hidden">
-          <div class="scan-name" id="srName">-</div>
-          <div class="scan-meta" id="srMeta">-</div>
-          <div>
-            <span class="prog-tag" id="srProg">-</span>
-            <span class="status-now st-wait" id="srStatus">-</span>
-          </div>
-          <button id="btnConfirmCheckin" class="btn" style="margin-top:14px;">✅ ยืนยันลงทะเบียนสำเร็จ</button>
-        </div>
         <div id="scanLog" class="log-box hidden"></div>
       </div>
 
       <!-- แท็บ 2: อัปโหลด CSV จาก Google Sheets ขึ้น Firebase -->
       <div id="panelSync" class="hidden">
-        <!-- 2.1 อัปโหลด Program_Master -->
         <div class="card">
           <div class="card-title">1. อัปโหลดตารางโปรแกรมตรวจ (Program_Master.csv)</div>
           <p style="font-size:12.5px; color:#475569;">
-            ดาวน์โหลดจาก Google Sheets (เมนู ไฟล์ → ดาวน์โหลด → ค่าที่คั่นด้วยจุลภาค .csv) ของชีท <code>Program_Master</code>
+            ดาวน์โหลดจาก Google Sheets ชีท <code>Program_Master</code> (.csv)
           </p>
           <label>เลือกไฟล์ Program_Master (.csv)</label>
           <input type="file" id="fileProgram" accept=".csv" />
@@ -143,11 +152,10 @@
           <div id="logProgram" class="log-box hidden"></div>
         </div>
 
-        <!-- 2.2 อัปโหลด Database_Master -->
         <div class="card">
           <div class="card-title">2. อัปโหลดฐานบุคลากรกลาง (Database_Master.csv)</div>
           <p style="font-size:12.5px; color:#475569;">
-            ดาวน์โหลดจาก Google Sheets ชีท <code>Database_Master</code> ระบบจะแปลงรหัสลับ <code>SHA-256</code> อัตโนมัติ รองรับทั้งคนผูก LINE และไม่ได้ผูก LINE
+            ดาวน์โหลดจาก Google Sheets ชีท <code>Database_Master</code> (.csv)
           </p>
           <label>เลือกไฟล์ Database_Master (.csv)</label>
           <input type="file" id="fileStaff" accept=".csv" />
@@ -158,13 +166,57 @@
     </div>
   </div>
 
+  <!-- หน้าต่างป๊อปอัพกรอกข้อมูลคัดกรอง (น้ำหนัก ส่วนสูง ความดัน) -->
+  <div id="vitalModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="scan-name" id="srName">-</div>
+        <div class="scan-meta" id="srMeta">-</div>
+        <div>
+          <span class="prog-tag" id="srProg">-</span>
+          <span class="status-now st-wait" id="srStatus">-</span>
+        </div>
+      </div>
+
+      <div style="font-size:14px; font-weight:800; color:#0f5132; margin-bottom:8px;">
+        📝 กรอกข้อมูลสัญญาณชีพ (ส่งเข้าคิว PAD)
+      </div>
+
+      <div class="vital-grid">
+        <div>
+          <label for="inWeight">น้ำหนัก (kg) *</label>
+          <input type="number" step="0.1" id="inWeight" placeholder="เช่น 65.5" />
+        </div>
+        <div>
+          <label for="inHeight">ส่วนสูง (cm) *</label>
+          <input type="number" step="0.1" id="inHeight" placeholder="เช่น 168" />
+        </div>
+        <div>
+          <label for="inSbp">ความดันบน (SBP) *</label>
+          <input type="number" id="inSbp" placeholder="เช่น 120" />
+        </div>
+        <div>
+          <label for="inDbp">ความดันล่าง (DBP) *</label>
+          <input type="number" id="inDbp" placeholder="เช่น 80" />
+        </div>
+      </div>
+
+      <div id="modalErr" class="log-box log-err hidden" style="margin-top:10px;"></div>
+
+      <div class="modal-actions">
+        <button id="btnCancelModal" class="btn btn-outline" type="button">ยกเลิก</button>
+        <button id="btnConfirmCheckin" class="btn" type="button">✅ บันทึก & ส่งคิว PAD</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // ======= วาง firebaseConfig ของคุณตรงนี้ (ชุดเดียวกับ card.html) =======
+    // ======= 1. วาง firebaseConfig ของคุณตรงนี้ =======
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyC4VMSr5MhPMTGUc2oABgQBK0D6PUWb7Wg",
@@ -175,8 +227,8 @@
       appId: "1:232410617494:web:1b05681f16e87b029714b7"
     };
       
-    // (ตัวเลือกเสริม) ใส่ลิงก์ GAS Web App ถ้าต้องการให้ส่งคิวเข้าชีท Checkup_2570 เพื่อส่งต่อ PAD อัตโนมัติ
-    const GAS_CHECKIN_WEBHOOK = "";
+    // ======= 2. วางลิงก์ GAS Web App (จากชีท Checkup_2570) ตรงนี้ =======
+    const GAS_CHECKIN_WEBHOOK = "https://script.google.com/macros/s/AKfycbyQglzYtAQeH9J9IIsLiAyqmaeVJc3NZ5rO4ltZANZO17FGelTeLM3BSfQy9CMO3oPN/exec";
     // =========================================================================
 
     const app = initializeApp(firebaseConfig);
@@ -198,7 +250,6 @@
     function cleanDigits(v) { return String(v || "").replace(/[^0-9]/g, "").trim(); }
     function cleanStr(v) { return String(v || "").trim(); }
 
-    // Auth state
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById("loginBox").classList.add("hidden");
@@ -225,7 +276,6 @@
     };
     document.getElementById("btnLogout").onclick = () => signOut(auth);
 
-    // สลับแท็บ
     document.getElementById("tabScan").onclick = () => {
       document.getElementById("tabScan").classList.add("active");
       document.getElementById("tabSync").classList.remove("active");
@@ -262,7 +312,6 @@
       btn.disabled = true;
       log.className = "log-box";
       log.textContent = "กำลังอัปโหลด Program_Master...";
-
       try {
         const batch = writeBatch(db);
         let count = 0;
@@ -315,11 +364,9 @@
       btn.disabled = true;
       log.className = "log-box";
       log.textContent = "กำลังเข้ารหัสและเตรียมอัปโหลด...";
-
       try {
         const ops = [];
         let staffCount = 0, lineLinkCount = 0;
-
         for (const r of staffRows) {
           const cid = cleanDigits(r.ID_Card);
           const dob = cleanDigits(r.DOB);
@@ -345,11 +392,7 @@
 
           if (lineId) {
             const lineLookupId = await sha256(`${lineId}|${dob}`);
-            ops.push({
-              col: "card_lookup_line",
-              id: lineLookupId,
-              data: { cardDocId }
-            });
+            ops.push({ col: "card_lookup_line", id: lineLookupId, data: { cardDocId } });
             lineLinkCount++;
           }
         }
@@ -357,13 +400,10 @@
         const CHUNK = 400;
         for (let i = 0; i < ops.length; i += CHUNK) {
           const batch = writeBatch(db);
-          ops.slice(i, i + CHUNK).forEach(op => {
-            batch.set(doc(db, op.col, op.id), op.data, { merge: true });
-          });
+          ops.slice(i, i + CHUNK).forEach(op => batch.set(doc(db, op.col, op.id), op.data, { merge: true }));
           await batch.commit();
           log.textContent = `กำลังอัปโหลด... ${Math.min(i + CHUNK, ops.length)} / ${ops.length} รายการ`;
         }
-
         log.className = "log-box log-ok";
         log.textContent = `✅ อัปโหลดสำเร็จ!\n- ข้อมูลบัตรบุคลากร: ${staffCount} คน\n- ผูกบัญชี LINE อัตโนมัติ: ${lineLinkCount} คน`;
       } catch (e) {
@@ -374,7 +414,7 @@
       }
     };
 
-    // ================= 3. สแกน QR Code ลงทะเบียนหน้างาน =================
+    // ================= 3. สแกน QR Code -> เด้ง Popup กรอกสัญญาณชีพ =================
     async function stopCamera() {
       if (html5QrCode && cameraRunning) {
         await html5QrCode.stop();
@@ -385,10 +425,7 @@
     }
 
     document.getElementById("btnToggleCam").onclick = async () => {
-      if (cameraRunning) {
-        await stopCamera();
-        return;
-      }
+      if (cameraRunning) { await stopCamera(); return; }
       const readerEl = document.getElementById("qr-reader");
       readerEl.classList.remove("hidden");
       document.getElementById("btnToggleCam").textContent = "ปิดกล้อง";
@@ -413,10 +450,7 @@
 
     async function loadScannedCard(docId) {
       const log = document.getElementById("scanLog");
-      const box = document.getElementById("scanResultBox");
       log.classList.add("hidden");
-      box.classList.add("hidden");
-
       try {
         const snap = await getDoc(doc(db, "checkup_cards", docId));
         if (!snap.exists()) {
@@ -430,21 +464,28 @@
         const u = currentScannedData;
 
         document.getElementById("srName").textContent = u.fullName || "-";
-        document.getElementById("srMeta").innerHTML = `ตำแหน่ง: ${u.position || "-"}<br>หน่วยงาน: ${u.dept || "-"}<br>ประเภท: ${u.staffType || "-"}`;
+        document.getElementById("srMeta").innerHTML = `ID: ${u.idCard || "-"} | ตำแหน่ง: ${u.position || "-"}<br>หน่วยงาน: ${u.dept || "-"}`;
         document.getElementById("srProg").textContent = u.progOcc ? `${u.progMain}/${u.progOcc}` : u.progMain;
 
         const stEl = document.getElementById("srStatus");
-        const btnConfirm = document.getElementById("btnConfirmCheckin");
         if (u.regStatus && u.regStatus.includes("สำเร็จ")) {
           stEl.className = "status-now st-done";
           stEl.textContent = `✅ ลงทะเบียนแล้ว (${u.regTime || ""})`;
-          btnConfirm.textContent = "✅ ลงทะเบียนแล้ว (กดเพื่ออัปเดตเวลาใหม่)";
         } else {
           stEl.className = "status-now st-wait";
           stEl.textContent = "⏳ รอลงทะเบียนหน้างาน";
-          btnConfirm.textContent = "✅ ยืนยันลงทะเบียนสำเร็จ";
         }
-        box.classList.remove("hidden");
+
+        // เติมค่าเดิมถ้าเคยกรอกแล้ว หรือล้างช่องให้พร้อมกรอก
+        document.getElementById("inWeight").value = u.weight || "";
+        document.getElementById("inHeight").value = u.height || "";
+        document.getElementById("inSbp").value = u.sbp || "";
+        document.getElementById("inDbp").value = u.dbp || "";
+        document.getElementById("modalErr").classList.add("hidden");
+
+        // เปิดหน้าต่างป๊อปอัพ
+        document.getElementById("vitalModal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("inWeight").focus(), 100);
       } catch (e) {
         log.className = "log-box log-err";
         log.textContent = "❌ เกิดข้อผิดพลาด: " + e.message;
@@ -452,8 +493,25 @@
       }
     }
 
+    document.getElementById("btnCancelModal").onclick = () => {
+      document.getElementById("vitalModal").classList.add("hidden");
+    };
+
     document.getElementById("btnConfirmCheckin").onclick = async () => {
       if (!currentScannedDocId) return;
+      const weight = document.getElementById("inWeight").value.trim();
+      const height = document.getElementById("inHeight").value.trim();
+      const sbp = document.getElementById("inSbp").value.trim();
+      const dbp = document.getElementById("inDbp").value.trim();
+      const modalErr = document.getElementById("modalErr");
+      modalErr.classList.add("hidden");
+
+      if (!weight || !height || !sbp || !dbp) {
+        modalErr.textContent = "⚠️ กรุณากรอก น้ำหนัก ส่วนสูง และความดัน (SBP/DBP) ให้ครบทุกช่อง";
+        modalErr.classList.remove("hidden");
+        return;
+      }
+
       const btn = document.getElementById("btnConfirmCheckin");
       const log = document.getElementById("scanLog");
       btn.disabled = true;
@@ -463,16 +521,21 @@
         const now = new Date();
         const timeStr = now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + " น.";
 
-        // 1. อัปเดต Firebase -> จอมือถือผู้รับบริการเปลี่ยนเป็นสีเขียว Real-time ทันที
+        // 1. อัปเดต Firebase -> สถานะบนจอมือถือผู้รับบริการเปลี่ยนเป็นสีเขียว Real-time ทันที
         await updateDoc(doc(db, "checkup_cards", currentScannedDocId), {
           regStatus: "ลงทะเบียนสำเร็จ",
           regTime: timeStr,
-          regTimestamp: now.toISOString()
+          regTimestamp: now.toISOString(),
+          weight: weight,
+          height: height,
+          sbp: sbp,
+          dbp: dbp
         });
 
-        // 2. (ถ้าตั้งค่า GAS_CHECKIN_WEBHOOK ไว้) ส่งต่อคิวเข้าชีท Checkup_2570 ให้ PAD ทันที
-        if (GAS_CHECKIN_WEBHOOK) {
-          fetch(GAS_CHECKIN_WEBHOOK, {
+        // 2. ส่งข้อมูลเข้า Google Sheets (Checkup_2570) เพื่อส่งต่อคิวให้ PAD
+        let sheetMsg = "(ยังไม่ได้ใส่ลิงก์ GAS_CHECKIN_WEBHOOK)";
+        if (GAS_CHECKIN_WEBHOOK && !GAS_CHECKIN_WEBHOOK.startsWith("PUT_")) {
+          await fetch(GAS_CHECKIN_WEBHOOK, {
             method: "POST",
             mode: "no-cors",
             body: JSON.stringify({
@@ -480,24 +543,30 @@
               idCard: currentScannedData.idCard,
               fullName: currentScannedData.fullName,
               progMain: currentScannedData.progMain,
-              progOcc: currentScannedData.progOcc,
+              progOcc: currentScannedData.progOcc || "",
+              weight: weight,
+              height: height,
+              sbp: sbp,
+              dbp: dbp,
               regTime: timeStr
             })
-          }).catch(() => {});
+          });
+          sheetMsg = "ส่งเข้าชีท Checkup_2570 (สถานะ: รอคีย์) เรียบร้อยแล้ว";
         }
 
-        document.getElementById("srStatus").className = "status-now st-done";
-        document.getElementById("srStatus").textContent = `✅ ลงทะเบียนสำเร็จ (${timeStr})`;
+        document.getElementById("vitalModal").classList.add("hidden");
         log.className = "log-box log-ok";
-        log.textContent = `✅ บันทึกการลงทะเบียนของ "${currentScannedData.fullName}" เรียบร้อยแล้ว (${timeStr})`;
+        log.textContent =
+          `✅ ลงทะเบียนสำเร็จ: ${currentScannedData.fullName} (${timeStr})\n` +
+          `น้ำหนัก: ${weight} kg | ส่วนสูง: ${height} cm | BP: ${sbp}/${dbp}\n` +
+          `Google Sheets: ${sheetMsg}`;
         log.classList.remove("hidden");
       } catch (e) {
-        log.className = "log-box log-err";
-        log.textContent = "❌ บันทึกไม่สำเร็จ: " + e.message;
-        log.classList.remove("hidden");
+        modalErr.textContent = "❌ บันทึกไม่สำเร็จ: " + e.message;
+        modalErr.classList.remove("hidden");
       } finally {
         btn.disabled = false;
-        btn.textContent = "✅ ยืนยันลงทะเบียนสำเร็จ";
+        btn.textContent = "✅ บันทึก & ส่งคิว PAD";
       }
     };
   </script>
