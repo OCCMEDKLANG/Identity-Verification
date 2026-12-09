@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ระบบจัดการบัตรตรวจสุขภาพ & สแกนลงทะเบียน (Admin)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; margin: 0; padding: 0; }
+    body { background: #eef4f0; color: #0f172a; padding: 16px 14px 48px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    .hidden { display: none !important; }
+
+    .header {
+      background: linear-gradient(135deg, #0f5132, #157347); color: #fff;
+      padding: 16px 18px; border-radius: 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 6px 18px rgba(15, 81, 50, 0.2);
+    }
+    .header h1 { font-size: 18px; font-weight: 800; }
+    .header p { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+    .btn-logout {
+      background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+
+    .card {
+      background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
+    }
+    .card-title { font-size: 16px; font-weight: 800; color: #0f5132; margin-bottom: 8px; }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 11px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff;
+      color: #334155; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: #0f5132; color: #fff; border-color: #0f5132; }
+
+    label { display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-top: 10px; margin-bottom: 4px; }
+    input[type="email"], input[type="password"], input[type="file"], input[type="text"] {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px;
+    }
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: #0f5132; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 12px;
+    }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-blue { background: #1d4ed8; }
+    .btn-outline { background: #fff; color: #0f5132; border: 1px solid #0f5132; }
+
+    .log-box {
+      margin-top: 12px; padding: 12px; border-radius: 10px; background: #f8fafc;
+      border: 1px solid #e2e8f0; font-size: 13.5px; white-space: pre-line; line-height: 1.5;
+    }
+    .log-ok { background: #ecfdf5; border-color: #86efac; color: #166534; }
+    .log-err { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+    /* ส่วนสแกน QR หน้างาน */
+    #qr-reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 10px; border: 1px solid #cbd5e1; }
+    .scan-result-card {
+      margin-top: 14px; padding: 16px; border-radius: 14px;
+      background: #f0fdf4; border: 2px solid #16a34a;
+    }
+    .scan-name { font-size: 19px; font-weight: 800; color: #0f5132; }
+    .scan-meta { font-size: 14px; color: #334155; margin-top: 4px; line-height: 1.5; }
+    .prog-tag {
+      display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px;
+      background: #0f5132; color: #fef08a; font-size: 13px; font-weight: 700;
+    }
+    .status-now {
+      display: inline-block; margin-top: 6px; margin-left: 6px; padding: 3px 10px;
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .st-wait { background: #fef3c7; color: #92400e; }
+    .st-done { background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>ระบบ Admin บัตรตรวจสุขภาพ รพ.กลาง</h1>
+        <p id="headerSub">อัปโหลดฐานข้อมูล & สแกนลงทะเบียนหน้างาน</p>
+      </div>
+      <button id="btnLogout" class="btn-logout hidden">ออกจากระบบ</button>
+    </div>
+
+    <!-- ส่วนล็อกอิน Admin -->
+    <div id="loginBox" class="card">
+      <div class="card-title">🔐 เข้าสู่ระบบสำหรับเจ้าหน้าที่</div>
+      <label>อีเมล Admin (Firebase Authentication)</label>
+      <input type="email" id="adminEmail" placeholder="admin@checkup.local" />
+      <label>รหัสผ่าน</label>
+      <input type="password" id="adminPass" placeholder="••••••••" />
+      <button id="btnLogin" class="btn">เข้าสู่ระบบ</button>
+      <div id="loginMsg" class="log-box log-err hidden"></div>
+    </div>
+
+    <!-- ส่วนทำงานหลักหลังล็อกอิน -->
+    <div id="mainAdmin" class="hidden">
+      <div class="tabs">
+        <button id="tabScan" class="tab-btn active" type="button">📷 สแกนลงทะเบียนหน้างาน</button>
+        <button id="tabSync" class="tab-btn" type="button">⬆️ อัปโหลด CSV ขึ้น Firebase</button>
+      </div>
+
+      <!-- แท็บ 1: สแกน QR Code ลงทะเบียนหน้างาน -->
+      <div id="panelScan" class="card">
+        <div class="card-title">📷 สแกน QR Code บนบัตรผู้รับบริการ</div>
+        <p style="font-size:13px; color:#475569; margin-bottom:8px;">
+          เมื่อสแกนและกดยืนยัน สถานะบนจอมือถือของผู้รับบริการจะเปลี่ยนเป็น <strong>"ลงทะเบียนสำเร็จ"</strong> แบบ Real-time ทันที
+        </p>
+
+        <button id="btnToggleCam" class="btn btn-blue">เปิดกล้องสแกน QR Code</button>
+        <div id="qr-reader" class="hidden"></div>
+
+        <!-- ผลหลังสแกนเจอ -->
+        <div id="scanResultBox" class="scan-result-card hidden">
+          <div class="scan-name" id="srName">-</div>
+          <div class="scan-meta" id="srMeta">-</div>
+          <div>
+            <span class="prog-tag" id="srProg">-</span>
+            <span class="status-now st-wait" id="srStatus">-</span>
+          </div>
+          <button id="btnConfirmCheckin" class="btn" style="margin-top:14px;">✅ ยืนยันลงทะเบียนสำเร็จ</button>
+        </div>
+        <div id="scanLog" class="log-box hidden"></div>
+      </div>
+
+      <!-- แท็บ 2: อัปโหลด CSV จาก Google Sheets ขึ้น Firebase -->
+      <div id="panelSync" class="hidden">
+        <!-- 2.1 อัปโหลด Program_Master -->
+        <div class="card">
+          <div class="card-title">1. อัปโหลดตารางโปรแกรมตรวจ (Program_Master.csv)</div>
+          <p style="font-size:12.5px; color:#475569;">
+            ดาวน์โหลดจาก Google Sheets (เมนู ไฟล์ → ดาวน์โหลด → ค่าที่คั่นด้วยจุลภาค .csv) ของชีท <code>Program_Master</code>
+          </p>
+          <label>เลือกไฟล์ Program_Master (.csv)</label>
+          <input type="file" id="fileProgram" accept=".csv" />
+          <button id="btnUploadProgram" class="btn" disabled>อัปโหลด Program_Master ขึ้น Firebase</button>
+          <div id="logProgram" class="log-box hidden"></div>
+        </div>
+
+        <!-- 2.2 อัปโหลด Database_Master -->
+        <div class="card">
+          <div class="card-title">2. อัปโหลดฐานบุคลากรกลาง (Database_Master.csv)</div>
+          <p style="font-size:12.5px; color:#475569;">
+            ดาวน์โหลดจาก Google Sheets ชีท <code>Database_Master</code> ระบบจะแปลงรหัสลับ <code>SHA-256</code> อัตโนมัติ รองรับทั้งคนผูก LINE และไม่ได้ผูก LINE
+          </p>
+          <label>เลือกไฟล์ Database_Master (.csv)</label>
+          <input type="file" id="fileStaff" accept=".csv" />
+          <button id="btnUploadStaff" class="btn" disabled>อัปโหลด Database_Master ขึ้น Firebase</button>
+          <div id="logStaff" class="log-box hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // ======= วาง firebaseConfig ของคุณตรงนี้ (ชุดเดียวกับ card.html) =======
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "PUT_YOUR_API_KEY_HERE",
+      authDomain: "PUT_YOUR_AUTH_DOMAIN_HERE",
+      projectId: "PUT_YOUR_PROJECT_ID_HERE",
+      storageBucket: "PUT_YOUR_STORAGE_BUCKET_HERE",
+      messagingSenderId: "PUT_YOUR_MESSAGING_SENDER_ID_HERE",
+      appId: "PUT_YOUR_APP_ID_HERE"
+    };
+
+    // (ตัวเลือกเสริม) ใส่ลิงก์ GAS Web App ถ้าต้องการให้ส่งคิวเข้าชีท Checkup_2570 เพื่อส่งต่อ PAD อัตโนมัติ
+    const GAS_CHECKIN_WEBHOOK = "";
+    // =========================================================================
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let programRows = [];
+    let staffRows = [];
+    let html5QrCode = null;
+    let cameraRunning = false;
+    let currentScannedDocId = "";
+    let currentScannedData = null;
+
+    async function sha256(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    function cleanDigits(v) { return String(v || "").replace(/[^0-9]/g, "").trim(); }
+    function cleanStr(v) { return String(v || "").trim(); }
+
+    // Auth state
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("mainAdmin").classList.remove("hidden");
+        document.getElementById("btnLogout").classList.remove("hidden");
+        document.getElementById("headerSub").textContent = "ผู้ใช้งาน: " + user.email;
+      } else {
+        document.getElementById("loginBox").classList.remove("hidden");
+        document.getElementById("mainAdmin").classList.add("hidden");
+        document.getElementById("btnLogout").classList.add("hidden");
+        document.getElementById("headerSub").textContent = "อัปโหลดฐานข้อมูล & สแกนลงทะเบียนหน้างาน";
+      }
+    });
+
+    document.getElementById("btnLogin").onclick = async () => {
+      const msg = document.getElementById("loginMsg");
+      msg.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
+      } catch (e) {
+        msg.textContent = "เข้าสู่ระบบไม่สำเร็จ: " + e.message;
+        msg.classList.remove("hidden");
+      }
+    };
+    document.getElementById("btnLogout").onclick = () => signOut(auth);
+
+    // สลับแท็บ
+    document.getElementById("tabScan").onclick = () => {
+      document.getElementById("tabScan").classList.add("active");
+      document.getElementById("tabSync").classList.remove("active");
+      document.getElementById("panelScan").classList.remove("hidden");
+      document.getElementById("panelSync").classList.add("hidden");
+    };
+    document.getElementById("tabSync").onclick = () => {
+      document.getElementById("tabSync").classList.add("active");
+      document.getElementById("tabScan").classList.remove("active");
+      document.getElementById("panelSync").classList.remove("hidden");
+      document.getElementById("panelScan").classList.add("hidden");
+      stopCamera();
+    };
+
+    // ================= 1. อัปโหลด Program_Master.csv =================
+    document.getElementById("fileProgram").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      Papa.parse(file, {
+        header: true, skipEmptyLines: true,
+        complete: (res) => {
+          programRows = res.data;
+          const log = document.getElementById("logProgram");
+          log.className = "log-box";
+          log.textContent = `อ่านไฟล์สำเร็จ: พบ ${programRows.length} โปรแกรม`;
+          document.getElementById("btnUploadProgram").disabled = programRows.length === 0;
+        }
+      });
+    });
+
+    document.getElementById("btnUploadProgram").onclick = async () => {
+      const btn = document.getElementById("btnUploadProgram");
+      const log = document.getElementById("logProgram");
+      btn.disabled = true;
+      log.className = "log-box";
+      log.textContent = "กำลังอัปโหลด Program_Master...";
+
+      try {
+        const batch = writeBatch(db);
+        let count = 0;
+        for (const r of programRows) {
+          const code = cleanStr(r.Prog_Code).toUpperCase();
+          if (!code) continue;
+          batch.set(doc(db, "card_programs", code), {
+            progCode: code,
+            ageLabel: cleanStr(r.Age_Label),
+            bloodList: cleanStr(r.Blood_List),
+            urineList: cleanStr(r.Urine_List),
+            ekgList: cleanStr(r.EKG_List),
+            xrayList: cleanStr(r.XRay_List),
+            fastingRequired: cleanStr(r.Fasting_Required),
+            prepSteps: cleanStr(r.Prep_Steps),
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          count++;
+        }
+        await batch.commit();
+        log.className = "log-box log-ok";
+        log.textContent = `✅ อัปโหลด Program_Master สำเร็จ ${count} โปรแกรม!`;
+      } catch (e) {
+        log.className = "log-box log-err";
+        log.textContent = "❌ ผิดพลาด: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    // ================= 2. อัปโหลด Database_Master.csv =================
+    document.getElementById("fileStaff").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      Papa.parse(file, {
+        header: true, skipEmptyLines: true,
+        complete: (res) => {
+          staffRows = res.data;
+          const log = document.getElementById("logStaff");
+          log.className = "log-box";
+          log.textContent = `อ่านไฟล์สำเร็จ: พบรายชื่อทั้งหมด ${staffRows.length} คน`;
+          document.getElementById("btnUploadStaff").disabled = staffRows.length === 0;
+        }
+      });
+    });
+
+    document.getElementById("btnUploadStaff").onclick = async () => {
+      const btn = document.getElementById("btnUploadStaff");
+      const log = document.getElementById("logStaff");
+      btn.disabled = true;
+      log.className = "log-box";
+      log.textContent = "กำลังเข้ารหัสและเตรียมอัปโหลด...";
+
+      try {
+        const ops = [];
+        let staffCount = 0, lineLinkCount = 0;
+
+        for (const r of staffRows) {
+          const cid = cleanDigits(r.ID_Card);
+          const dob = cleanDigits(r.DOB);
+          const lineId = cleanStr(r.LINE_UserID);
+          if (cid.length !== 13 || dob.length !== 8) continue;
+
+          const cardDocId = await sha256(`${cid}|${dob}`);
+          ops.push({
+            col: "checkup_cards",
+            id: cardDocId,
+            data: {
+              idCard: cid,
+              fullName: cleanStr(r.Full_Name),
+              position: cleanStr(r.Position),
+              staffType: cleanStr(r.Staff_Type),
+              dept: cleanStr(r.Department),
+              progMain: cleanStr(r.Prog_Main).toUpperCase() || "G1",
+              progOcc: cleanStr(r.Prog_OCC).toUpperCase(),
+              updatedAt: new Date().toISOString()
+            }
+          });
+          staffCount++;
+
+          if (lineId) {
+            const lineLookupId = await sha256(`${lineId}|${dob}`);
+            ops.push({
+              col: "card_lookup_line",
+              id: lineLookupId,
+              data: { cardDocId }
+            });
+            lineLinkCount++;
+          }
+        }
+
+        const CHUNK = 400;
+        for (let i = 0; i < ops.length; i += CHUNK) {
+          const batch = writeBatch(db);
+          ops.slice(i, i + CHUNK).forEach(op => {
+            batch.set(doc(db, op.col, op.id), op.data, { merge: true });
+          });
+          await batch.commit();
+          log.textContent = `กำลังอัปโหลด... ${Math.min(i + CHUNK, ops.length)} / ${ops.length} รายการ`;
+        }
+
+        log.className = "log-box log-ok";
+        log.textContent = `✅ อัปโหลดสำเร็จ!\n- ข้อมูลบัตรบุคลากร: ${staffCount} คน\n- ผูกบัญชี LINE อัตโนมัติ: ${lineLinkCount} คน`;
+      } catch (e) {
+        log.className = "log-box log-err";
+        log.textContent = "❌ ผิดพลาด: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    // ================= 3. สแกน QR Code ลงทะเบียนหน้างาน =================
+    async function stopCamera() {
+      if (html5QrCode && cameraRunning) {
+        await html5QrCode.stop();
+        cameraRunning = false;
+        document.getElementById("qr-reader").classList.add("hidden");
+        document.getElementById("btnToggleCam").textContent = "เปิดกล้องสแกน QR Code";
+      }
+    }
+
+    document.getElementById("btnToggleCam").onclick = async () => {
+      if (cameraRunning) {
+        await stopCamera();
+        return;
+      }
+      const readerEl = document.getElementById("qr-reader");
+      readerEl.classList.remove("hidden");
+      document.getElementById("btnToggleCam").textContent = "ปิดกล้อง";
+
+      html5QrCode = new Html5Qrcode("qr-reader");
+      try {
+        await html5QrCode.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 230, height: 230 } },
+          async (decodedText) => {
+            await stopCamera();
+            await loadScannedCard(decodedText.trim());
+          }
+        );
+        cameraRunning = true;
+      } catch (e) {
+        readerEl.classList.add("hidden");
+        document.getElementById("btnToggleCam").textContent = "เปิดกล้องสแกน QR Code";
+        alert("ไม่สามารถเปิดกล้องได้: " + e);
+      }
+    };
+
+    async function loadScannedCard(docId) {
+      const log = document.getElementById("scanLog");
+      const box = document.getElementById("scanResultBox");
+      log.classList.add("hidden");
+      box.classList.add("hidden");
+
+      try {
+        const snap = await getDoc(doc(db, "checkup_cards", docId));
+        if (!snap.exists()) {
+          log.className = "log-box log-err";
+          log.textContent = "❌ ไม่พบข้อมูลบัตรนี้ในระบบ";
+          log.classList.remove("hidden");
+          return;
+        }
+        currentScannedDocId = docId;
+        currentScannedData = snap.data();
+        const u = currentScannedData;
+
+        document.getElementById("srName").textContent = u.fullName || "-";
+        document.getElementById("srMeta").innerHTML = `ตำแหน่ง: ${u.position || "-"}<br>หน่วยงาน: ${u.dept || "-"}<br>ประเภท: ${u.staffType || "-"}`;
+        document.getElementById("srProg").textContent = u.progOcc ? `${u.progMain}/${u.progOcc}` : u.progMain;
+
+        const stEl = document.getElementById("srStatus");
+        const btnConfirm = document.getElementById("btnConfirmCheckin");
+        if (u.regStatus && u.regStatus.includes("สำเร็จ")) {
+          stEl.className = "status-now st-done";
+          stEl.textContent = `✅ ลงทะเบียนแล้ว (${u.regTime || ""})`;
+          btnConfirm.textContent = "✅ ลงทะเบียนแล้ว (กดเพื่ออัปเดตเวลาใหม่)";
+        } else {
+          stEl.className = "status-now st-wait";
+          stEl.textContent = "⏳ รอลงทะเบียนหน้างาน";
+          btnConfirm.textContent = "✅ ยืนยันลงทะเบียนสำเร็จ";
+        }
+        box.classList.remove("hidden");
+      } catch (e) {
+        log.className = "log-box log-err";
+        log.textContent = "❌ เกิดข้อผิดพลาด: " + e.message;
+        log.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("btnConfirmCheckin").onclick = async () => {
+      if (!currentScannedDocId) return;
+      const btn = document.getElementById("btnConfirmCheckin");
+      const log = document.getElementById("scanLog");
+      btn.disabled = true;
+      btn.textContent = "กำลังบันทึก...";
+
+      try {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + " น.";
+
+        // 1. อัปเดต Firebase -> จอมือถือผู้รับบริการเปลี่ยนเป็นสีเขียว Real-time ทันที
+        await updateDoc(doc(db, "checkup_cards", currentScannedDocId), {
+          regStatus: "ลงทะเบียนสำเร็จ",
+          regTime: timeStr,
+          regTimestamp: now.toISOString()
+        });
+
+        // 2. (ถ้าตั้งค่า GAS_CHECKIN_WEBHOOK ไว้) ส่งต่อคิวเข้าชีท Checkup_2570 ให้ PAD ทันที
+        if (GAS_CHECKIN_WEBHOOK) {
+          fetch(GAS_CHECKIN_WEBHOOK, {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify({
+              action: "checkin_pad",
+              idCard: currentScannedData.idCard,
+              fullName: currentScannedData.fullName,
+              progMain: currentScannedData.progMain,
+              progOcc: currentScannedData.progOcc,
+              regTime: timeStr
+            })
+          }).catch(() => {});
+        }
+
+        document.getElementById("srStatus").className = "status-now st-done";
+        document.getElementById("srStatus").textContent = `✅ ลงทะเบียนสำเร็จ (${timeStr})`;
+        log.className = "log-box log-ok";
+        log.textContent = `✅ บันทึกการลงทะเบียนของ "${currentScannedData.fullName}" เรียบร้อยแล้ว (${timeStr})`;
+        log.classList.remove("hidden");
+      } catch (e) {
+        log.className = "log-box log-err";
+        log.textContent = "❌ บันทึกไม่สำเร็จ: " + e.message;
+        log.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ ยืนยันลงทะเบียนสำเร็จ";
+      }
+    };
+  </script>
+</body>
+</html>
