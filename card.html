@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>บัตรตรวจสุขภาพอิเล็กทรอนิกส์ รพ.กลาง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --text: #0f172a;
+      --muted: #475569;
+      --card-radius: 18px;
+      --hosp-green: #0f5132;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', sans-serif; }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      padding: 16px 14px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #e4f3e9;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='160' viewBox='0 0 260 160'%3E%3Cg transform='rotate(-22 130 80)' fill='%230f5132' fill-opacity='0.055' font-family='sans-serif' font-weight='700'%3E%3Ctext x='20' y='72' font-size='15'%3Eโรงพยาบาลกลาง%3C/text%3E%3Ctext x='20' y='92' font-size='9.5' font-weight='500'%3Eสำนักการแพทย์ กรุงเทพมหานคร%3C/text%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(160deg, #e7f6ec 0%, #d3ecdc 50%, #e9f7ee 100%);
+      background-attachment: fixed;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* หัวเว็บแบรนด์ รพ.กลาง */
+    .page-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 9px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #0f5132, #198754);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 19px; font-weight: 800; box-shadow: 0 4px 10px rgba(15, 81, 50, 0.25);
+    }
+    .brand-title { font-size: 16px; font-weight: 700; color: #0b3d26; line-height: 1.15; }
+    .brand-sub { font-size: 12px; color: #2d6a4f; }
+    .btn-logout-mini {
+      background: rgba(255,255,255,0.9); border: 1px solid rgba(15,81,50,0.25);
+      color: #0f5132; font-size: 12px; font-weight: 700; padding: 5px 11px;
+      border-radius: 999px; cursor: pointer;
+    }
+
+    /* ================= หน้ายืนยันตัวตน ================= */
+    .auth-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 26px rgba(15, 81, 50, 0.1);
+      border: 1px solid rgba(15, 81, 50, 0.12);
+    }
+    .auth-title { font-size: 17px; font-weight: 800; color: #0f5132; margin-bottom: 4px; }
+    .auth-sub { font-size: 13px; color: #475569; margin-bottom: 14px; line-height: 1.45; }
+
+    .mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #f1f5f9; padding: 4px; border-radius: 12px; margin-bottom: 14px;
+    }
+    .mode-tab {
+      border: none; background: transparent; color: #475569; font-size: 13px; font-weight: 700;
+      padding: 8px 6px; border-radius: 9px; cursor: pointer; transition: all 0.2s;
+    }
+    .mode-tab.active { background: #0f5132; color: #ffffff; box-shadow: 0 2px 6px rgba(15, 81, 50, 0.25); }
+
+    .liff-badge {
+      font-size: 12px; padding: 7px 10px; border-radius: 9px; margin-bottom: 12px;
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 13.5px; font-weight: 700; color: #1e293b; margin-bottom: 5px; }
+    .form-control {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
+      font-size: 15px; outline: none; background: #fff;
+    }
+    .form-control:focus { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12); }
+    .input-hint { font-size: 11.5px; color: #64748b; margin-top: 3px; }
+
+    .btn-unlock {
+      width: 100%; border: none; border-radius: 12px; padding: 12px 14px;
+      background: linear-gradient(135deg, #0f5132, #157347); color: #ffffff;
+      font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px;
+      box-shadow: 0 6px 14px rgba(15, 81, 50, 0.25);
+    }
+    .btn-unlock:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-error {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
+      font-size: 13px; font-weight: 600;
+    }
+
+    /* ================= 3D CREDIT CARD ================= */
+    .card-scene {
+      width: 100%;
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+      margin-bottom: 14px;
+    }
+    .card-flipper {
+      position: relative; width: 100%; aspect-ratio: 1.54 / 1; min-height: 256px;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d; -webkit-transform-style: preserve-3d; cursor: pointer;
+    }
+    .card-flipper.is-flipped { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); }
+
+    @keyframes rotateGlow { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+    @keyframes shimmerSweep { 0% { transform: translateX(-160%) skewX(-24deg); } 32% { transform: translateX(240%) skewX(-24deg); } 100% { transform: translateX(240%) skewX(-24deg); } }
+    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+
+    .card-face {
+      position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--card-radius);
+      backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
+      padding: 3px; box-shadow: 0 14px 28px rgba(15, 45, 30, 0.22); background: rgba(255, 255, 255, 0.35);
+    }
+    .card-face-front::before {
+      content: ""; position: absolute; top: 50%; left: 50%; width: 170%; height: 260%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 60deg, rgba(255,255,255,0.98) 95deg, #fef08a 110deg, rgba(255,255,255,0.98) 125deg, transparent 160deg, transparent 240deg, rgba(255,255,255,0.85) 285deg, transparent 330deg);
+      animation: rotateGlow 3.6s linear infinite; z-index: 0;
+    }
+    .card-inner {
+      position: relative; z-index: 1; width: 100%; height: 100%;
+      border-radius: calc(var(--card-radius) - 2.5px); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-front-inner::after {
+      content: ""; position: absolute; inset: 0; width: 48%; height: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%);
+      pointer-events: none; animation: shimmerSweep 4.8s ease-in-out infinite;
+    }
+
+    .theme-green { background: linear-gradient(135deg, #047857 0%, #065f46 58%, #022c22 100%); color: #ffffff; }
+    .theme-blue  { background: linear-gradient(135deg, #0284c7 0%, #0369a1 58%, #0c4a6e 100%); color: #ffffff; }
+    .theme-occ   { background: linear-gradient(135deg, #d97706 0%, #c2410c 58%, #7c2d12 100%); color: #ffffff; }
+
+    .card-top-ribbon {
+      background: rgba(15, 23, 42, 0.42); border-bottom: 1px solid rgba(255,255,255,0.22);
+      color: #ffffff; padding: 6px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 2;
+    }
+    .ribbon-left { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .ribbon-code {
+      font-size: 11.5px; font-weight: 800; background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4); padding: 1px 9px; border-radius: 999px; white-space: nowrap; color: #fef08a;
+    }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; display: inline-block; animation: livePulse 1.5s infinite; }
+
+    .front-body { position: relative; z-index: 2; flex: 1; padding: 11px 14px 10px; display: flex; flex-direction: column; justify-content: space-between; }
+    .front-middle { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: 1; }
+    .person-col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+    .prog-block { line-height: 1.25; }
+    .prog-line1 { font-size: 12.5px; font-weight: 700; color: #fef08a; }
+    .prog-line2 { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.92); }
+    .person-block { line-height: 1.32; }
+    .person-name { font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; text-shadow: 0 1px 2px rgba(0,0,0,0.22); }
+    .person-sub { font-size: 12.2px; color: rgba(255,255,255,0.94); }
+
+    .qr-badge-box {
+      background: #ffffff; padding: 6px 5px 5px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      flex-shrink: 0; display: flex; flex-direction: column; align-items: center; width: 84px;
+    }
+    .qr-target { width: 66px; height: 66px; }
+    .qr-target img, .qr-target canvas { width: 66px !important; height: 66px !important; }
+    .qr-caption { font-size: 8.5px; color: #0f172a; font-weight: 700; margin-top: 3px; line-height: 1.1; text-align: center; }
+
+    .front-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,0.24); }
+    .status-chip { font-size: 11.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-done { background: #dcfce7; color: #166534; }
+    .flip-cue { font-size: 11px; color: rgba(255,255,255,0.94); white-space: nowrap; font-weight: 600; }
+
+    /* ด้านหลังบัตร */
+    .card-back { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); background: linear-gradient(135deg, #0f5132, #198754); }
+    .card-back-inner { background: #ffffff; color: var(--text); }
+    .back-top-ribbon { background: #0f5132; color: #ffffff; padding: 6px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .back-body { padding: 8px 13px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .back-exam-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 10px;
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; margin-bottom: 7px;
+    }
+    .back-exam-top { display: flex; flex-direction: column; gap: 2px; }
+    .back-sec-title { font-size: 11.5px; font-weight: 800; color: #0f5132; line-height: 1.2; }
+    .back-prog-lines { font-size: 11px; font-weight: 700; color: #334155; line-height: 1.25; margin-bottom: 3px; }
+    .back-exam-list { font-size: 11.5px; color: #1e293b; line-height: 1.38; }
+    .back-note-inside { font-size: 9.8px; font-weight: 600; color: #dc2626; line-height: 1.28; padding-top: 4px; border-top: 1px dashed #fecaca; }
+    .back-bottom { display: flex; align-items: center; justify-content: flex-end; padding-top: 6px; border-top: 1px solid #e2e8f0; }
+    .back-flip-cue { font-size: 11px; font-weight: 700; color: #0f5132; }
+
+    /* ปุ่มพิมพ์ / บันทึก PDF */
+    .actions-stack { margin-bottom: 14px; }
+    .btn-print {
+      width: 100%; border: 1px solid rgba(15, 81, 50, 0.28); border-radius: 12px; padding: 11px 14px;
+      font-size: 14px; font-weight: 700; cursor: pointer; background: rgba(255, 255, 255, 0.96);
+      color: #0f5132; display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.08);
+    }
+
+    /* กล่องขั้นตอนการเตรียมตัว */
+    .prep-card {
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-radius: 16px;
+      padding: 14px 16px; border: 1px solid rgba(15, 81, 50, 0.14); box-shadow: 0 6px 18px rgba(15, 81, 50, 0.07);
+    }
+    .prep-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+    .prep-card-title { font-size: 15px; font-weight: 700; color: #0f5132; }
+    .fasting-badge { font-size: 11.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+    .fasting-yes { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .fasting-no  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .prep-ol { padding-left: 20px; font-size: 13.5px; color: #334155; line-height: 1.55; }
+    .prep-ol li { margin-bottom: 6px; }
+    .prep-ol li:last-child { margin-bottom: 0; }
+
+    /* ================= PRINT / PDF (หน้า-หลังตัดพับ) ================= */
+    .print-only-sheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; }
+      .app-container { display: none !important; }
+      .print-only-sheet { display: block !important; width: 190mm; margin: 0 auto; color: #000; }
+      .print-guide-top { font-size: 9.5pt; color: #475569; margin-bottom: 4mm; display: flex; justify-content: space-between; }
+      .cut-card-wrapper { width: 190mm; min-height: 62mm; border: 1.2px dashed #334155; display: grid; grid-template-columns: 1fr 1fr; box-sizing: border-box; page-break-inside: avoid; }
+      .print-half { padding: 4.5mm 5mm; display: flex; flex-direction: column; justify-content: space-between; }
+      .print-front { border-right: 1px dashed #64748b; }
+      .pf-topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #000; padding-bottom: 1.2mm; margin-bottom: 2mm; font-size: 9pt; font-weight: 700; }
+      .pf-prog { font-size: 9.5pt; font-weight: 700; margin-bottom: 2mm; line-height: 1.25; }
+      .pf-main { display: flex; justify-content: space-between; align-items: center; gap: 3mm; }
+      .pf-name { font-size: 13pt; font-weight: 800; margin-bottom: 1mm; }
+      .pf-meta { font-size: 9.5pt; line-height: 1.35; }
+      .pf-qr-box { text-align: center; flex-shrink: 0; width: 25mm; }
+      .pf-qr { width: 21mm; height: 21mm; margin: 0 auto; }
+      .pf-qr img, .pf-qr canvas { width: 21mm !important; height: 21mm !important; }
+      .pf-qr-cap { font-size: 7pt; font-weight: 700; margin-top: 1mm; line-height: 1.1; }
+      .pf-footer { font-size: 8pt; color: #475569; border-top: 0.8px solid #cbd5e1; padding-top: 1.5mm; margin-top: 2mm; }
+      .pb-label { font-size: 8.5pt; font-weight: 700; margin-top: 1mm; }
+      .pb-exams { font-size: 8.5pt; line-height: 1.32; margin-bottom: 1.5mm; }
+      .pb-prep { font-size: 8pt; line-height: 1.3; padding-left: 4mm; margin: 0 0 1.5mm; }
+      .pb-prep li { margin-bottom: 0.4mm; }
+      .pb-warning { font-size: 7.5pt; font-weight: 700; border-top: 0.8px solid #94a3b8; padding-top: 1mm; margin-top: 1mm; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-face-front::before, .card-front-inner::after, .live-dot { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- หัวแบรนด์ รพ.กลาง -->
+    <div class="page-brand">
+      <div class="brand-left">
+        <div class="brand-icon">+</div>
+        <div>
+          <div class="brand-title">โรงพยาบาลกลาง</div>
+          <div class="brand-sub">บัตรตรวจสุขภาพอิเล็กทรอนิกส์ ประจำปี 2570</div>
+        </div>
+      </div>
+      <button id="btnSignOutCard" class="btn-logout-mini hidden" onclick="logoutCard()">เปลี่ยนบัญชี</button>
+    </div>
+
+    <!-- ส่วนที่ 1: หน้ายืนยันตัวตน (รองรับทั้ง LINE LIFF และเบราว์เซอร์ทั่วไป) -->
+    <div id="authSection" class="auth-card">
+      <div class="auth-title">🔒 ยืนยันตัวตนเพื่อเปิดบัตรตรวจสุขภาพ</div>
+      <div class="auth-sub">เลือกช่องทางที่สะดวกเพื่อตรวจสอบโปรแกรมตรวจและการเตรียมตัวของท่าน</div>
+
+      <div class="mode-tabs">
+        <button id="tabLine" class="mode-tab active" type="button" onclick="switchAuthMode('line')">เปิดผ่าน LINE</button>
+        <button id="tabWeb" class="mode-tab" type="button" onclick="switchAuthMode('web')">ไม่ได้ผูก LINE</button>
+      </div>
+
+      <!-- โหมด LINE LIFF -->
+      <div id="panelLine">
+        <div id="liffStatusBox" class="liff-badge">กำลังตรวจสอบการเชื่อมต่อ LINE...</div>
+        <div class="form-group">
+          <label class="form-label" for="dobLine">วัน/เดือน/ปีเกิด (พ.ศ. 8 หลัก)</label>
+          <input type="tel" id="dobLine" class="form-control" maxlength="10" placeholder="เช่น 05/01/2530 หรือ 05012530" oninput="formatDobInput(this)" />
+          <div class="input-hint">กรอกเฉพาะตัวเลข เช่น เกิด 5 ม.ค. 2530 พิมพ์ 05012530</div>
+        </div>
+      </div>
+
+      <!-- โหมดเว็บปกติ (ไม่ได้ผูก LINE / เปิด Chrome, Safari) -->
+      <div id="panelWeb" class="hidden">
+        <div class="form-group">
+          <label class="form-label" for="cidWeb">เลขบัตรประชาชน 13 หลัก</label>
+          <input type="tel" id="cidWeb" class="form-control" maxlength="13" placeholder="กรอกเฉพาะตัวเลข 13 หลัก" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dobWeb">วัน/เดือน/ปีเกิด (พ.ศ. 8 หลัก)</label>
+          <input type="tel" id="dobWeb" class="form-control" maxlength="10" placeholder="เช่น 05/01/2530 หรือ 05012530" oninput="formatDobInput(this)" />
+        </div>
+      </div>
+
+      <button id="btnUnlock" class="btn-unlock" type="button" onclick="unlockCard()">เปิดบัตรตรวจสุขภาพของฉัน</button>
+      <div id="authError" class="auth-error hidden"></div>
+    </div>
+
+    <!-- ส่วนที่ 2: หน้าแสดงบัตรตรวจสุขภาพ (Real-time จาก Firebase) -->
+    <div id="cardSection" class="hidden">
+      <div class="card-scene">
+        <div class="card-flipper" id="cardFlipper" onclick="toggleFlip()">
+          
+          <!-- ด้านหน้าบัตร -->
+          <div class="card-face card-face-front">
+            <div class="card-inner card-front-inner theme-green" id="cardFrontInner">
+              <div class="card-top-ribbon">
+                <div class="ribbon-left">
+                  <span class="live-dot"></span>
+                  <span>บัตรตรวจสุขภาพ โรงพยาบาลกลาง</span>
+                </div>
+                <span class="ribbon-code" id="frontShortCode">-</span>
+              </div>
+
+              <div class="front-body">
+                <div class="front-middle">
+                  <div class="person-col">
+                    <div class="prog-block">
+                      <div class="prog-line1" id="frontProgLine1">-</div>
+                      <div class="prog-line2" id="frontProgLine2">-</div>
+                    </div>
+                    <div class="person-block">
+                      <div class="person-name" id="pName">-</div>
+                      <div class="person-sub">
+                        ตำแหน่ง: <strong id="pPosition">-</strong><br />
+                        หน่วยงาน: <span id="pDept">-</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="qr-badge-box">
+                    <div class="qr-target" id="frontQr"></div>
+                    <div class="qr-caption">สำหรับลงทะเบียนหน้างาน</div>
+                  </div>
+                </div>
+
+                <div class="front-bottom">
+                  <span class="status-chip status-pending" id="statusChip">⏳ รอลงทะเบียนหน้างาน</span>
+                  <span class="flip-cue">↻ แตะบัตรเพื่อดูรายการตรวจ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ด้านหลังบัตร -->
+          <div class="card-face card-back">
+            <div class="card-inner card-back-inner">
+              <div class="back-top-ribbon">
+                <div class="ribbon-left">บัตรตรวจสุขภาพ โรงพยาบาลกลาง</div>
+                <span class="ribbon-code" id="backShortCode">-</span>
+              </div>
+
+              <div class="back-body">
+                <div class="back-exam-box">
+                  <div class="back-exam-top">
+                    <div class="back-sec-title">รายการตรวจ</div>
+                    <div class="back-prog-lines" id="backProgLines">-</div>
+                    <div class="back-exam-list" id="backExamText">-</div>
+                  </div>
+                  <div class="back-note-inside">
+                    หมายเหตุ: หากมีการบันทึกข้อมูลการตรวจเกินกว่าที่กระทรวงการคลังกำหนด ต้องรับผิดชอบค่าใช้จ่ายเอง
+                  </div>
+                </div>
+
+                <div class="back-bottom">
+                  <span class="back-flip-cue">↺ แตะเพื่อพลิกกลับ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="actions-stack">
+        <button class="btn-print" onclick="handlePrint()">
+          🖨️ พิมพ์ / บันทึก PDF บัตรตรวจสุขภาพ
+        </button>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-card-head">
+          <div class="prep-card-title">📋 ขั้นตอนการเตรียมตัวก่อนตรวจ</div>
+          <span class="fasting-badge fasting-no" id="fastingBadge">-</span>
+        </div>
+        <ol class="prep-ol" id="prepListOutside"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- พื้นที่สำหรับสั่งพิมพ์ / PDF (หน้า–หลังวางคู่กัน ตัดแล้วพับครึ่งได้) -->
+  <div class="print-only-sheet">
+    <div class="print-guide-top">
+      <span>✂️ ตัดตามเส้นประรอบนอก และพับครึ่งตามเส้นประตรงกลาง (หน้าบัตร / หลังบัตร)</span>
+      <span>โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร</span>
+    </div>
+    <div class="cut-card-wrapper">
+      <div class="print-half print-front">
+        <div>
+          <div class="pf-topbar">
+            <span>บัตรตรวจสุขภาพ โรงพยาบาลกลาง</span>
+            <span id="pPrintCode">-</span>
+          </div>
+          <div class="pf-prog" id="pPrintProg">-</div>
+        </div>
+        <div class="pf-main">
+          <div>
+            <div class="pf-name" id="pPrintName">-</div>
+            <div class="pf-meta">
+              ตำแหน่ง: <span id="pPrintPosition">-</span><br />
+              หน่วยงาน: <span id="pPrintDept">-</span>
+            </div>
+          </div>
+          <div class="pf-qr-box">
+            <div class="pf-qr" id="printQr"></div>
+            <div class="pf-qr-cap">สำหรับลงทะเบียนหน้างาน</div>
+          </div>
+        </div>
+        <div class="pf-footer">
+          กรุณานำบัตรนี้พร้อมบัตรประชาชนตัวจริงมาแสดง ณ จุดลงทะเบียนในวันตรวจ
+        </div>
+      </div>
+
+      <div class="print-half">
+        <div>
+          <div class="pf-topbar">
+            <span>บัตรตรวจสุขภาพ โรงพยาบาลกลาง</span>
+            <span id="pPrintCodeBack">-</span>
+          </div>
+          <div class="pb-label">รายการตรวจ:</div>
+          <div class="pb-exams" id="pPrintExams">-</div>
+          <div class="pb-label">ขั้นตอนการเตรียมตัว:</div>
+          <ol class="pb-prep" id="pPrintPrep"></ol>
+        </div>
+        <div class="pb-warning">
+          หมายเหตุ: หากมีการบันทึกข้อมูลการตรวจเกินกว่าที่กระทรวงการคลังกำหนด ต้องรับผิดชอบค่าใช้จ่ายเอง
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, getDocs, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // ======= 1. วาง firebaseConfig และ LIFF_ID ของคุณตรงนี้ =======
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "PUT_YOUR_API_KEY_HERE",
+      authDomain: "PUT_YOUR_AUTH_DOMAIN_HERE",
+      projectId: "PUT_YOUR_PROJECT_ID_HERE",
+      storageBucket: "PUT_YOUR_STORAGE_BUCKET_HERE",
+      messagingSenderId: "PUT_YOUR_MESSAGING_SENDER_ID_HERE",
+      appId: "PUT_YOUR_APP_ID_HERE"
+    };
+
+    const LIFF_ID = "PUT_YOUR_NEW_LIFF_ID_HERE"; // เช่น "200xxxxxxx-xxxxxxxx"
+    // =========================================================================
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let authMode = "line";
+    let liffUserId = "";
+    let isInLineClient = false;
+    let programCatalog = {};
+    let unsubscribeCard = null;
+
+    // ฟังก์ชันช่วยแปลงข้อความเป็น SHA-256
+    async function sha256(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function cleanDigits(v) { return String(v || "").replace(/[^0-9]/g, "").trim(); }
+
+    window.formatDobInput = function(input) {
+      let v = input.value.replace(/\D/g, "").substring(0, 8);
+      if (v.length >= 5) input.value = `${v.substring(0,2)}/${v.substring(2,4)}/${v.substring(4)}`;
+      else if (v.length >= 3) input.value = `${v.substring(0,2)}/${v.substring(2)}`;
+      else input.value = v;
+    };
+
+    window.switchAuthMode = function(mode) {
+      authMode = mode;
+      document.getElementById("tabLine").classList.toggle("active", mode === "line");
+      document.getElementById("tabWeb").classList.toggle("active", mode === "web");
+      document.getElementById("panelLine").classList.toggle("hidden", mode !== "line");
+      document.getElementById("panelWeb").classList.toggle("hidden", mode !== "web");
+      document.getElementById("authError").classList.add("hidden");
+    };
+
+    window.toggleFlip = function() {
+      document.getElementById("cardFlipper").classList.toggle("is-flipped");
+    };
+
+    window.handlePrint = function() {
+      if (isInLineClient) {
+        // แอป LINE มักบล็อก window.print() ให้เปิดเบราว์เซอร์นอกแทน
+        if (confirm("ต้องการเปิดในเบราว์เซอร์หลัก (Safari/Chrome) เพื่อพิมพ์หรือบันทึกเป็น PDF หรือไม่?")) {
+          liff.openWindow({ url: window.location.href, external: true });
+        }
+      } else {
+        window.print();
+      }
+    };
+
+    window.logoutCard = function() {
+      if (unsubscribeCard) { unsubscribeCard(); unsubscribeCard = null; }
+      localStorage.removeItem("klang_card_doc_id");
+      document.getElementById("cardSection").classList.add("hidden");
+      document.getElementById("btnSignOutCard").classList.add("hidden");
+      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("cardFlipper").classList.remove("is-flipped");
+    };
+
+    // โหลดตาราง Program_Master จาก Firestore
+    async function loadPrograms() {
+      try {
+        const snap = await getDocs(collection(db, "card_programs"));
+        snap.forEach(d => { programCatalog[d.id] = d.data(); });
+      } catch (e) {
+        console.warn("Load programs failed:", e);
+      }
+    }
+
+    // เริ่มต้น LIFF และตรวจสอบ Session เก่า
+    async function initApp() {
+      await loadPrograms();
+
+      // ถ้าเคยปลดล็อกไว้ในเครื่องนี้ภายใน 24 ชม. เปิดบัตรทันที
+      const savedSession = localStorage.getItem("klang_card_doc_id");
+      if (savedSession) {
+        try {
+          const parsed = JSON.parse(savedSession);
+          if (parsed.docId && Date.now() - parsed.ts < 86400000) {
+            subscribeToCard(parsed.docId);
+          }
+        } catch (_) {}
+      }
+
+      const statusBox = document.getElementById("liffStatusBox");
+      if (!LIFF_ID || LIFF_ID.startsWith("PUT_")) {
+        statusBox.textContent = "ยังไม่ได้ใส่ LIFF_ID — สามารถสลับไปแท็บ 'ไม่ได้ผูก LINE' เพื่อทดสอบได้ทันที";
+        switchAuthMode("web");
+        return;
+      }
+
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        isInLineClient = liff.isInClient();
+        if (liff.isLoggedIn()) {
+          const profile = await liff.getProfile();
+          liffUserId = profile.userId;
+          statusBox.textContent = `✅ เชื่อมต่อบัญชี LINE แล้ว (${profile.displayName})`;
+        } else if (isInLineClient) {
+          liff.login();
+        } else {
+          statusBox.textContent = "เปิดผ่านเบราว์เซอร์ทั่วไป — กรุณาใช้แท็บ 'ไม่ได้ผูก LINE'";
+          switchAuthMode("web");
+        }
+      } catch (err) {
+        statusBox.textContent = "ไม่สามารถเชื่อมต่อ LINE ได้ — กรุณาใช้แท็บ 'ไม่ได้ผูก LINE'";
+        switchAuthMode("web");
+      }
+    }
+
+    // ยืนยันตัวตนเพื่อเปิดบัตร
+    window.unlockCard = async function() {
+      const errEl = document.getElementById("authError");
+      const btn = document.getElementById("btnUnlock");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "กำลังตรวจสอบข้อมูล...";
+
+      try {
+        let cardDocId = "";
+
+        if (authMode === "line") {
+          const dob = cleanDigits(document.getElementById("dobLine").value);
+          if (!liffUserId) throw new Error("ไม่พบบัญชี LINE กรุณาสลับไปใช้แท็บ 'ไม่ได้ผูก LINE'");
+          if (dob.length !== 8) throw new Error("กรุณากรอกวันเดือนปีเกิด พ.ศ. ให้ครบ 8 หลัก (เช่น 05012530)");
+
+          const lineLookupId = await sha256(`${liffUserId}|${dob}`);
+          const lookupSnap = await getDoc(doc(db, "card_lookup_line", lineLookupId));
+          if (!lookupSnap.exists()) {
+            throw new Error("ไม่พบข้อมูลการผูกบัญชี LINE หรือวันเกิดไม่ถูกต้อง (สามารถลองเข้าผ่านแท็บ 'ไม่ได้ผูก LINE' ได้)");
+          }
+          cardDocId = lookupSnap.data().cardDocId;
+        } else {
+          const cid = cleanDigits(document.getElementById("cidWeb").value);
+          const dob = cleanDigits(document.getElementById("dobWeb").value);
+          if (cid.length !== 13) throw new Error("กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก");
+          if (dob.length !== 8) throw new Error("กรุณากรอกวันเดือนปีเกิด พ.ศ. ให้ครบ 8 หลัก (เช่น 05012530)");
+
+          cardDocId = await sha256(`${cid}|${dob}`);
+          const checkSnap = await getDoc(doc(db, "checkup_cards", cardDocId));
+          if (!checkSnap.exists()) {
+            throw new Error("ไม่พบข้อมูลบุคลากร หรือเลขบัตรประชาชน/วันเกิดไม่ถูกต้อง");
+          }
+        }
+
+        localStorage.setItem("klang_card_doc_id", JSON.stringify({ docId: cardDocId, ts: Date.now() }));
+        subscribeToCard(cardDocId);
+      } catch (e) {
+        errEl.textContent = e.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "เปิดบัตรตรวจสุขภาพของฉัน";
+      }
+    };
+
+    // ฟังการอัปเดตสถานะบัตรแบบ Real-time (เมื่อ Admin สแกนหน้างาน บัตรจะเปลี่ยนเป็นสีเขียวทันที)
+    function subscribeToCard(cardDocId) {
+      if (unsubscribeCard) unsubscribeCard();
+
+      unsubscribeCard = onSnapshot(doc(db, "checkup_cards", cardDocId), (snap) => {
+        if (!snap.exists()) {
+          logoutCard();
+          return;
+        }
+        document.getElementById("authSection").classList.add("hidden");
+        document.getElementById("cardSection").classList.remove("hidden");
+        document.getElementById("btnSignOutCard").classList.remove("hidden");
+        renderCardData(cardDocId, snap.data());
+      }, (err) => {
+        console.error("Snapshot error:", err);
+      });
+    }
+
+    function splitClean(str) {
+      return String(str || "").split(",").map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderCardData(cardDocId, u) {
+      const mainCode = (u.progMain || "G1").trim().toUpperCase();
+      const occCode = (u.progOcc || "").trim().toUpperCase();
+      const hasOcc = Boolean(occCode);
+
+      const mProg = programCatalog[mainCode] || {};
+      const oProg = hasOcc ? (programCatalog[occCode] || {}) : {};
+
+      // ธีมสีบัตร: ปจส. = ส้ม, G2 = ฟ้า, G1 = เขียว
+      let theme = "theme-green";
+      if (hasOcc) theme = "theme-occ";
+      else if (mainCode === "G2") theme = "theme-blue";
+
+      document.getElementById("cardFrontInner").className = `card-inner card-front-inner ${theme}`;
+
+      const shortCode = hasOcc ? `${mainCode}/${occCode}` : mainCode;
+      const line1 = hasOcc ? "โปรแกรมตรวจสุขภาพทั่วไปและปัจจัยเสี่ยง" : "โปรแกรมตรวจสุขภาพทั่วไป";
+      const line2 = mProg.ageLabel || (mainCode === "G2" ? "อายุมากกว่า 35 ปี" : "อายุน้อยกว่า 35 ปี");
+
+      // รวมรายการตรวจเรียง เลือด -> ปัสสาวะ -> EKG -> CXR
+      const combinedExams = [
+        ...splitClean(mProg.bloodList), ...splitClean(oProg.bloodList),
+        ...splitClean(mProg.urineList), ...splitClean(oProg.urineList),
+        ...splitClean(mProg.ekgList),   ...splitClean(oProg.ekgList),
+        ...splitClean(mProg.xrayList),  ...splitClean(oProg.xrayList)
+      ];
+      const examsText = combinedExams.length ? combinedExams.join(", ") : "กรุณาติดต่อเจ้าหน้าที่เพื่อตรวจสอบรายการตรวจ";
+
+      // ขั้นตอนการเตรียมตัว (แยกบรรทัดด้วย | หรือขึ้นบรรทัดใหม่ใน Google Sheets)
+      const rawPrep = [mProg.prepSteps, oProg.prepSteps].filter(Boolean).join("\n");
+      let prepSteps = rawPrep.split(/\n|\|/).map(s => s.trim()).filter(Boolean);
+      if (!prepSteps.length) {
+        prepSteps = [
+          "เตรียมบัตรประชาชนตัวจริงสำหรับยืนยันตัวตน ณ จุดลงทะเบียน",
+          "โปรดตรวจสอบวัน เวลา และสถานที่ก่อนเข้ารับการตรวจ"
+        ];
+      }
+
+      const fastingYes = String(mProg.fastingRequired || "").toLowerCase().includes("true") ||
+                         String(mProg.fastingRequired || "").includes("งด") ||
+                         String(oProg.fastingRequired || "").toLowerCase().includes("true") ||
+                         String(oProg.fastingRequired || "").includes("งด") ||
+                         mainCode === "G2";
+
+      // อัปเดตหน้าบัตร
+      document.getElementById("frontShortCode").textContent = shortCode;
+      document.getElementById("backShortCode").textContent = shortCode;
+      document.getElementById("frontProgLine1").textContent = line1;
+      document.getElementById("frontProgLine2").textContent = line2;
+      document.getElementById("pName").textContent = u.fullName || "-";
+      document.getElementById("pPosition").textContent = u.position || "-";
+      document.getElementById("pDept").textContent = u.dept || "-";
+
+      // สถานะลงทะเบียน Real-time
+      const statusChip = document.getElementById("statusChip");
+      if (u.regStatus && u.regStatus.includes("สำเร็จ")) {
+        statusChip.className = "status-chip status-done";
+        statusChip.textContent = `✅ ลงทะเบียนสำเร็จ${u.regTime ? " (" + u.regTime + ")" : ""}`;
+      } else {
+        statusChip.className = "status-chip status-pending";
+        statusChip.textContent = "⏳ รอลงทะเบียนหน้างาน";
+      }
+
+      // อัปเดตหลังบัตร
+      document.getElementById("backProgLines").innerHTML = `${line1}<br>${line2}`;
+      document.getElementById("backExamText").textContent = examsText;
+
+      // ขั้นตอนการเตรียมตัวด้านนอกบัตร
+      const fBadge = document.getElementById("fastingBadge");
+      if (fastingYes) {
+        fBadge.className = "fasting-badge fasting-yes";
+        fBadge.textContent = "⚠️ งดน้ำ-อาหาร 8–12 ชม.";
+      } else {
+        fBadge.className = "fasting-badge fasting-no";
+        fBadge.textContent = "✅ ไม่ต้องงดอาหาร";
+      }
+      document.getElementById("prepListOutside").innerHTML = prepSteps.map(s => `<li>${s}</li>`).join("");
+
+      // QR Code (บรรจุ cardDocId เพื่อความปลอดภัย ไม่มีเลขบัตร ปชช. ดิบใน QR)
+      const frontQr = document.getElementById("frontQr");
+      frontQr.innerHTML = "";
+      new QRCode(frontQr, { text: cardDocId, width: 128, height: 128, correctLevel: QRCode.CorrectLevel.L });
+
+      // อัปเดตพื้นที่พิมพ์ / PDF
+      document.getElementById("pPrintCode").textContent = shortCode;
+      document.getElementById("pPrintCodeBack").textContent = shortCode;
+      document.getElementById("pPrintProg").innerHTML = `${line1}<br>${line2}`;
+      document.getElementById("pPrintName").textContent = u.fullName || "-";
+      document.getElementById("pPrintPosition").textContent = u.position || "-";
+      document.getElementById("pPrintDept").textContent = u.dept || "-";
+      document.getElementById("pPrintExams").textContent = examsText;
+      document.getElementById("pPrintPrep").innerHTML = prepSteps.map(s => `<li>${s}</li>`).join("");
+
+      const printQr = document.getElementById("printQr");
+      printQr.innerHTML = "";
+      new QRCode(printQr, { text: cardDocId, width: 140, height: 140, correctLevel: QRCode.CorrectLevel.L });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
