@@ -128,6 +128,7 @@
     @keyframes rotateGlow { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
     @keyframes shimmerSweep { 0% { transform: translateX(-160%) skewX(-24deg); } 32% { transform: translateX(240%) skewX(-24deg); } 100% { transform: translateX(240%) skewX(-24deg); } }
     @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+    @keyframes slowBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
 
     .card-face {
       position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--card-radius);
@@ -205,6 +206,62 @@
     .back-bottom { display: flex; align-items: center; justify-content: flex-end; padding-top: 6px; border-top: 1px solid #e2e8f0; }
     .back-flip-cue { font-size: 11px; font-weight: 700; color: #0f5132; }
 
+    /* ================= กล่องแสดงลำดับคิว Real-time (สไตล์รอคิว) ================= */
+    .queue-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      border: 2px solid #16a34a;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.14);
+      animation: popIn 0.35s ease-out;
+    }
+    .queue-card.is-processing {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border-color: #2563eb;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .queue-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f5132;
+    }
+    .queue-number {
+      font-size: 46px;
+      font-weight: 800;
+      color: #15803d;
+      line-height: 1.05;
+      margin: 2px 0 4px;
+      letter-spacing: 2px;
+    }
+    .queue-card.is-processing .queue-number {
+      color: #1d4ed8;
+    }
+    .queue-status-pill {
+      display: inline-block;
+      margin: 4px 0 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .queue-status-pill.processing {
+      background: #dbeafe;
+      color: #1d4ed8;
+      animation: slowBlink 1.8s ease-in-out infinite;
+    }
+    .queue-meta {
+      font-size: 12px;
+      color: #475569;
+    }
+
     /* ปุ่มพิมพ์ / บันทึก PDF */
     .actions-stack { margin-bottom: 14px; }
     .btn-print {
@@ -228,12 +285,43 @@
     .prep-ol li { margin-bottom: 6px; }
     .prep-ol li:last-child { margin-bottom: 0; }
 
+    /* ================= ป๊อปอัพกลางจอเมื่อ PAD บันทึกข้อมูลเสร็จสมบูรณ์ ================= */
+    .done-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999; padding: 18px;
+    }
+    .done-modal {
+      background: #ffffff; width: 100%; max-width: 340px; border-radius: 22px;
+      padding: 26px 22px 22px; text-align: center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.3);
+      border: 2px solid #16a34a;
+      animation: popIn 0.3s ease-out;
+    }
+    .done-icon {
+      width: 64px; height: 64px; margin: 0 auto 12px;
+      border-radius: 50%; background: #dcfce7; color: #15803d;
+      font-size: 34px; display: flex; align-items: center; justify-content: center;
+    }
+    .done-title {
+      font-size: 21px; font-weight: 800; color: #0f5132; margin-bottom: 6px;
+    }
+    .done-sub {
+      font-size: 17px; font-weight: 700; color: #1e293b; margin-bottom: 18px;
+    }
+    .btn-done-ok {
+      width: 100%; border: none; border-radius: 12px; padding: 12px;
+      background: linear-gradient(135deg, #0f5132, #15803d); color: #ffffff;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 81, 50, 0.25);
+    }
+
     /* ================= PRINT / PDF (หน้า-หลังตัดพับ) ================= */
     .print-only-sheet { display: none; }
     @media print {
       @page { size: A4 portrait; margin: 10mm; }
       body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; }
-      .app-container { display: none !important; }
+      .app-container, .done-backdrop { display: none !important; }
       .print-only-sheet { display: block !important; width: 190mm; margin: 0 auto; color: #000; }
       .print-guide-top { font-size: 9.5pt; color: #475569; margin-bottom: 4mm; display: flex; justify-content: space-between; }
       .cut-card-wrapper { width: 190mm; min-height: 62mm; border: 1.2px dashed #334155; display: grid; grid-template-columns: 1fr 1fr; box-sizing: border-box; page-break-inside: avoid; }
@@ -256,11 +344,21 @@
       .pb-warning { font-size: 7.5pt; font-weight: 700; border-top: 0.8px solid #94a3b8; padding-top: 1mm; margin-top: 1mm; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .card-face-front::before, .card-front-inner::after, .live-dot { animation: none !important; }
+      .card-face-front::before, .card-front-inner::after, .live-dot, .queue-status-pill.processing { animation: none !important; }
     }
   </style>
 </head>
 <body>
+
+  <!-- ป๊อปอัพกลางจอเมื่อ PAD บันทึกข้อมูลส่งตรวจเสร็จสมบูรณ์ -->
+  <div id="doneBackdrop" class="done-backdrop hidden">
+    <div class="done-modal">
+      <div class="done-icon">✓</div>
+      <div class="done-title">บันทึกข้อมูลสำเร็จ</div>
+      <div class="done-sub">โปรดติดต่อเจ้าหน้าที่</div>
+      <button type="button" class="btn-done-ok" onclick="dismissDoneModal()">ตกลง</button>
+    </div>
+  </div>
 
   <div class="app-container">
     <!-- หัวแบรนด์ รพ.กลาง -->
@@ -275,7 +373,7 @@
       <button id="btnSignOutCard" class="btn-logout-mini hidden" onclick="logoutCard()">เปลี่ยนบัญชี</button>
     </div>
 
-    <!-- ส่วนที่ 1: หน้ายืนยันตัวตน (รองรับทั้ง LINE LIFF และเบราว์เซอร์ทั่วไป) -->
+    <!-- ส่วนที่ 1: หน้ายืนยันตัวตน -->
     <div id="authSection" class="auth-card">
       <div class="auth-title">🔒 ยืนยันตัวตนเพื่อเปิดบัตรตรวจสุขภาพ</div>
       <div class="auth-sub">เลือกช่องทางที่สะดวกเพื่อตรวจสอบโปรแกรมตรวจและการเตรียมตัวของท่าน</div>
@@ -285,7 +383,6 @@
         <button id="tabWeb" class="mode-tab" type="button" onclick="switchAuthMode('web')">ไม่ได้ผูก LINE</button>
       </div>
 
-      <!-- โหมด LINE LIFF -->
       <div id="panelLine">
         <div id="liffStatusBox" class="liff-badge">กำลังตรวจสอบการเชื่อมต่อ LINE...</div>
         <div class="form-group">
@@ -295,7 +392,6 @@
         </div>
       </div>
 
-      <!-- โหมดเว็บปกติ (ไม่ได้ผูก LINE / เปิด Chrome, Safari) -->
       <div id="panelWeb" class="hidden">
         <div class="form-group">
           <label class="form-label" for="cidWeb">เลขบัตรประชาชน 13 หลัก</label>
@@ -311,7 +407,7 @@
       <div id="authError" class="auth-error hidden"></div>
     </div>
 
-    <!-- ส่วนที่ 2: หน้าแสดงบัตรตรวจสุขภาพ (Real-time จาก Firebase) -->
+    <!-- ส่วนที่ 2: หน้าแสดงบัตรตรวจสุขภาพ -->
     <div id="cardSection" class="hidden">
       <div class="card-scene">
         <div class="card-flipper" id="cardFlipper" onclick="toggleFlip()">
@@ -387,6 +483,16 @@
         </div>
       </div>
 
+      <!-- กล่องลำดับคิว Real-time (แสดงระหว่างรอคิวและกำลังบันทึก / ปิดหายเมื่อเสร็จสิ้น) -->
+      <div id="queueBox" class="queue-card hidden">
+        <div class="queue-label">ลำดับคิวที่</div>
+        <div class="queue-number" id="queueNumberText">001</div>
+        <div>
+          <span class="queue-status-pill" id="queueStatusPill">(รอบันทึกข้อมูลอีก 0 คน)</span>
+        </div>
+        <div class="queue-meta" id="queueMetaText">ประจำวันที่ -</div>
+      </div>
+
       <div class="actions-stack">
         <button class="btn-print" onclick="handlePrint()">
           🖨️ พิมพ์ / บันทึก PDF บัตรตรวจสุขภาพ
@@ -403,7 +509,7 @@
     </div>
   </div>
 
-  <!-- พื้นที่สำหรับสั่งพิมพ์ / PDF (หน้า–หลังวางคู่กัน ตัดแล้วพับครึ่งได้) -->
+  <!-- พื้นที่สำหรับสั่งพิมพ์ / PDF -->
   <div class="print-only-sheet">
     <div class="print-guide-top">
       <span>✂️ ตัดตามเส้นประรอบนอก และพับครึ่งตามเส้นประตรงกลาง (หน้าบัตร / หลังบัตร)</span>
@@ -469,8 +575,8 @@
       messagingSenderId: "232410617494",
       appId: "1:232410617494:web:1b05681f16e87b029714b7"
     };
-      
-    const LIFF_ID = "2010419960-S64z2D27"; // เช่น "200xxxxxxx-xxxxxxxx"
+
+    const LIFF_ID = "2010419960-S64z2D27";
     // =========================================================================
 
     const app = initializeApp(firebaseConfig);
@@ -480,9 +586,16 @@
     let liffUserId = "";
     let isInLineClient = false;
     let programCatalog = {};
-    let unsubscribeCard = null;
 
-    // ฟังก์ชันช่วยแปลงข้อความเป็น SHA-256
+    let unsubscribeCard = null;
+    let unsubscribeCounter = null;
+    let listeningDateKey = "";
+
+    let currentCardDocId = "";
+    let latestUserData = null;
+    let latestDoneQueues = [];
+    let previousPadStatus = null;
+
     async function sha256(text) {
       const data = new TextEncoder().encode(text);
       const hashBuffer = await crypto.subtle.digest("SHA-256", data);
@@ -490,6 +603,22 @@
     }
 
     function cleanDigits(v) { return String(v || "").replace(/[^0-9]/g, "").trim(); }
+
+    function getTodayKeyBkk() {
+      const now = new Date();
+      const bkk = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Bangkok" }));
+      const y = bkk.getFullYear();
+      const m = String(bkk.getMonth() + 1).padStart(2, "0");
+      const d = String(bkk.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatThaiDateShort(isoDate) {
+      if (!isoDate) return "";
+      const [y, m, d] = isoDate.split("-");
+      const months = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+      return `${parseInt(d, 10)} ${months[parseInt(m, 10)]} ${parseInt(y, 10) + 543}`;
+    }
 
     window.formatDobInput = function(input) {
       let v = input.value.replace(/\D/g, "").substring(0, 8);
@@ -513,7 +642,6 @@
 
     window.handlePrint = function() {
       if (isInLineClient) {
-        // แอป LINE มักบล็อก window.print() ให้เปิดเบราว์เซอร์นอกแทน
         if (confirm("ต้องการเปิดในเบราว์เซอร์หลัก (Safari/Chrome) เพื่อพิมพ์หรือบันทึกเป็น PDF หรือไม่?")) {
           liff.openWindow({ url: window.location.href, external: true });
         }
@@ -522,16 +650,57 @@
       }
     };
 
+    function getAckKey() {
+      const dKey = latestUserData?.regDate || getTodayKeyBkk();
+      return `klang_done_ack_${currentCardDocId}_${dKey}`;
+    }
+
+    window.dismissDoneModal = function() {
+      document.getElementById("doneBackdrop").classList.add("hidden");
+      if (currentCardDocId) {
+        localStorage.setItem(getAckKey(), "1");
+      }
+    };
+
+    function triggerDonePopupAndAlert() {
+      document.getElementById("doneBackdrop").classList.remove("hidden");
+
+      if (navigator.vibrate) {
+        navigator.vibrate([250, 100, 250, 100, 250]);
+      }
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("โรงพยาบาลกลาง - บันทึกข้อมูลสำเร็จ", {
+            body: "บันทึกข้อมูลส่งตรวจเรียบร้อยแล้ว โปรดติดต่อเจ้าหน้าที่"
+          });
+        } catch (_) {}
+      }
+    }
+
+    function stopCounterListener() {
+      if (unsubscribeCounter) {
+        unsubscribeCounter();
+        unsubscribeCounter = null;
+        listeningDateKey = "";
+      }
+    }
+
     window.logoutCard = function() {
       if (unsubscribeCard) { unsubscribeCard(); unsubscribeCard = null; }
+      stopCounterListener();
+      currentCardDocId = "";
+      latestUserData = null;
+      latestDoneQueues = [];
+      previousPadStatus = null;
       localStorage.removeItem("klang_card_doc_id");
+      document.getElementById("doneBackdrop").classList.add("hidden");
       document.getElementById("cardSection").classList.add("hidden");
       document.getElementById("btnSignOutCard").classList.add("hidden");
       document.getElementById("authSection").classList.remove("hidden");
       document.getElementById("cardFlipper").classList.remove("is-flipped");
     };
 
-    // โหลดตาราง Program_Master จาก Firestore
     async function loadPrograms() {
       try {
         const snap = await getDocs(collection(db, "card_programs"));
@@ -541,11 +710,9 @@
       }
     }
 
-    // เริ่มต้น LIFF และตรวจสอบ Session เก่า
     async function initApp() {
       await loadPrograms();
 
-      // ถ้าเคยปลดล็อกไว้ในเครื่องนี้ภายใน 24 ชม. เปิดบัตรทันที
       const savedSession = localStorage.getItem("klang_card_doc_id");
       if (savedSession) {
         try {
@@ -582,13 +749,16 @@
       }
     }
 
-    // ยืนยันตัวตนเพื่อเปิดบัตร
     window.unlockCard = async function() {
       const errEl = document.getElementById("authError");
       const btn = document.getElementById("btnUnlock");
       errEl.classList.add("hidden");
       btn.disabled = true;
       btn.textContent = "กำลังตรวจสอบข้อมูล...";
+
+      if ("Notification" in window && Notification.permission === "default") {
+        try { Notification.requestPermission(); } catch (_) {}
+      }
 
       try {
         let cardDocId = "";
@@ -628,22 +798,112 @@
       }
     };
 
-    // ฟังการอัปเดตสถานะบัตรแบบ Real-time (เมื่อ Admin สแกนหน้างาน บัตรจะเปลี่ยนเป็นสีเขียวทันที)
+    // ฟังตัวนับคิวประจำวันแบบ Real-time เพื่อคำนวณจำนวนคนรอข้างหน้า (แม่นยำแม้ PAD 3 เครื่องเสร็จไม่เรียงลำดับ)
+    function ensureCounterListener(dateKey) {
+      if (!dateKey || listeningDateKey === dateKey) return;
+      stopCounterListener();
+      listeningDateKey = dateKey;
+
+      unsubscribeCounter = onSnapshot(doc(db, "daily_counters", dateKey), (snap) => {
+        if (snap.exists()) {
+          const cData = snap.data();
+          latestDoneQueues = Array.isArray(cData.doneQueues) ? cData.doneQueues.map(n => parseInt(n, 10)).filter(n => !isNaN(n)) : [];
+        } else {
+          latestDoneQueues = [];
+        }
+        updateQueueSectionUI();
+      });
+    }
+
     function subscribeToCard(cardDocId) {
       if (unsubscribeCard) unsubscribeCard();
+      stopCounterListener();
+      currentCardDocId = cardDocId;
+      previousPadStatus = null;
 
       unsubscribeCard = onSnapshot(doc(db, "checkup_cards", cardDocId), (snap) => {
         if (!snap.exists()) {
           logoutCard();
           return;
         }
+        const data = snap.data();
+        latestUserData = data;
+
+        const padSt = String(data.padStatus || "").trim();
+        const isRegistered = Boolean(data.regStatus && data.regStatus.includes("สำเร็จ"));
+
+        // จัดการการฟังตัวนับคิวประจำวัน (ฟังเฉพาะตอนกำลังรอคิว เพื่อประหยัดโควตา)
+        if (isRegistered && padSt !== "เสร็จสิ้น" && data.regDate) {
+          ensureCounterListener(data.regDate);
+        } else {
+          stopCounterListener();
+        }
+
+        // แจ้งเตือนป๊อปอัพ + สั่น เมื่อ PAD บันทึกข้อมูลเสร็จสิ้น
+        if (isRegistered && padSt === "เสร็จสิ้น") {
+          const alreadyAck = localStorage.getItem(getAckKey()) === "1";
+          if ((previousPadStatus !== null && previousPadStatus !== "เสร็จสิ้น") || !alreadyAck) {
+            triggerDonePopupAndAlert();
+          }
+        }
+        previousPadStatus = padSt;
+
         document.getElementById("authSection").classList.add("hidden");
         document.getElementById("cardSection").classList.remove("hidden");
         document.getElementById("btnSignOutCard").classList.remove("hidden");
-        renderCardData(cardDocId, snap.data());
-      }, (err) => {
-        console.error("Snapshot error:", err);
+        renderCardData(cardDocId, data);
       });
+    }
+
+    // เมื่อผู้ใช้ปลดล็อกหน้าจอหรือสลับกลับมาจากแอปอื่น ให้เช็กสถานะล่าสุดทันที
+    document.addEventListener("visibilitychange", async () => {
+      if (document.visibilityState === "visible" && currentCardDocId) {
+        try {
+          const snap = await getDoc(doc(db, "checkup_cards", currentCardDocId));
+          if (snap.exists()) {
+            const data = snap.data();
+            latestUserData = data;
+            renderCardData(currentCardDocId, data);
+            if (data.padStatus === "เสร็จสิ้น" && localStorage.getItem(getAckKey()) !== "1") {
+              triggerDonePopupAndAlert();
+            }
+          }
+        } catch (_) {}
+      }
+    });
+
+    function updateQueueSectionUI() {
+      const queueBox = document.getElementById("queueBox");
+      const statusPill = document.getElementById("queueStatusPill");
+      const u = latestUserData;
+      if (!u) return;
+
+      const isRegistered = Boolean(u.regStatus && u.regStatus.includes("สำเร็จ"));
+      const padSt = String(u.padStatus || "").trim();
+
+      // ซ่อนกล่องคิวเมื่อยังไม่ลงทะเบียน หรือเมื่อ PAD บันทึกเสร็จสิ้นแล้ว
+      if (!isRegistered || !u.queueNo || padSt === "เสร็จสิ้น") {
+        queueBox.classList.add("hidden");
+        return;
+      }
+
+      queueBox.classList.remove("hidden");
+      document.getElementById("queueNumberText").textContent = u.queueNo;
+      const dateLabel = u.regDate ? formatThaiDateShort(u.regDate) : formatThaiDateShort(getTodayKeyBkk());
+      document.getElementById("queueMetaText").textContent = `ประจำวันที่ ${dateLabel} • ลงทะเบียนเวลา ${u.regTime || "-"}`;
+
+      if (padSt === "กำลังคีย์") {
+        queueBox.classList.add("is-processing");
+        statusPill.className = "queue-status-pill processing";
+        statusPill.textContent = "(กำลังบันทึกข้อมูล)";
+      } else {
+        queueBox.classList.remove("is-processing");
+        statusPill.className = "queue-status-pill";
+        const myQ = parseInt(u.queueInt || u.queueNo || "0", 10);
+        const doneBeforeMe = latestDoneQueues.filter(n => n < myQ).length;
+        const ahead = Math.max(0, (myQ - 1) - doneBeforeMe);
+        statusPill.textContent = `(รอบันทึกข้อมูลอีก ${ahead} คน)`;
+      }
     }
 
     function splitClean(str) {
@@ -658,7 +918,6 @@
       const mProg = programCatalog[mainCode] || {};
       const oProg = hasOcc ? (programCatalog[occCode] || {}) : {};
 
-      // ธีมสีบัตร: ปจส. = ส้ม, G2 = ฟ้า, G1 = เขียว
       let theme = "theme-green";
       if (hasOcc) theme = "theme-occ";
       else if (mainCode === "G2") theme = "theme-blue";
@@ -669,7 +928,6 @@
       const line1 = hasOcc ? "โปรแกรมตรวจสุขภาพทั่วไปและปัจจัยเสี่ยง" : "โปรแกรมตรวจสุขภาพทั่วไป";
       const line2 = mProg.ageLabel || (mainCode === "G2" ? "อายุมากกว่า 35 ปี" : "อายุน้อยกว่า 35 ปี");
 
-      // รวมรายการตรวจเรียง เลือด -> ปัสสาวะ -> EKG -> CXR
       const combinedExams = [
         ...splitClean(mProg.bloodList), ...splitClean(oProg.bloodList),
         ...splitClean(mProg.urineList), ...splitClean(oProg.urineList),
@@ -678,7 +936,6 @@
       ];
       const examsText = combinedExams.length ? combinedExams.join(", ") : "กรุณาติดต่อเจ้าหน้าที่เพื่อตรวจสอบรายการตรวจ";
 
-      // ขั้นตอนการเตรียมตัว (แยกบรรทัดด้วย | หรือขึ้นบรรทัดใหม่ใน Google Sheets)
       const rawPrep = [mProg.prepSteps, oProg.prepSteps].filter(Boolean).join("\n");
       let prepSteps = rawPrep.split(/\n|\|/).map(s => s.trim()).filter(Boolean);
       if (!prepSteps.length) {
@@ -694,7 +951,6 @@
                          String(oProg.fastingRequired || "").includes("งด") ||
                          mainCode === "G2";
 
-      // อัปเดตหน้าบัตร
       document.getElementById("frontShortCode").textContent = shortCode;
       document.getElementById("backShortCode").textContent = shortCode;
       document.getElementById("frontProgLine1").textContent = line1;
@@ -703,21 +959,25 @@
       document.getElementById("pPosition").textContent = u.position || "-";
       document.getElementById("pDept").textContent = u.dept || "-";
 
-      // สถานะลงทะเบียน Real-time
       const statusChip = document.getElementById("statusChip");
+      const padSt = String(u.padStatus || "").trim();
       if (u.regStatus && u.regStatus.includes("สำเร็จ")) {
         statusChip.className = "status-chip status-done";
-        statusChip.textContent = `✅ ลงทะเบียนสำเร็จ${u.regTime ? " (" + u.regTime + ")" : ""}`;
+        if (padSt === "เสร็จสิ้น") {
+          statusChip.textContent = "✅ บันทึกข้อมูลส่งตรวจสำเร็จ";
+        } else {
+          statusChip.textContent = `✅ ลงทะเบียนสำเร็จ${u.regTime ? " (" + u.regTime + ")" : ""}`;
+        }
       } else {
         statusChip.className = "status-chip status-pending";
         statusChip.textContent = "⏳ รอลงทะเบียนหน้างาน";
       }
 
-      // อัปเดตหลังบัตร
+      updateQueueSectionUI();
+
       document.getElementById("backProgLines").innerHTML = `${line1}<br>${line2}`;
       document.getElementById("backExamText").textContent = examsText;
 
-      // ขั้นตอนการเตรียมตัวด้านนอกบัตร
       const fBadge = document.getElementById("fastingBadge");
       if (fastingYes) {
         fBadge.className = "fasting-badge fasting-yes";
@@ -728,12 +988,10 @@
       }
       document.getElementById("prepListOutside").innerHTML = prepSteps.map(s => `<li>${s}</li>`).join("");
 
-      // QR Code (บรรจุ cardDocId เพื่อความปลอดภัย ไม่มีเลขบัตร ปชช. ดิบใน QR)
       const frontQr = document.getElementById("frontQr");
       frontQr.innerHTML = "";
       new QRCode(frontQr, { text: cardDocId, width: 128, height: 128, correctLevel: QRCode.CorrectLevel.L });
 
-      // อัปเดตพื้นที่พิมพ์ / PDF
       document.getElementById("pPrintCode").textContent = shortCode;
       document.getElementById("pPrintCodeBack").textContent = shortCode;
       document.getElementById("pPrintProg").innerHTML = `${line1}<br>${line2}`;
