@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ระบบจัดการบัตรตรวจสุขภาพ & สแกนลงทะเบียน (Admin v2)</title>
+  <title>ระบบจัดการบัตรตรวจสุขภาพ & สแกนลงทะเบียน (Admin / Staff)</title>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -20,10 +20,15 @@
       box-shadow: 0 6px 18px rgba(15, 81, 50, 0.2);
     }
     .header h1 { font-size: 18px; font-weight: 800; }
-    .header p { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+    .header p { font-size: 12.5px; opacity: 0.92; margin-top: 2px; }
+    .role-badge {
+      display: inline-block; margin-top: 4px; padding: 1px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: rgba(254, 240, 138, 0.22);
+      color: #fef08a; border: 1px solid rgba(254, 240, 138, 0.45);
+    }
     .btn-logout {
       background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4);
-      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
 
     .card {
@@ -39,9 +44,9 @@
     }
     .tab-btn.active { background: #0f5132; color: #fff; border-color: #0f5132; }
 
-    label { display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-top: 10px; margin-bottom: 4px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-top: 8px; margin-bottom: 4px; }
     input[type="email"], input[type="password"], input[type="file"], input[type="text"], input[type="number"] {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none;
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; background: #fff;
     }
     input:focus { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12); }
 
@@ -52,6 +57,10 @@
     .btn:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-blue { background: #1d4ed8; }
     .btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-add-bp {
+      width: 100%; padding: 8px 12px; border: 1px dashed #0f5132; border-radius: 10px;
+      background: #f0fdf4; color: #0f5132; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
 
     .log-box {
       margin-top: 12px; padding: 12px; border-radius: 10px; background: #f8fafc;
@@ -62,22 +71,28 @@
 
     #qr-reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 10px; border: 1px solid #cbd5e1; }
 
-    /* Popup Modal กรอกน้ำหนัก ส่วนสูง ความดัน */
+    /* Modal Styles */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
       display: flex; align-items: center; justify-content: center;
       z-index: 999; padding: 14px;
     }
     .modal-box {
-      background: #fff; width: 100%; max-width: 440px; border-radius: 18px;
-      padding: 20px 18px; max-height: 92vh; overflow-y: auto;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      position: relative; background: #fff; width: 100%; max-width: 440px; border-radius: 18px;
+      padding: 18px 18px 20px; max-height: 92vh; overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+    }
+    .btn-close-x {
+      position: absolute; top: 14px; right: 14px;
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #475569; font-size: 15px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
     .modal-head {
-      border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px; padding-right: 32px;
     }
-    .scan-name { font-size: 19px; font-weight: 800; color: #0f5132; }
-    .scan-meta { font-size: 13.5px; color: #475569; margin-top: 3px; line-height: 1.45; }
+    .scan-name { font-size: 19px; font-weight: 800; color: #0f5132; line-height: 1.25; }
+    .scan-line { font-size: 13.5px; color: #334155; margin-top: 3px; line-height: 1.4; }
     .prog-tag {
       display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px;
       background: #0f5132; color: #fef08a; font-size: 12.5px; font-weight: 700;
@@ -89,31 +104,65 @@
     .st-wait { background: #fef3c7; color: #92400e; }
     .st-done { background: #dcfce7; color: #166534; }
 
-    .vital-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;
+    .vital-grid-3 {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
     }
-    .vital-grid label { margin-top: 0; }
+    .vital-grid-3 label { margin-top: 0; font-size: 12.5px; }
+
+    .bp-round-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 10px 12px; margin-top: 8px;
+    }
+    .bp-round-card.best-round {
+      background: #f0fdf4; border: 1.5px solid #16a34a;
+    }
+    .bp-round-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px;
+    }
+    .best-pill {
+      font-size: 11px; background: #16a34a; color: #fff; padding: 1px 8px; border-radius: 999px;
+    }
+    .bp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bp-pair label { margin-top: 0; font-size: 12px; }
+    .btn-del-round {
+      background: none; border: none; color: #dc2626; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
     .modal-actions {
       display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 16px;
     }
     .modal-actions .btn { margin-top: 0; }
+
+    /* Recheck Summary Box */
+    .recheck-card {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 12px 14px; margin-top: 8px; font-size: 14px; line-height: 1.6;
+    }
+    .recheck-divider { border-top: 1px dashed #cbd5e1; margin: 8px 0; }
+    .warn-banner {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: #fff7ed; border: 1.5px solid #f97316; color: #9a3412;
+      font-size: 13px; font-weight: 700; line-height: 1.45;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
       <div>
-        <h1>ระบบ Admin บัตรตรวจสุขภาพ รพ.กลาง</h1>
-        <p id="headerSub">อัปโหลดฐานข้อมูล & สแกนลงทะเบียนหน้างาน</p>
+        <h1>ระบบลงทะเบียนตรวจสุขภาพ รพ.กลาง</h1>
+        <p id="headerSub">สำหรับเจ้าหน้าที่หน้างานและผู้ดูแลระบบ</p>
+        <span id="roleBadge" class="role-badge hidden">-</span>
       </div>
       <button id="btnLogout" class="btn-logout hidden">ออกจากระบบ</button>
     </div>
 
-    <!-- ส่วนล็อกอิน Admin -->
+    <!-- ส่วนล็อกอิน (รองรับทั้ง Admin และ Staff) -->
     <div id="loginBox" class="card">
       <div class="card-title">🔐 เข้าสู่ระบบสำหรับเจ้าหน้าที่</div>
-      <label>อีเมล Admin (Firebase Authentication)</label>
-      <input type="email" id="adminEmail" placeholder="admin@checkup.local" />
+      <label>อีเมลผู้ใช้งาน (Admin / Staff)</label>
+      <input type="email" id="adminEmail" placeholder="staff@checkup.local" />
       <label>รหัสผ่าน</label>
       <input type="password" id="adminPass" placeholder="••••••••" />
       <button id="btnLogin" class="btn">เข้าสู่ระบบ</button>
@@ -122,16 +171,17 @@
 
     <!-- ส่วนทำงานหลักหลังล็อกอิน -->
     <div id="mainAdmin" class="hidden">
-      <div class="tabs">
+      <!-- แถบแท็บจะแสดงเฉพาะ Admin (Staff จะเห็นเฉพาะหน้าสแกนอย่างเดียว) -->
+      <div id="adminTabsBar" class="tabs hidden">
         <button id="tabScan" class="tab-btn active" type="button">📷 สแกนลงทะเบียนหน้างาน</button>
         <button id="tabSync" class="tab-btn" type="button">⬆️ อัปโหลด CSV ขึ้น Firebase</button>
       </div>
 
-      <!-- แท็บ 1: สแกน QR Code ลงทะเบียนหน้างาน -->
+      <!-- แท็บ 1: สแกน QR Code ลงทะเบียนหน้างาน (ทั้ง Admin และ Staff ใช้งานได้) -->
       <div id="panelScan" class="card">
         <div class="card-title">📷 สแกน QR Code บนบัตรผู้รับบริการ</div>
         <p style="font-size:13px; color:#475569; margin-bottom:8px;">
-          เมื่อสแกน QR Code จะมีหน้าต่างเด้งขึ้นให้กรอก <strong>น้ำหนัก ส่วนสูง ความดัน (SBP/DBP)</strong> เพื่อส่งเข้าคิว PAD ในชีท <code>Checkup_2570</code> และเปลี่ยนสถานะบัตรเป็นสีเขียวทันที
+          สแกน QR Code บนบัตรเพื่อกรอก <strong>น้ำหนัก ส่วนสูง ชีพจร และความดัน (สูงสุด 3 รอบ)</strong> ส่งเข้าคิวในชีท <code>Checkup_2570</code> และออกลำดับคิวประจำวันให้ผู้รับบริการทันที
         </p>
 
         <button id="btnToggleCam" class="btn btn-blue">เปิดกล้องสแกน QR Code</button>
@@ -139,7 +189,7 @@
         <div id="scanLog" class="log-box hidden"></div>
       </div>
 
-      <!-- แท็บ 2: อัปโหลด CSV จาก Google Sheets ขึ้น Firebase -->
+      <!-- แท็บ 2: อัปโหลด CSV (เฉพาะ Admin ระดับสูงสุดเท่านั้น) -->
       <div id="panelSync" class="hidden">
         <div class="card">
           <div class="card-title">1. อัปโหลดตารางโปรแกรมตรวจ (Program_Master.csv)</div>
@@ -166,12 +216,15 @@
     </div>
   </div>
 
-  <!-- หน้าต่างป๊อปอัพกรอกข้อมูลคัดกรอง (น้ำหนัก ส่วนสูง ความดัน) -->
+  <!-- หน้าต่างที่ 1: กรอกสัญญาณชีพ -->
   <div id="vitalModal" class="modal-backdrop hidden">
     <div class="modal-box">
+      <button type="button" class="btn-close-x" id="btnCloseVitalX">✕</button>
+
       <div class="modal-head">
         <div class="scan-name" id="srName">-</div>
-        <div class="scan-meta" id="srMeta">-</div>
+        <div class="scan-line" id="srPosition">-</div>
+        <div class="scan-line" id="srDept">-</div>
         <div>
           <span class="prog-tag" id="srProg">-</span>
           <span class="status-now st-wait" id="srStatus">-</span>
@@ -179,33 +232,66 @@
       </div>
 
       <div style="font-size:14px; font-weight:800; color:#0f5132; margin-bottom:8px;">
-        📝 กรอกข้อมูลสัญญาณชีพ (ส่งเข้าคิว PAD)
+        📝 กรอกข้อมูลสัญญาณชีพ
       </div>
 
-      <div class="vital-grid">
+      <div class="vital-grid-3">
         <div>
           <label for="inWeight">น้ำหนัก (kg) *</label>
-          <input type="number" step="0.1" id="inWeight" placeholder="เช่น 65.5" />
+          <input type="number" step="0.1" min="20" max="200" id="inWeight" placeholder="20-200" />
         </div>
         <div>
           <label for="inHeight">ส่วนสูง (cm) *</label>
-          <input type="number" step="0.1" id="inHeight" placeholder="เช่น 168" />
+          <input type="number" step="0.1" min="100" max="200" id="inHeight" placeholder="100-200" />
         </div>
         <div>
-          <label for="inSbp">ความดันบน (SBP) *</label>
-          <input type="number" id="inSbp" placeholder="เช่น 120" />
-        </div>
-        <div>
-          <label for="inDbp">ความดันล่าง (DBP) *</label>
-          <input type="number" id="inDbp" placeholder="เช่น 80" />
+          <label for="inPulse">ชีพจร (Pulse) *</label>
+          <input type="number" min="40" max="180" id="inPulse" placeholder="40-180" />
         </div>
       </div>
+
+      <!-- กล่องกรอกความดัน (รองรับสูงสุด 3 รอบ) -->
+      <div id="bpRoundsContainer"></div>
+      <button type="button" id="btnAddBpRound" class="btn-add-bp">+ เพิ่มรอบวัดความดัน (ครั้งที่ 2)</button>
 
       <div id="modalErr" class="log-box log-err hidden" style="margin-top:10px;"></div>
 
       <div class="modal-actions">
         <button id="btnCancelModal" class="btn btn-outline" type="button">ยกเลิก</button>
-        <button id="btnConfirmCheckin" class="btn" type="button">✅ บันทึก & ส่งคิว PAD</button>
+        <button id="btnPrecheck" class="btn" type="button">บันทึกข้อมูลส่งตรวจ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- หน้าต่างที่ 2: ป๊อปอัพสรุปข้อมูลให้เจ้าหน้าที่ตรวจสอบ (Recheck) -->
+  <div id="recheckModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <button type="button" class="btn-close-x" id="btnCloseRecheckX">✕</button>
+      <div style="font-size:17px; font-weight:800; color:#0f5132; margin-bottom:4px;">
+        🔍 ตรวจสอบความถูกต้องของข้อมูล
+      </div>
+      <div style="font-size:12.5px; color:#475569;">กรุณาทวนข้อมูลก่อนกดตกลงเพื่อส่งตรวจ</div>
+
+      <div class="recheck-card">
+        <div><strong id="rcName" style="font-size:16px; color:#0f5132;">-</strong></div>
+        <div id="rcPosition">-</div>
+        <div id="rcDept">-</div>
+        <div style="margin-top:4px;">
+          <span class="prog-tag" id="rcProg">-</span>
+          <span class="status-now st-done" id="rcStatus">พร้อมบันทึกข้อมูลส่งตรวจ</span>
+        </div>
+
+        <div class="recheck-divider"></div>
+        <div style="font-weight:700; color:#0f5132; margin-bottom:2px;">ข้อมูลที่คัดกรอง:</div>
+        <div id="rcVitals">-</div>
+        <div id="rcBpDetail" style="font-size:12.5px; color:#475569; margin-top:2px;">-</div>
+      </div>
+
+      <div id="rcWarnBanner" class="warn-banner hidden"></div>
+
+      <div class="modal-actions">
+        <button id="btnBackToEdit" class="btn btn-outline" type="button">แก้ไข</button>
+        <button id="btnConfirmFinal" class="btn" type="button">✅ ตกลง</button>
       </div>
     </div>
   </div>
@@ -213,7 +299,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
     // ======= 1. วาง firebaseConfig ของคุณตรงนี้ =======
@@ -225,9 +311,14 @@
       storageBucket: "heath-database.firebasestorage.app",
       messagingSenderId: "232410617494",
       appId: "1:232410617494:web:1b05681f16e87b029714b7"
-    };
-      
-    // ======= 2. วางลิงก์ GAS Web App (จากชีท Checkup_2570) ตรงนี้ =======
+    };   
+
+    // ======= 2. ระบุอีเมล Admin ระดับสูงสุด (อีเมลอื่นใน Firebase Auth จะเป็น Staff อัตโนมัติ) =======
+    const ADMIN_EMAILS = [
+      "occmedklang@gmail.com"
+    ];
+
+    // ======= 3. วางลิงก์ GAS Web App (จากชีท Checkup_2570) ตรงนี้ =======
     const GAS_CHECKIN_WEBHOOK = "https://script.google.com/macros/s/AKfycbyQglzYtAQeH9J9IIsLiAyqmaeVJc3NZ5rO4ltZANZO17FGelTeLM3BSfQy9CMO3oPN/exec";
     // =========================================================================
 
@@ -235,12 +326,16 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    let isAdminUser = false;
+    let currentUserEmail = "";
     let programRows = [];
     let staffRows = [];
     let html5QrCode = null;
     let cameraRunning = false;
     let currentScannedDocId = "";
     let currentScannedData = null;
+    let bpRounds = [{ sbp: "", dbp: "" }];
+    let preparedPayload = null;
 
     async function sha256(text) {
       const data = new TextEncoder().encode(text);
@@ -250,17 +345,48 @@
     function cleanDigits(v) { return String(v || "").replace(/[^0-9]/g, "").trim(); }
     function cleanStr(v) { return String(v || "").trim(); }
 
+    function getTodayKeyBkk() {
+      const now = new Date();
+      const bkk = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Bangkok" }));
+      const y = bkk.getFullYear();
+      const m = String(bkk.getMonth() + 1).padStart(2, "0");
+      const d = String(bkk.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
     onAuthStateChanged(auth, (user) => {
+      const roleBadge = document.getElementById("roleBadge");
+      const adminTabsBar = document.getElementById("adminTabsBar");
+      const panelSync = document.getElementById("panelSync");
+      const panelScan = document.getElementById("panelScan");
+
       if (user) {
+        currentUserEmail = (user.email || "").toLowerCase();
+        isAdminUser = ADMIN_EMAILS.map(e => e.toLowerCase()).includes(currentUserEmail);
+
         document.getElementById("loginBox").classList.add("hidden");
         document.getElementById("mainAdmin").classList.remove("hidden");
         document.getElementById("btnLogout").classList.remove("hidden");
         document.getElementById("headerSub").textContent = "ผู้ใช้งาน: " + user.email;
+        roleBadge.classList.remove("hidden");
+
+        if (isAdminUser) {
+          roleBadge.textContent = "👑 ระดับ: Admin (ผู้ดูแลระบบ)";
+          adminTabsBar.classList.remove("hidden");
+        } else {
+          roleBadge.textContent = "🩺 ระดับ: Staff (เจ้าหน้าที่หน้างาน)";
+          adminTabsBar.classList.add("hidden");
+          panelSync.classList.add("hidden");
+          panelScan.classList.remove("hidden");
+        }
       } else {
+        isAdminUser = false;
+        currentUserEmail = "";
         document.getElementById("loginBox").classList.remove("hidden");
         document.getElementById("mainAdmin").classList.add("hidden");
         document.getElementById("btnLogout").classList.add("hidden");
-        document.getElementById("headerSub").textContent = "อัปโหลดฐานข้อมูล & สแกนลงทะเบียนหน้างาน";
+        roleBadge.classList.add("hidden");
+        document.getElementById("headerSub").textContent = "สำหรับเจ้าหน้าที่หน้างานและผู้ดูแลระบบ";
       }
     });
 
@@ -274,7 +400,10 @@
         msg.classList.remove("hidden");
       }
     };
-    document.getElementById("btnLogout").onclick = () => signOut(auth);
+    document.getElementById("btnLogout").onclick = () => {
+      stopCamera();
+      signOut(auth);
+    };
 
     document.getElementById("tabScan").onclick = () => {
       document.getElementById("tabScan").classList.add("active");
@@ -283,6 +412,7 @@
       document.getElementById("panelSync").classList.add("hidden");
     };
     document.getElementById("tabSync").onclick = () => {
+      if (!isAdminUser) return;
       document.getElementById("tabSync").classList.add("active");
       document.getElementById("tabScan").classList.remove("active");
       document.getElementById("panelSync").classList.remove("hidden");
@@ -290,7 +420,7 @@
       stopCamera();
     };
 
-    // ================= 1. อัปโหลด Program_Master.csv =================
+    // ================= อัปโหลด CSV (เฉพาะ Admin) =================
     document.getElementById("fileProgram").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -307,6 +437,7 @@
     });
 
     document.getElementById("btnUploadProgram").onclick = async () => {
+      if (!isAdminUser) return;
       const btn = document.getElementById("btnUploadProgram");
       const log = document.getElementById("logProgram");
       btn.disabled = true;
@@ -342,7 +473,6 @@
       }
     };
 
-    // ================= 2. อัปโหลด Database_Master.csv =================
     document.getElementById("fileStaff").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -359,6 +489,7 @@
     });
 
     document.getElementById("btnUploadStaff").onclick = async () => {
+      if (!isAdminUser) return;
       const btn = document.getElementById("btnUploadStaff");
       const log = document.getElementById("logStaff");
       btn.disabled = true;
@@ -414,7 +545,92 @@
       }
     };
 
-    // ================= 3. สแกน QR Code -> เด้ง Popup กรอกสัญญาณชีพ =================
+    // ================= ระบบจัดการรอบวัดความดัน (สูงสุด 3 รอบ / เลือกรอบที่ดีที่สุด) =================
+    function findBestBpIndex(rounds) {
+      let bestIdx = -1;
+      let bestSbp = Infinity;
+      let bestDbp = Infinity;
+      rounds.forEach((r, idx) => {
+        const s = parseFloat(r.sbp);
+        const d = parseFloat(r.dbp);
+        if (!isNaN(s) && !isNaN(d) && s > d) {
+          if (s < bestSbp || (s === bestSbp && d < bestDbp)) {
+            bestSbp = s;
+            bestDbp = d;
+            bestIdx = idx;
+          }
+        }
+      });
+      return bestIdx;
+    }
+
+    function renderBpRounds() {
+      const container = document.getElementById("bpRoundsContainer");
+      const bestIdx = findBestBpIndex(bpRounds);
+      container.innerHTML = "";
+
+      bpRounds.forEach((r, idx) => {
+        const isBest = (idx === bestIdx && bpRounds.length > 1);
+        const card = document.createElement("div");
+        card.className = "bp-round-card" + (isBest ? " best-round" : "");
+        card.innerHTML = `
+          <div class="bp-round-head">
+            <div>
+              <span>ความดันโลหิต ครั้งที่ ${idx + 1} ${idx === 0 ? "*" : ""}</span>
+              ${isBest ? '<span class="best-pill">⭐ รอบที่ดีที่สุด (ส่งตรวจ)</span>' : ''}
+            </div>
+            ${idx > 0 ? `<button type="button" class="btn-del-round" data-idx="${idx}">ลบ</button>` : ''}
+          </div>
+          <div class="bp-pair">
+            <div>
+              <label>ความดันบน (SBP)</label>
+              <input type="number" min="60" max="200" class="bp-sbp-in" data-idx="${idx}" value="${r.sbp}" placeholder="60-200" />
+            </div>
+            <div>
+              <label>ความดันล่าง (DBP)</label>
+              <input type="number" min="40" max="130" class="bp-dbp-in" data-idx="${idx}" value="${r.dbp}" placeholder="40-130" />
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".bp-sbp-in").forEach(inp => {
+        inp.addEventListener("input", (e) => {
+          bpRounds[parseInt(e.target.dataset.idx, 10)].sbp = e.target.value;
+        });
+        inp.addEventListener("blur", () => renderBpRounds());
+      });
+      container.querySelectorAll(".bp-dbp-in").forEach(inp => {
+        inp.addEventListener("input", (e) => {
+          bpRounds[parseInt(e.target.dataset.idx, 10)].dbp = e.target.value;
+        });
+        inp.addEventListener("blur", () => renderBpRounds());
+      });
+      container.querySelectorAll(".btn-del-round").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          bpRounds.splice(parseInt(e.target.dataset.idx, 10), 1);
+          renderBpRounds();
+        });
+      });
+
+      const addBtn = document.getElementById("btnAddBpRound");
+      if (bpRounds.length >= 3) {
+        addBtn.classList.add("hidden");
+      } else {
+        addBtn.classList.remove("hidden");
+        addBtn.textContent = `+ เพิ่มรอบวัดความดัน (ครั้งที่ ${bpRounds.length + 1})`;
+      }
+    }
+
+    document.getElementById("btnAddBpRound").onclick = () => {
+      if (bpRounds.length < 3) {
+        bpRounds.push({ sbp: "", dbp: "" });
+        renderBpRounds();
+      }
+    };
+
+    // ================= กล้องสแกน QR Code =================
     async function stopCamera() {
       if (html5QrCode && cameraRunning) {
         await html5QrCode.stop();
@@ -463,8 +679,10 @@
         currentScannedData = snap.data();
         const u = currentScannedData;
 
+        // แสดงเฉพาะ ชื่อ ตำแหน่ง หน่วยงาน โปรแกรม สถานะ (ซ่อนเลขบัตรประชาชน)
         document.getElementById("srName").textContent = u.fullName || "-";
-        document.getElementById("srMeta").innerHTML = `ID: ${u.idCard || "-"} | ตำแหน่ง: ${u.position || "-"}<br>หน่วยงาน: ${u.dept || "-"}`;
+        document.getElementById("srPosition").textContent = `ตำแหน่ง: ${u.position || "-"}`;
+        document.getElementById("srDept").textContent = `หน่วยงาน: ${u.dept || "-"}`;
         document.getElementById("srProg").textContent = u.progOcc ? `${u.progMain}/${u.progOcc}` : u.progMain;
 
         const stEl = document.getElementById("srStatus");
@@ -476,14 +694,20 @@
           stEl.textContent = "⏳ รอลงทะเบียนหน้างาน";
         }
 
-        // เติมค่าเดิมถ้าเคยกรอกแล้ว หรือล้างช่องให้พร้อมกรอก
         document.getElementById("inWeight").value = u.weight || "";
         document.getElementById("inHeight").value = u.height || "";
-        document.getElementById("inSbp").value = u.sbp || "";
-        document.getElementById("inDbp").value = u.dbp || "";
-        document.getElementById("modalErr").classList.add("hidden");
+        document.getElementById("inPulse").value = u.pulse || "";
 
-        // เปิดหน้าต่างป๊อปอัพ
+        if (Array.isArray(u.bpRounds) && u.bpRounds.length > 0) {
+          bpRounds = u.bpRounds.map(item => ({ sbp: String(item.sbp || ""), dbp: String(item.dbp || "") }));
+        } else if (u.sbp && u.dbp) {
+          bpRounds = [{ sbp: String(u.sbp), dbp: String(u.dbp) }];
+        } else {
+          bpRounds = [{ sbp: "", dbp: "" }];
+        }
+        renderBpRounds();
+
+        document.getElementById("modalErr").classList.add("hidden");
         document.getElementById("vitalModal").classList.remove("hidden");
         setTimeout(() => document.getElementById("inWeight").focus(), 100);
       } catch (e) {
@@ -493,46 +717,168 @@
       }
     }
 
-    document.getElementById("btnCancelModal").onclick = () => {
+    function closeAllModals() {
       document.getElementById("vitalModal").classList.add("hidden");
-    };
+      document.getElementById("recheckModal").classList.add("hidden");
+    }
+    document.getElementById("btnCancelModal").onclick = closeAllModals;
+    document.getElementById("btnCloseVitalX").onclick = closeAllModals;
+    document.getElementById("btnCloseRecheckX").onclick = closeAllModals;
 
-    document.getElementById("btnConfirmCheckin").onclick = async () => {
-      if (!currentScannedDocId) return;
-      const weight = document.getElementById("inWeight").value.trim();
-      const height = document.getElementById("inHeight").value.trim();
-      const sbp = document.getElementById("inSbp").value.trim();
-      const dbp = document.getElementById("inDbp").value.trim();
-      const modalErr = document.getElementById("modalErr");
-      modalErr.classList.add("hidden");
+    // ================= ตรวจสอบค่า Min/Max และเปิดหน้าต่าง Recheck =================
+    document.getElementById("btnPrecheck").onclick = () => {
+      const errEl = document.getElementById("modalErr");
+      errEl.classList.add("hidden");
 
-      if (!weight || !height || !sbp || !dbp) {
-        modalErr.textContent = "⚠️ กรุณากรอก น้ำหนัก ส่วนสูง และความดัน (SBP/DBP) ให้ครบทุกช่อง";
-        modalErr.classList.remove("hidden");
+      const w = parseFloat(document.getElementById("inWeight").value);
+      const h = parseFloat(document.getElementById("inHeight").value);
+      const p = parseFloat(document.getElementById("inPulse").value);
+
+      if (isNaN(w) || isNaN(h) || isNaN(p)) {
+        errEl.textContent = "⚠️ กรุณากรอก น้ำหนัก ส่วนสูง และชีพจร ให้ครบทุกช่อง";
+        errEl.classList.remove("hidden");
         return;
       }
 
-      const btn = document.getElementById("btnConfirmCheckin");
+      const validRounds = [];
+      for (let i = 0; i < bpRounds.length; i++) {
+        const sStr = String(bpRounds[i].sbp || "").trim();
+        const dStr = String(bpRounds[i].dbp || "").trim();
+        if (!sStr && !dStr && i > 0) continue;
+        const s = parseFloat(sStr);
+        const d = parseFloat(dStr);
+        if (isNaN(s) || isNaN(d)) {
+          errEl.textContent = `⚠️ กรุณากรอกค่าความดันครั้งที่ ${i + 1} (SBP และ DBP) ให้ครบ`;
+          errEl.classList.remove("hidden");
+          return;
+        }
+        if (s <= d) {
+          errEl.textContent = `⚠️ ความดันครั้งที่ ${i + 1}: ค่าความดันบน (SBP) ต้องมากกว่าความดันล่าง (DBP)`;
+          errEl.classList.remove("hidden");
+          return;
+        }
+        validRounds.push({ round: i + 1, sbp: s, dbp: d });
+      }
+
+      if (validRounds.length === 0) {
+        errEl.textContent = "⚠️ กรุณากรอกความดันโลหิตอย่างน้อย 1 ครั้ง";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const bestIdx = findBestBpIndex(validRounds);
+      const bestBp = validRounds[bestIdx >= 0 ? bestIdx : 0];
+
+      // ตรวจสอบช่วง Min / Max ที่กำหนด
+      const warnings = [];
+      if (w < 20 || w > 200) warnings.push(`น้ำหนัก (${w} kg) อยู่นอกเกณฑ์ 20–200 kg`);
+      if (h < 100 || h > 200) warnings.push(`ส่วนสูง (${h} cm) อยู่นอกเกณฑ์ 100–200 cm`);
+      if (p < 40 || p > 180) warnings.push(`ชีพจร (${p} bpm) อยู่นอกเกณฑ์ 40–180`);
+      validRounds.forEach(r => {
+        if (r.sbp < 60 || r.sbp > 200) warnings.push(`ความดันบนครั้งที่ ${r.round} (${r.sbp}) อยู่นอกเกณฑ์ 60–200`);
+        if (r.dbp < 40 || r.dbp > 130) warnings.push(`ความดันล่างครั้งที่ ${r.round} (${r.dbp}) อยู่นอกเกณฑ์ 40–130`);
+      });
+
+      preparedPayload = {
+        weight: w,
+        height: h,
+        pulse: p,
+        sbp: bestBp.sbp,
+        dbp: bestBp.dbp,
+        bestRoundNo: bestBp.round,
+        bpRounds: validRounds
+      };
+
+      const u = currentScannedData;
+      document.getElementById("rcName").textContent = u.fullName || "-";
+      document.getElementById("rcPosition").textContent = `ตำแหน่ง: ${u.position || "-"}`;
+      document.getElementById("rcDept").textContent = `หน่วยงาน: ${u.dept || "-"}`;
+      document.getElementById("rcProg").textContent = u.progOcc ? `${u.progMain}/${u.progOcc}` : u.progMain;
+
+      document.getElementById("rcVitals").innerHTML =
+        `น้ำหนัก: <strong>${w} kg</strong> | ส่วนสูง: <strong>${h} cm</strong> | ชีพจร: <strong>${p} ครั้ง/นาที</strong><br>` +
+        `ความดันส่งตรวจ${validRounds.length > 1 ? ` (รอบที่ดีที่สุด ครั้งที่ ${bestBp.round})` : ""}: <strong>${bestBp.sbp}/${bestBp.dbp} mmHg</strong>`;
+
+      if (validRounds.length > 1) {
+        const listTxt = validRounds.map(r => `ครั้งที่ ${r.round}: ${r.sbp}/${r.dbp}`).join(" | ");
+        document.getElementById("rcBpDetail").textContent = `บันทึกทั้งหมด ${validRounds.length} รอบ (${listTxt})`;
+        document.getElementById("rcBpDetail").classList.remove("hidden");
+      } else {
+        document.getElementById("rcBpDetail").classList.add("hidden");
+      }
+
+      const warnBanner = document.getElementById("rcWarnBanner");
+      if (warnings.length > 0) {
+        warnBanner.innerHTML = `⚠️ เจ้าหน้าที่โปรดตรวจสอบข้อมูล (พบค่านอกเกณฑ์ที่กำหนด):<br>• ${warnings.join("<br>• ")}`;
+        warnBanner.classList.remove("hidden");
+      } else {
+        warnBanner.classList.add("hidden");
+      }
+
+      document.getElementById("vitalModal").classList.add("hidden");
+      document.getElementById("recheckModal").classList.remove("hidden");
+    };
+
+    document.getElementById("btnBackToEdit").onclick = () => {
+      document.getElementById("recheckModal").classList.add("hidden");
+      document.getElementById("vitalModal").classList.remove("hidden");
+    };
+
+    // ================= บันทึกจริง (ออกคิวรายวัน + อัปเดต Firebase + ส่งคิวเข้า Checkup_2570) =================
+    document.getElementById("btnConfirmFinal").onclick = async () => {
+      if (!currentScannedDocId || !preparedPayload) return;
+      const btn = document.getElementById("btnConfirmFinal");
       const log = document.getElementById("scanLog");
       btn.disabled = true;
       btn.textContent = "กำลังบันทึก...";
 
       try {
         const now = new Date();
+        const todayKey = getTodayKeyBkk();
         const timeStr = now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + " น.";
 
-        // 1. อัปเดต Firebase -> สถานะบนจอมือถือผู้รับบริการเปลี่ยนเป็นสีเขียว Real-time ทันที
-        await updateDoc(doc(db, "checkup_cards", currentScannedDocId), {
-          regStatus: "ลงทะเบียนสำเร็จ",
-          regTime: timeStr,
-          regTimestamp: now.toISOString(),
-          weight: weight,
-          height: height,
-          sbp: sbp,
-          dbp: dbp
+        const cardRef = doc(db, "checkup_cards", currentScannedDocId);
+        const counterRef = doc(db, "daily_counters", todayKey);
+
+        const queueResult = await runTransaction(db, async (tx) => {
+          const cardSnap = await tx.get(cardRef);
+          const counterSnap = await tx.get(counterRef);
+
+          const existingData = cardSnap.exists() ? cardSnap.data() : {};
+          let queueStr = "";
+          let queueInt = 0;
+
+          if (existingData.regDate === todayKey && existingData.queueNo) {
+            queueStr = existingData.queueNo;
+            queueInt = parseInt(existingData.queueInt || existingData.queueNo, 10);
+          } else {
+            queueInt = (counterSnap.exists() ? (counterSnap.data().count || 0) : 0) + 1;
+            queueStr = String(queueInt).padStart(3, "0");
+            tx.set(counterRef, { count: queueInt, updatedAt: now.toISOString() }, { merge: true });
+          }
+
+          // อัปเดตเฉพาะคีย์ที่ Firestore Rules อนุญาตสำหรับ Staff
+          tx.update(cardRef, {
+            regStatus: "ลงทะเบียนสำเร็จ",
+            padStatus: existingData.padStatus === "เสร็จสิ้น" ? "เสร็จสิ้น" : "รอคีย์",
+            regDate: todayKey,
+            regTime: timeStr,
+            regTimestamp: now.toISOString(),
+            queueNo: queueStr,
+            queueInt: queueInt,
+            weight: preparedPayload.weight,
+            height: preparedPayload.height,
+            pulse: preparedPayload.pulse,
+            sbp: preparedPayload.sbp,
+            dbp: preparedPayload.dbp,
+            bpRounds: preparedPayload.bpRounds,
+            checkedBy: currentUserEmail
+          });
+
+          return { queueStr, queueInt };
         });
 
-        // 2. ส่งข้อมูลเข้า Google Sheets (Checkup_2570) เพื่อส่งต่อคิวให้ PAD
+        // ส่งข้อมูลเข้าชีท Checkup_2570 (GAS Webhook)
         let sheetMsg = "(ยังไม่ได้ใส่ลิงก์ GAS_CHECKIN_WEBHOOK)";
         if (GAS_CHECKIN_WEBHOOK && !GAS_CHECKIN_WEBHOOK.startsWith("PUT_")) {
           await fetch(GAS_CHECKIN_WEBHOOK, {
@@ -540,33 +886,39 @@
             mode: "no-cors",
             body: JSON.stringify({
               action: "checkin_pad",
+              cardDocId: currentScannedDocId,
               idCard: currentScannedData.idCard,
               fullName: currentScannedData.fullName,
               progMain: currentScannedData.progMain,
               progOcc: currentScannedData.progOcc || "",
-              weight: weight,
-              height: height,
-              sbp: sbp,
-              dbp: dbp,
-              regTime: timeStr
+              weight: preparedPayload.weight,
+              height: preparedPayload.height,
+              sbp: preparedPayload.sbp,
+              dbp: preparedPayload.dbp,
+              pulse: preparedPayload.pulse,
+              queueNo: queueResult.queueStr,
+              queueInt: queueResult.queueInt,
+              regDate: todayKey,
+              regTime: timeStr,
+              checkedBy: currentUserEmail
             })
           });
           sheetMsg = "ส่งเข้าชีท Checkup_2570 (สถานะ: รอคีย์) เรียบร้อยแล้ว";
         }
 
-        document.getElementById("vitalModal").classList.add("hidden");
+        closeAllModals();
         log.className = "log-box log-ok";
         log.textContent =
-          `✅ ลงทะเบียนสำเร็จ: ${currentScannedData.fullName} (${timeStr})\n` +
-          `น้ำหนัก: ${weight} kg | ส่วนสูง: ${height} cm | BP: ${sbp}/${dbp}\n` +
+          `✅ บันทึกข้อมูลส่งตรวจสำเร็จ: ${currentScannedData.fullName}\n` +
+          `ลำดับคิวที่: ${queueResult.queueStr} (เวลา ${timeStr})\n` +
+          `น้ำหนัก: ${preparedPayload.weight} kg | ส่วนสูง: ${preparedPayload.height} cm | ชีพจร: ${preparedPayload.pulse} | BP: ${preparedPayload.sbp}/${preparedPayload.dbp}\n` +
           `Google Sheets: ${sheetMsg}`;
         log.classList.remove("hidden");
       } catch (e) {
-        modalErr.textContent = "❌ บันทึกไม่สำเร็จ: " + e.message;
-        modalErr.classList.remove("hidden");
+        alert("❌ บันทึกไม่สำเร็จ: " + e.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "✅ บันทึก & ส่งคิว PAD";
+        btn.textContent = "✅ ตกลง";
       }
     };
   </script>
