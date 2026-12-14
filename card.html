@@ -41,7 +41,7 @@
 
     .hidden { display: none !important; }
 
-    /* หัวเว็บแบรนด์ รพ.กลาง (รองรับ logo.png พร้อมตัวสำรองเครื่องหมาย +) */
+    /* หัวเว็บแบรนด์ รพ.กลาง */
     .page-brand {
       display: flex;
       align-items: center;
@@ -70,7 +70,7 @@
       width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
     }
     .brand-title { font-size: 16.5px; font-weight: 800; color: #0b3d26; line-height: 1.15; }
-    .brand-sub { font-size: 12px; color: #2d6a4f; }
+    .brand-sub { font-size: 11.5px; color: #2d6a4f; white-space: nowrap; }
     .btn-logout-mini {
       background: rgba(255,255,255,0.92); border: 1px solid rgba(15,81,50,0.25);
       color: #0f5132; font-size: 12px; font-weight: 700; padding: 5px 11px;
@@ -133,7 +133,7 @@
       margin-bottom: 14px;
     }
     .card-flipper {
-      position: relative; width: 100%; min-height: 268px;
+      position: relative; width: 100%; min-height: 280px;
       transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
       transform-style: preserve-3d; -webkit-transform-style: preserve-3d; cursor: pointer;
     }
@@ -179,39 +179,47 @@
     }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; display: inline-block; animation: livePulse 1.5s infinite; }
 
-    /* จัดวางด้านหน้าบัตรใหม่: โปรแกรมอยู่บน (ไม่มีกรอบ) + QR กึ่งกลางชิดขวาขยายใหญ่ขึ้น */
+    /* จัดหน้าบัตรให้สวยเหมือนภาพหลังบันทึก: โปรแกรมเต็มความกว้างด้านบน (ไม่มีกรอบ) + ชื่อคู่ QR กึ่งกลางขวา */
     .front-body {
-      position: relative; z-index: 2; flex: 1; padding: 9px 14px 9px;
+      position: relative; z-index: 2; flex: 1; padding: 10px 14px 9px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .front-main-grid {
-      flex: 1; display: flex; align-items: stretch; justify-content: space-between; gap: 10px;
+    .prog-top-full {
+      width: 100%; line-height: 1.25; margin-bottom: 6px;
     }
-    .front-left-col {
-      flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between;
-      padding: 2px 0 4px;
+    .prog-line1 {
+      font-size: 13.5px; font-weight: 800; color: #fef08a;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .prog-block { line-height: 1.25; }
-    .prog-line1 { font-size: 13px; font-weight: 800; color: #fef08a; }
-    .prog-line2 { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.94); }
-    .person-block { line-height: 1.32; margin-top: 8px; }
-    .person-name { font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; text-shadow: 0 1px 2px rgba(0,0,0,0.22); }
-    .person-sub { font-size: 12px; color: rgba(255,255,255,0.95); }
+    .prog-line2 {
+      font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.95);
+    }
+    .front-middle-row {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .person-block {
+      flex: 1; min-width: 0; line-height: 1.35;
+    }
+    .person-name {
+      font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 3px; text-shadow: 0 1px 2px rgba(0,0,0,0.22);
+    }
+    .person-sub { font-size: 12px; color: rgba(255,255,255,0.95); line-height: 1.4; }
 
-    .front-right-col {
-      display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0;
-    }
     .qr-badge-box {
       background: #ffffff; padding: 6px 6px 5px; border-radius: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-      display: flex; flex-direction: column; align-items: center; width: 104px;
+      display: flex; flex-direction: column; align-items: center; width: 108px; flex-shrink: 0;
     }
-    .qr-target { width: 88px; height: 88px; }
-    .qr-target img, .qr-target canvas { width: 88px !important; height: 88px !important; display: block; }
-    .qr-caption { font-size: 8.5px; color: #0f172a; font-weight: 700; margin-top: 3px; line-height: 1.1; text-align: center; }
+    .qr-target { width: 92px; height: 92px; }
+    .qr-target img, .qr-target canvas { width: 92px !important; height: 92px !important; display: block; }
+    .qr-caption {
+      font-size: 8.5px; color: #0f172a; font-weight: 700; margin-top: 3px;
+      line-height: 1.1; text-align: center; white-space: nowrap; letter-spacing: -0.2px;
+    }
 
     .front-bottom {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-top: 6px; margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.24);
+      padding-top: 6px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.24);
     }
     .status-chip { font-size: 11.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
     .status-pending { background: #fef3c7; color: #92400e; }
@@ -301,17 +309,17 @@
     }
     .queue-meta { font-size: 12px; color: #475569; }
 
-    /* ปุ่มบันทึกไฟล์ (PNG) */
+    /* ปุ่มบันทึกไฟล์ */
     .actions-stack { margin-bottom: 14px; }
     .btn-save-file {
-      width: 100%; border: 1.5px solid rgba(15, 81, 50, 0.3); border-radius: 12px; padding: 12px 14px;
+      width: 100%; border: 1.5px solid rgba(15, 81, 50, 0.28); border-radius: 12px; padding: 11px 14px;
       font-size: 15px; font-weight: 800; cursor: pointer; background: rgba(255, 255, 255, 0.97);
       color: #0f5132; display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.09);
+      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.08);
     }
     .btn-save-file:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    /* กล่องขั้นตอนการเตรียมตัว (ย้ายป้ายงดอาหารลงมาอีกบรรทัดไม่เบียดกัน) */
+    /* กล่องขั้นตอนการเตรียมตัว */
     .prep-card {
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-radius: 16px;
       padding: 14px 16px; border: 1px solid rgba(15, 81, 50, 0.14); box-shadow: 0 6px 18px rgba(15, 81, 50, 0.07);
@@ -358,49 +366,58 @@
       box-shadow: 0 6px 14px rgba(15, 81, 50, 0.25);
     }
 
-    /* ================= ป๊อปอัพแสดงรูปบัตรตรวจที่สร้างแล้ว (.png) ================= */
+    /* ================= ป๊อปอัพแสดงรูปบัตร (.png) — ย่อขนาดพอดีจอ ไม่โดนแถบบน/ล่างมือถือบัง ================= */
     .save-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
       display: flex; align-items: center; justify-content: center;
-      z-index: 9998; padding: 14px;
+      z-index: 9998; padding: 18px 16px;
     }
     .save-modal-box {
-      background: #ffffff; width: 100%; max-width: 420px; max-height: 92vh;
-      border-radius: 18px; padding: 14px; display: flex; flex-direction: column;
-      box-shadow: 0 20px 44px rgba(0,0,0,0.35);
+      background: #ffffff; width: 100%; max-width: 340px;
+      max-height: 76vh;
+      max-height: 76dvh;
+      border-radius: 16px; padding: 12px; display: flex; flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
     }
     .save-modal-head {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 8px; flex-shrink: 0;
     }
-    .save-modal-title { font-size: 16px; font-weight: 800; color: #0f5132; }
+    .save-modal-title { font-size: 15px; font-weight: 800; color: #0f5132; }
     .btn-save-close {
-      width: 30px; height: 30px; border-radius: 50%; border: 1px solid #cbd5e1;
-      background: #f8fafc; color: #475569; font-size: 15px; font-weight: 800; cursor: pointer;
+      padding: 4px 12px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #f1f5f9; color: #334155; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .save-tip-banner {
       background: #fefce8; border: 1px solid #fde047; color: #854d0e;
-      border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 700;
-      line-height: 1.4; margin-bottom: 10px; text-align: center;
+      border-radius: 9px; padding: 6px 9px; font-size: 12px; font-weight: 700;
+      line-height: 1.35; margin-bottom: 8px; text-align: center; flex-shrink: 0;
     }
     .save-preview-scroll {
-      overflow-y: auto; flex: 1; border-radius: 12px; border: 1px solid #cbd5e1;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      flex: 1; min-height: 0;
+      border-radius: 10px; border: 1px solid #cbd5e1;
       background: #f1f5f9; padding: 6px; text-align: center;
     }
     .save-preview-scroll img {
-      width: 100%; height: auto; border-radius: 8px; display: block;
+      width: 100%; max-width: 245px; height: auto; margin: 0 auto;
+      border-radius: 8px; display: block;
       -webkit-touch-callout: default;
     }
     .save-modal-actions {
-      display: flex; gap: 8px; margin-top: 10px;
+      display: flex; gap: 6px; margin-top: 9px; flex-shrink: 0;
     }
     .btn-dl-png {
-      flex: 1; border: none; border-radius: 11px; padding: 11px 10px;
-      background: #0f5132; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+      flex: 1; border: none; border-radius: 10px; padding: 9px 8px;
+      background: #0f5132; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .btn-share-png {
-      flex: 1; border: none; border-radius: 11px; padding: 11px 10px;
-      background: #1d4ed8; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+      flex: 1; border: none; border-radius: 10px; padding: 9px 8px;
+      background: #1d4ed8; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-close-bottom {
+      border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 14px;
+      background: #fff; color: #334155; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
     /* ================= เทมเพลตซ่อนนอกจอสำหรับสร้างไฟล์ PNG (แนวตั้งใบเดียวจบ) ================= */
@@ -448,27 +465,27 @@
     }
     .exp-card-body {
       padding: 13px 15px 15px;
-      display: flex; align-items: stretch; justify-content: space-between; gap: 12px;
-      min-height: 180px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 192px;
     }
-    .exp-left-col {
-      flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between;
+    .exp-prog-top {
+      width: 100%; line-height: 1.3; margin-bottom: 8px;
     }
-    .exp-prog-line1 { font-size: 14px; font-weight: 800; color: #fef08a; line-height: 1.3; }
+    .exp-prog-line1 { font-size: 14.5px; font-weight: 800; color: #fef08a; }
     .exp-prog-line2 { font-size: 13px; font-weight: 600; color: #ffffff; opacity: 0.95; }
-    .exp-person-block { margin-top: 14px; }
+    .exp-mid-row {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .exp-person-block { flex: 1; min-width: 0; }
     .exp-person-name { font-size: 21px; font-weight: 800; line-height: 1.3; margin-bottom: 5px; }
     .exp-person-meta { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,0.96); }
-    .exp-right-col {
-      display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0;
-    }
     .exp-qr-box {
       background: #ffffff; padding: 8px 8px 6px; border-radius: 12px;
-      width: 124px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      width: 124px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.22); flex-shrink: 0;
     }
     .exp-qr-target { width: 106px; height: 106px; margin: 0 auto; }
     .exp-qr-target img, .exp-qr-target canvas { width: 106px !important; height: 106px !important; display: block; }
-    .exp-qr-cap { font-size: 9.5px; font-weight: 800; color: #0f172a; margin-top: 4px; line-height: 1.15; }
+    .exp-qr-cap { font-size: 9.5px; font-weight: 800; color: #0f172a; margin-top: 4px; line-height: 1.15; white-space: nowrap; }
 
     .exp-info-card {
       background: #ffffff; border-radius: 14px; padding: 14px 16px;
@@ -517,22 +534,23 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัพแสดงไฟล์รูปบัตร (.png) สำหรับกดบันทึก / แตะค้างเซฟบนมือถือทุกรุ่น -->
-  <div id="saveImgModal" class="save-modal-backdrop hidden">
+  <!-- ป๊อปอัพแสดงไฟล์รูปบัตร (.png) กดปิดง่าย ไม่โดนแถบบน/ล่างบัง -->
+  <div id="saveImgModal" class="save-modal-backdrop hidden" onclick="if(event.target===this) closeSaveModal()">
     <div class="save-modal-box">
       <div class="save-modal-head">
-        <div class="save-modal-title">🖼️ รูปบัตรตรวจสุขภาพ (.png)</div>
-        <button type="button" class="btn-save-close" onclick="closeSaveModal()">✕</button>
+        <div class="save-modal-title">รูปบัตรตรวจสุขภาพ (.png)</div>
+        <button type="button" class="btn-save-close" onclick="closeSaveModal()">✕ ปิด</button>
       </div>
       <div class="save-tip-banner" id="saveTipBanner">
-        📱 วิธีบันทึกบนมือถือ/LINE: แตะค้างที่รูปบัตรด้านล่าง แล้วเลือก "บันทึกรูปภาพ"
+        แตะค้างที่รูปด้านล่าง แล้วเลือก "บันทึกรูปภาพ"
       </div>
       <div class="save-preview-scroll">
         <img id="savedCardPreviewImg" src="" alt="บัตรตรวจสุขภาพอิเล็กทรอนิกส์" />
       </div>
       <div class="save-modal-actions">
-        <button type="button" class="btn-dl-png" onclick="triggerPngDownload()">📥 ดาวน์โหลดรูป</button>
-        <button type="button" class="btn-share-png hidden" id="btnSharePng" onclick="triggerPngShare()">📤 แชร์ / บันทึก</button>
+        <button type="button" class="btn-dl-png" onclick="triggerPngDownload()">ดาวน์โหลด</button>
+        <button type="button" class="btn-share-png hidden" id="btnSharePng" onclick="triggerPngShare()">แชร์ / บันทึก</button>
+        <button type="button" class="btn-close-bottom" onclick="closeSaveModal()">ปิด</button>
       </div>
     </div>
   </div>
@@ -557,7 +575,7 @@
 
     <!-- ส่วนที่ 1: หน้ายืนยันตัวตน -->
     <div id="authSection" class="auth-card">
-      <div class="auth-title">🔒 ยืนยันตัวตนเพื่อเปิดบัตรตรวจสุขภาพ</div>
+      <div class="auth-title">ยืนยันตัวตนเพื่อเปิดบัตรตรวจสุขภาพ</div>
       <div class="auth-sub">เลือกช่องทางที่สะดวกเพื่อตรวจสอบโปรแกรมตรวจและการเตรียมตัวของท่าน</div>
 
       <div class="mode-tabs">
@@ -606,26 +624,25 @@
               </div>
 
               <div class="front-body">
-                <div class="front-main-grid">
-                  <div class="front-left-col">
-                    <div class="prog-block">
-                      <div class="prog-line1" id="frontProgLine1">-</div>
-                      <div class="prog-line2" id="frontProgLine2">-</div>
-                    </div>
-                    <div class="person-block">
-                      <div class="person-name" id="pName">-</div>
-                      <div class="person-sub">
-                        ตำแหน่ง: <strong id="pPosition">-</strong><br />
-                        หน่วยงาน: <span id="pDept">-</span>
-                      </div>
+                <!-- โปรแกรมและช่วงอายุ เต็มความกว้างด้านบน ไม่มีกรอบ -->
+                <div class="prog-top-full">
+                  <div class="prog-line1" id="frontProgLine1">-</div>
+                  <div class="prog-line2" id="frontProgLine2">-</div>
+                </div>
+
+                <!-- ชื่อ-ตำแหน่ง-หน่วยงาน คู่กับ QR Code กึ่งกลางชิดขวา -->
+                <div class="front-middle-row">
+                  <div class="person-block">
+                    <div class="person-name" id="pName">-</div>
+                    <div class="person-sub">
+                      ตำแหน่ง: <strong id="pPosition">-</strong><br />
+                      หน่วยงาน: <span id="pDept">-</span>
                     </div>
                   </div>
 
-                  <div class="front-right-col">
-                    <div class="qr-badge-box">
-                      <div class="qr-target" id="frontQr"></div>
-                      <div class="qr-caption">สำหรับลงทะเบียนหน้างาน</div>
-                    </div>
+                  <div class="qr-badge-box">
+                    <div class="qr-target" id="frontQr"></div>
+                    <div class="qr-caption">สำหรับลงทะเบียนหน้างาน</div>
                   </div>
                 </div>
 
@@ -677,17 +694,18 @@
         <div class="queue-meta" id="queueMetaText">ประจำวันที่ -</div>
       </div>
 
-      <!-- ปุ่มบันทึกไฟล์ (PNG ใช้ได้ทุกรุ่น ทุกเบราว์เซอร์ รวมถึงใน LINE) -->
+      <!-- ปุ่มบันทึกไฟล์ -->
       <div class="actions-stack">
         <button id="btnSaveFile" class="btn-save-file" type="button" onclick="handleSaveFile()">
-          💾 บันทึกไฟล์
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="btnSaveFileText">บันทึกไฟล์</span>
         </button>
       </div>
 
       <!-- กล่องขั้นตอนการเตรียมตัวก่อนตรวจ -->
       <div class="prep-card">
         <div class="prep-card-head">
-          <div class="prep-card-title">📋 ขั้นตอนการเตรียมตัวก่อนตรวจ</div>
+          <div class="prep-card-title">ขั้นตอนการเตรียมตัวก่อนตรวจ</div>
           <span class="fasting-badge fasting-no" id="fastingBadge">-</span>
         </div>
         <ol class="prep-ol" id="prepListOutside"></ol>
@@ -716,11 +734,11 @@
         <span class="exp-ribbon-code" id="expShortCode">-</span>
       </div>
       <div class="exp-card-body">
-        <div class="exp-left-col">
-          <div>
-            <div class="exp-prog-line1" id="expProgLine1">-</div>
-            <div class="exp-prog-line2" id="expProgLine2">-</div>
-          </div>
+        <div class="exp-prog-top">
+          <div class="exp-prog-line1" id="expProgLine1">-</div>
+          <div class="exp-prog-line2" id="expProgLine2">-</div>
+        </div>
+        <div class="exp-mid-row">
           <div class="exp-person-block">
             <div class="exp-person-name" id="expName">-</div>
             <div class="exp-person-meta">
@@ -728,8 +746,6 @@
               หน่วยงาน: <span id="expDept">-</span>
             </div>
           </div>
-        </div>
-        <div class="exp-right-col">
           <div class="exp-qr-box">
             <div class="exp-qr-target" id="expQr"></div>
             <div class="exp-qr-cap">สำหรับลงทะเบียนหน้างาน</div>
@@ -765,7 +781,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc, getDocs, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    
+
     // =========================================================================
     // ======= 1. วาง firebaseConfig และ LIFF_ID ของคุณตรงนี้ =======
     // =========================================================================
@@ -800,6 +816,13 @@
 
     let generatedPngDataUrl = "";
     let generatedPngFileName = "บัตรตรวจสุขภาพ.png";
+
+    // รายการขั้นตอนการเตรียมตัวมาตรฐาน (แสดงใต้ป้ายงดน้ำ-อาหาร)
+    const STANDARD_PREP_STEPS = [
+      "ขอความร่วมมือบุคลากรทุกคน ลงทะเบียนล่วงหน้าก่อนเข้ารับการตรวจสุขภาพและตรวจสอบข้อมูลให้เป็นปัจจุบัน",
+      "โปรดแสดงบัตรตรวจสุขภาพให้กับเจ้าหน้าที่ จุดคัดกรอง ในวันที่เข้ารับการตรวจ",
+      "โปรดตรวจสอบวัน เวลา และสถานที่ที่กำหนดก่อนเข้ารับการตรวจสุขภาพ"
+    ];
 
     async function sha256(text) {
       const data = new TextEncoder().encode(text);
@@ -853,7 +876,7 @@
       document.getElementById("cardFlipper").classList.toggle("is-flipped");
     };
 
-    // ================= สร้างและบันทึกไฟล์ PNG (ใช้ได้ทุกเครื่อง/ทุกเบราว์เซอร์/ใน LINE) =================
+    // ================= สร้างและบันทึกไฟล์ PNG =================
     window.closeSaveModal = function() {
       document.getElementById("saveImgModal").classList.add("hidden");
     };
@@ -885,20 +908,20 @@
 
     window.handleSaveFile = async function() {
       const btn = document.getElementById("btnSaveFile");
+      const btnTxt = document.getElementById("btnSaveFileText");
       if (!latestUserData || typeof html2canvas === "undefined") {
         alert("กรุณารอสักครู่แล้วลองกดบันทึกไฟล์ใหม่อีกครั้ง");
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "⏳ กำลังสร้างรูปบัตร...";
+      btnTxt.textContent = "กำลังสร้างรูปบัตร...";
 
       try {
         if (document.fonts && document.fonts.ready) {
           await document.fonts.ready;
         }
 
-        // แปลง QR ในเทมเพลตส่งออกเป็นรูปภาพ PNG โดยตรงเพื่อให้คมชัด 100% บน iPhone/Android
         const expQrEl = document.getElementById("expQr");
         const qrCanvas = expQrEl.querySelector("canvas");
         if (qrCanvas) {
@@ -919,7 +942,6 @@
           });
           generatedPngDataUrl = canvas.toDataURL("image/png");
         } catch (taintErr) {
-          // กรณีทดสอบเปิดไฟล์จากเครื่องตรงๆ (file://) ที่เบราว์เซอร์บล็อกโลโก้ ให้ซ่อนรูปชั่วคราวแล้วจับภาพใหม่
           const expLogoImg = document.getElementById("expLogoImg");
           const expLogoFb = document.getElementById("expLogoFallback");
           const prevDisplay = expLogoImg.style.display;
@@ -941,7 +963,6 @@
 
         document.getElementById("savedCardPreviewImg").src = generatedPngDataUrl;
 
-        // ตรวจสอบว่าเบราว์เซอร์รองรับปุ่มแชร์ไฟล์ลงอัลบั้มหรือไม่
         const shareBtn = document.getElementById("btnSharePng");
         let canShareFile = false;
         try {
@@ -955,9 +976,9 @@
         const isMobile = /Android|iPhone|iPad|iPod|Line\//i.test(navigator.userAgent || "");
         const tipEl = document.getElementById("saveTipBanner");
         if (isMobile) {
-          tipEl.textContent = "📱 แตะค้างที่รูปบัตรด้านล่าง แล้วเลือก 'บันทึกรูปภาพ' (หรือกดปุ่มด้านล่าง)";
+          tipEl.textContent = "แตะค้างที่รูปด้านล่าง แล้วเลือก 'บันทึกรูปภาพ' (หรือกดปุ่มด้านล่าง)";
         } else {
-          tipEl.textContent = "💻 ระบบดาวน์โหลดไฟล์รูปบัตร (.png) ลงคอมพิวเตอร์ให้แล้ว สามารถเปิดดูหรือสั่งพิมพ์ลงกระดาษ A4 ได้ทันที";
+          tipEl.textContent = "ดาวน์โหลดไฟล์รูปบัตร (.png) ลงเครื่องให้แล้ว สามารถเปิดดูหรือสั่งพิมพ์ได้ทันที";
           window.triggerPngDownload();
         }
 
@@ -966,7 +987,7 @@
         alert("ไม่สามารถสร้างรูปบัตรได้: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "💾 บันทึกไฟล์";
+        btnTxt.textContent = "บันทึกไฟล์";
       }
     };
 
@@ -1057,7 +1078,7 @@
         if (liff.isLoggedIn()) {
           const profile = await liff.getProfile();
           liffUserId = profile.userId;
-          statusBox.textContent = `✅ เชื่อมต่อบัญชี LINE แล้ว (${profile.displayName})`;
+          statusBox.textContent = `เชื่อมต่อบัญชี LINE แล้ว (${profile.displayName})`;
         } else if (isInLineClient) {
           liff.login();
         } else {
@@ -1253,21 +1274,6 @@
       ];
       const examsText = combinedExams.length ? combinedExams.join(", ") : "กรุณาติดต่อเจ้าหน้าที่เพื่อตรวจสอบรายการตรวจ";
 
-      // ตัดข้อที่ซ้ำซ้อนเรื่องงดน้ำ-อาหารออก (เพราะแสดงป้ายชัดเจนไว้ด้านบนแล้ว)
-      const rawPrep = [mProg.prepSteps, oProg.prepSteps].filter(Boolean).join("\n");
-      let prepSteps = rawPrep
-        .split(/\n|\|/)
-        .map(s => s.trim())
-        .filter(Boolean)
-        .filter(s => !/(งดน้ำ|งดอาหาร|ไม่ต้องงด)/.test(s));
-
-      if (!prepSteps.length) {
-        prepSteps = [
-          "เตรียมบัตรประชาชนตัวจริงสำหรับยืนยันตัวตน ณ จุดลงทะเบียน",
-          "โปรดตรวจสอบวัน เวลา และสถานที่ก่อนเข้ารับการตรวจ"
-        ];
-      }
-
       const isNeedFasting = (val) => {
         const s = String(val || "").trim().toLowerCase();
         if (!s || s === "false" || s.includes("ไม่")) return false;
@@ -1279,8 +1285,8 @@
 
       const fastingBadgeClass = fastingYes ? "fasting-badge fasting-yes" : "fasting-badge fasting-no";
       const fastingBadgeText = fastingYes
-        ? "⚠️ งดน้ำ-อาหาร 8–12 ชม. ก่อนเจาะเลือด (จิบน้ำเปล่าได้เล็กน้อย)"
-        : "✅ ไม่ต้องงดน้ำ-อาหาร ก่อนเจาะเลือด (รับประทานอาหารได้ตามปกติ)";
+        ? "⚠️ งดน้ำ-อาหาร 8–12 ชม. ก่อนเจาะเลือด"
+        : "✅ ไม่ต้องงดน้ำ-อาหาร ก่อนเจาะเลือด";
 
       // อัปเดตหน้าบัตรบนหน้าจอ
       document.getElementById("frontShortCode").textContent = shortCode;
@@ -1314,12 +1320,12 @@
       fBadge.className = fastingBadgeClass;
       fBadge.textContent = fastingBadgeText;
 
-      const prepHtml = prepSteps.map(s => `<li>${escHtml(s)}</li>`).join("");
+      const prepHtml = STANDARD_PREP_STEPS.map(s => `<li>${escHtml(s)}</li>`).join("");
       document.getElementById("prepListOutside").innerHTML = prepHtml;
 
       const frontQr = document.getElementById("frontQr");
       frontQr.innerHTML = "";
-      new QRCode(frontQr, { text: cardDocId, width: 176, height: 176, correctLevel: QRCode.CorrectLevel.L });
+      new QRCode(frontQr, { text: cardDocId, width: 184, height: 184, correctLevel: QRCode.CorrectLevel.L });
 
       // อัปเดตเทมเพลตส่งออกรูปบัตร (.png)
       document.getElementById("expShortCode").textContent = shortCode;
