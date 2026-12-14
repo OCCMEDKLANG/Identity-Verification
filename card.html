@@ -133,7 +133,7 @@
       margin-bottom: 14px;
     }
     .card-flipper {
-      position: relative; width: 100%; min-height: 296px;
+      position: relative; width: 100%; min-height: 272px;
       transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
       transform-style: preserve-3d; -webkit-transform-style: preserve-3d; cursor: pointer;
     }
@@ -181,11 +181,11 @@
 
     /* จัดหน้าบัตรให้สวยเหมือนภาพหลังบันทึก: โปรแกรมเต็มความกว้างด้านบน (ไม่มีกรอบ) + ชื่อคู่ QR กึ่งกลางขวา */
     .front-body {
-      position: relative; z-index: 2; flex: 1; padding: 10px 14px 9px;
+      position: relative; z-index: 2; flex: 1; padding: 8px 14px 8px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .prog-top-full {
-      width: 100%; line-height: 1.25; margin-bottom: 6px;
+      width: 100%; line-height: 1.22; margin-bottom: 4px;
     }
     .prog-line1 {
       font-size: 13.5px; font-weight: 800; color: #fef08a;
@@ -201,17 +201,17 @@
       flex: 1; min-width: 0; line-height: 1.35;
     }
     .person-name {
-      font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      margin-bottom: 3px; text-shadow: 0 1px 2px rgba(0,0,0,0.22);
+      font-size: 17.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 2px; text-shadow: 0 1px 2px rgba(0,0,0,0.22);
     }
-    .person-sub { font-size: 12px; color: rgba(255,255,255,0.95); line-height: 1.4; }
+    .person-sub { font-size: 11.8px; color: rgba(255,255,255,0.95); line-height: 1.36; }
 
     .qr-badge-box {
-      background: #ffffff; padding: 6px 6px 5px; border-radius: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-      display: flex; flex-direction: column; align-items: center; width: 108px; flex-shrink: 0;
+      background: #ffffff; padding: 5px 5px 4px; border-radius: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      display: flex; flex-direction: column; align-items: center; width: 102px; flex-shrink: 0;
     }
-    .qr-target { width: 92px; height: 92px; }
-    .qr-target img, .qr-target canvas { width: 92px !important; height: 92px !important; display: block; }
+    .qr-target { width: 88px; height: 88px; }
+    .qr-target img, .qr-target canvas { width: 88px !important; height: 88px !important; display: block; }
     .qr-caption {
       font-size: 8.5px; color: #0f172a; font-weight: 700; margin-top: 3px;
       line-height: 1.1; text-align: center; white-space: nowrap; letter-spacing: -0.2px;
@@ -262,13 +262,16 @@
     .back-body { padding: 8px 13px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .back-exam-box {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 10px;
-      flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; margin-bottom: 7px;
+      flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; margin-bottom: 6px;
     }
-    .back-exam-top { display: flex; flex-direction: column; gap: 2px; }
-    .back-sec-title { font-size: 11.5px; font-weight: 800; color: #0f5132; line-height: 1.2; }
-    .back-prog-lines { font-size: 11px; font-weight: 700; color: #334155; line-height: 1.25; margin-bottom: 3px; }
-    .back-exam-list { font-size: 11.5px; color: #1e293b; line-height: 1.38; }
-    .back-note-inside { font-size: 9.8px; font-weight: 600; color: #dc2626; line-height: 1.28; padding-top: 4px; border-top: 1px dashed #fecaca; }
+    .back-exam-top { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; flex: 1; min-height: 0; }
+    .back-prog-group { display: flex; flex-direction: column; gap: 1px; }
+    .back-group-head { font-size: 11.2px; font-weight: 800; color: #0f5132; line-height: 1.25; }
+    .back-group-age { font-size: 10.8px; font-weight: 700; color: #475569; line-height: 1.25; margin-bottom: 1px; }
+    .back-exam-list { font-size: 11px; color: #1e293b; line-height: 1.35; }
+    .back-occ-group { margin-top: 4px; padding-top: 4px; border-top: 1px dashed #cbd5e1; }
+    .back-occ-head { color: #b45309; }
+    .back-note-inside { font-size: 9.5px; font-weight: 600; color: #dc2626; line-height: 1.28; padding-top: 4px; border-top: 1px dashed #fecaca; flex-shrink: 0; }
     .back-bottom { display: flex; align-items: center; justify-content: flex-end; padding-top: 6px; border-top: 1px solid #e2e8f0; }
     .back-flip-cue { font-size: 11px; font-weight: 700; color: #0f5132; }
 
@@ -400,7 +403,7 @@
       background: #f1f5f9; padding: 6px; text-align: center;
     }
     .save-preview-scroll img {
-      width: 100%; max-width: 245px; height: auto; margin: 0 auto;
+      width: 100%; max-width: 275px; height: auto; margin: 0 auto;
       border-radius: 8px; display: block;
       -webkit-touch-callout: default;
     }
@@ -504,7 +507,13 @@
       font-size: 11.5px; font-weight: 800; background: #0f5132; color: #fef08a;
       padding: 2px 10px; border-radius: 999px;
     }
-    .exp-exam-text { font-size: 13.5px; color: #1e293b; line-height: 1.55; margin-bottom: 9px; }
+    .exp-prog-group { margin-bottom: 8px; }
+    .exp-prog-group:last-of-type { margin-bottom: 9px; }
+    .exp-group-head { font-size: 13.5px; font-weight: 800; color: #0f5132; line-height: 1.3; }
+    .exp-group-age { font-size: 12.5px; font-weight: 700; color: #475569; line-height: 1.3; margin-bottom: 2px; }
+    .exp-occ-group { padding-top: 8px; border-top: 1px dashed #cbd5e1; }
+    .exp-occ-head { color: #b45309; }
+    .exp-exam-text { font-size: 13px; color: #1e293b; line-height: 1.5; }
     .exp-red-note {
       font-size: 11.5px; font-weight: 700; color: #dc2626; line-height: 1.4;
       padding-top: 8px; border-top: 1px dashed #fca5a5;
@@ -548,8 +557,8 @@
         <img id="savedCardPreviewImg" src="" alt="บัตรตรวจสุขภาพอิเล็กทรอนิกส์" />
       </div>
       <div class="save-modal-actions">
-        <button type="button" class="btn-dl-png" onclick="triggerPngDownload()">ดาวน์โหลด</button>
-        <button type="button" class="btn-share-png hidden" id="btnSharePng" onclick="triggerPngShare()">แชร์ / บันทึก</button>
+        <button type="button" class="btn-dl-png" id="btnDlPng" onclick="triggerPngDownload()">ดาวน์โหลด</button>
+        <button type="button" class="btn-dl-png hidden" id="btnSharePng" onclick="triggerPngShare()">บันทึกรูป / แชร์</button>
         <button type="button" class="btn-close-bottom" onclick="closeSaveModal()">ปิด</button>
       </div>
     </div>
@@ -637,7 +646,7 @@
                     <div class="person-sub">
                       ตำแหน่ง: <strong id="pPosition">-</strong><br />
                       หน่วยงาน: <span id="pDept">-</span>
-                      <span id="pCheckupDateWrap"><br />กำหนดตรวจ: <strong id="pCheckupDate">-</strong></span>
+                      <span id="pCheckupDateWrap" class="hidden"><br />กำหนดตรวจ: <strong id="pCheckupDate">-</strong></span>
                     </div>
                   </div>
 
@@ -659,16 +668,23 @@
           <div class="card-face card-back">
             <div class="card-inner card-back-inner">
               <div class="back-top-ribbon">
-                <div class="ribbon-left">บัตรตรวจสุขภาพ โรงพยาบาลกลาง</div>
+                <div class="ribbon-left">รายการตรวจ</div>
                 <span class="ribbon-code" id="backShortCode">-</span>
               </div>
 
               <div class="back-body">
                 <div class="back-exam-box">
                   <div class="back-exam-top">
-                    <div class="back-sec-title">รายการตรวจ</div>
-                    <div class="back-prog-lines" id="backProgLines">-</div>
-                    <div class="back-exam-list" id="backExamText">-</div>
+                    <div class="back-prog-group">
+                      <div class="back-group-head">โปรแกรมตรวจสุขภาพทั่วไป</div>
+                      <div class="back-group-age" id="backMainAge">-</div>
+                      <div class="back-exam-list" id="backMainExamText">-</div>
+                    </div>
+
+                    <div class="back-prog-group back-occ-group hidden" id="backOccGroup">
+                      <div class="back-group-head back-occ-head">โปรแกรมตรวจสุขภาพปัจจัยเสี่ยงตามลักษณะงาน</div>
+                      <div class="back-exam-list" id="backOccExamText">-</div>
+                    </div>
                   </div>
                   <div class="back-note-inside">
                     หมายเหตุ: หากมีการบันทึกข้อมูลการตรวจเกินกว่าที่กระทรวงการคลังกำหนด ต้องรับผิดชอบค่าใช้จ่ายเอง
@@ -745,7 +761,7 @@
             <div class="exp-person-meta">
               ตำแหน่ง: <strong id="expPosition">-</strong><br />
               หน่วยงาน: <span id="expDept">-</span>
-              <span id="expCheckupDateWrap"><br />กำหนดตรวจ: <strong id="expCheckupDate">-</strong></span>
+              <span id="expCheckupDateWrap" class="hidden"><br />กำหนดตรวจ: <strong id="expCheckupDate">-</strong></span>
             </div>
           </div>
           <div class="exp-qr-box">
@@ -761,7 +777,15 @@
         <div class="exp-sec-title">รายการตรวจสุขภาพของท่าน</div>
         <span class="exp-prog-pill" id="expExamCode">-</span>
       </div>
-      <div class="exp-exam-text" id="expExams">-</div>
+      <div class="exp-prog-group">
+        <div class="exp-group-head">โปรแกรมตรวจสุขภาพทั่วไป</div>
+        <div class="exp-group-age" id="expMainAge">-</div>
+        <div class="exp-exam-text" id="expMainExams">-</div>
+      </div>
+      <div class="exp-prog-group exp-occ-group hidden" id="expOccGroup">
+        <div class="exp-group-head exp-occ-head">โปรแกรมตรวจสุขภาพปัจจัยเสี่ยงตามลักษณะงาน</div>
+        <div class="exp-exam-text" id="expOccExams">-</div>
+      </div>
       <div class="exp-red-note">
         หมายเหตุ: หากมีการบันทึกข้อมูลการตรวจเกินกว่าที่กระทรวงการคลังกำหนด ต้องรับผิดชอบค่าใช้จ่ายเอง
       </div>
@@ -784,7 +808,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc, getDocs, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // =========================================================================
+        // =========================================================================
     // ======= 1. วาง firebaseConfig และ LIFF_ID ของคุณตรงนี้ =======
     // =========================================================================
     const firebaseConfig = {
@@ -817,6 +841,7 @@
     let previousPadStatus = null;
 
     let generatedPngDataUrl = "";
+    let generatedPngBlob = null;
     let generatedPngFileName = "บัตรตรวจสุขภาพ.png";
 
     // รายการขั้นตอนการเตรียมตัวมาตรฐาน (แสดงใต้ป้ายงดน้ำ-อาหาร)
@@ -878,34 +903,58 @@
       document.getElementById("cardFlipper").classList.toggle("is-flipped");
     };
 
-    // ================= สร้างและบันทึกไฟล์ PNG =================
+    // ================= สร้างและบันทึกไฟล์ PNG (รองรับทั้ง iPhone/LINE/Android/PC) =================
     window.closeSaveModal = function() {
       document.getElementById("saveImgModal").classList.add("hidden");
     };
 
+    function dataUrlToBlob(dataUrl) {
+      const parts = dataUrl.split(",");
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+      const binary = atob(parts[1]);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+      return new Blob([bytes], { type: mime });
+    }
+
     window.triggerPngDownload = function() {
-      if (!generatedPngDataUrl) return;
+      if (!generatedPngBlob && generatedPngDataUrl) {
+        generatedPngBlob = dataUrlToBlob(generatedPngDataUrl);
+      }
+      if (!generatedPngBlob) return;
+
+      // ใช้ Blob URL แทน Base64 ตรงๆ เพื่อให้ดาวน์โหลดได้เสถียรบนคอมพิวเตอร์และ Android Chrome
+      const blobUrl = URL.createObjectURL(generatedPngBlob);
       const a = document.createElement("a");
-      a.href = generatedPngDataUrl;
+      a.href = blobUrl;
       a.download = generatedPngFileName;
+      a.rel = "noopener";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
     };
 
     window.triggerPngShare = async function() {
-      if (!generatedPngDataUrl || !navigator.share) return;
+      if (!generatedPngBlob && generatedPngDataUrl) {
+        generatedPngBlob = dataUrlToBlob(generatedPngDataUrl);
+      }
+      if (!generatedPngBlob || !navigator.share) return;
       try {
-        const res = await fetch(generatedPngDataUrl);
-        const blob = await res.blob();
-        const file = new File([blob], generatedPngFileName, { type: "image/png" });
+        const file = new File([generatedPngBlob], generatedPngFileName, { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
             title: "บัตรตรวจสุขภาพอิเล็กทรอนิกส์ รพ.กลาง"
           });
         }
-      } catch (_) {}
+      } catch (err) {
+        // กรณีผู้ใช้กดยกเลิกหน้าต่างแชร์เอง ไม่ต้องแจ้ง Error
+        if (err && err.name !== "AbortError") {
+          alert("ไม่สามารถเปิดเมนูบันทึกได้ กรุณาแตะค้างที่รูปภาพด้านบนแล้วเลือก 'บันทึกรูปภาพ'");
+        }
+      }
     };
 
     window.handleSaveFile = async function() {
@@ -960,26 +1009,39 @@
           if (prevDisplay === "block") expLogoFb.style.display = "none";
         }
 
+        generatedPngBlob = dataUrlToBlob(generatedPngDataUrl);
         const safeName = String(latestUserData.fullName || "ผู้รับบริการ").replace(/[\\/:*?"<>|\s]+/g, "_");
         generatedPngFileName = `บัตรตรวจสุขภาพ_${safeName}.png`;
 
         document.getElementById("savedCardPreviewImg").src = generatedPngDataUrl;
 
+        const dlBtn = document.getElementById("btnDlPng");
         const shareBtn = document.getElementById("btnSharePng");
+        const isMobile = /Android|iPhone|iPad|iPod|Line\//i.test(navigator.userAgent || "");
+
         let canShareFile = false;
         try {
           if (navigator.canShare) {
-            const testFile = new File(["x"], "test.png", { type: "image/png" });
+            const testFile = new File([generatedPngBlob], generatedPngFileName, { type: "image/png" });
             canShareFile = navigator.canShare({ files: [testFile] });
           }
         } catch (_) {}
-        shareBtn.classList.toggle("hidden", !canShareFile);
 
-        const isMobile = /Android|iPhone|iPad|iPod|Line\//i.test(navigator.userAgent || "");
         const tipEl = document.getElementById("saveTipBanner");
-        if (isMobile) {
-          tipEl.textContent = "แตะค้างที่รูปด้านล่าง แล้วเลือก 'บันทึกรูปภาพ' (หรือกดปุ่มด้านล่าง)";
+        if (isMobile && canShareFile) {
+          // บนมือถือ (iPhone/LINE/Android) ที่รองรับ Share Sheet: ซ่อนปุ่มดาวน์โหลดที่ iOS/LINE บล็อก แล้วใช้ปุ่ม "บันทึกรูป / แชร์" เป็นปุ่มหลัก
+          dlBtn.classList.add("hidden");
+          shareBtn.classList.remove("hidden");
+          tipEl.textContent = "กดปุ่ม 'บันทึกรูป / แชร์' แล้วเลือก 'บันทึกรูปภาพ' (หรือแตะค้างที่รูปด้านล่าง)";
+        } else if (isMobile) {
+          // มือถือบางรุ่นที่ไม่รองรับ Share Sheet: ใช้ดาวน์โหลดผ่าน Blob + แนะนำแตะค้างที่รูป
+          dlBtn.classList.remove("hidden");
+          shareBtn.classList.add("hidden");
+          tipEl.textContent = "แตะค้างที่รูปด้านล่าง แล้วเลือก 'บันทึกรูปภาพ' (หรือกดปุ่มดาวน์โหลด)";
         } else {
+          // บนคอมพิวเตอร์: ดาวน์โหลดไฟล์ .png ลงโฟลเดอร์ Downloads อัตโนมัติทันที
+          dlBtn.classList.remove("hidden");
+          shareBtn.classList.add("hidden");
           tipEl.textContent = "ดาวน์โหลดไฟล์รูปบัตร (.png) ลงเครื่องให้แล้ว สามารถเปิดดูหรือสั่งพิมพ์ได้ทันที";
           window.triggerPngDownload();
         }
@@ -1268,13 +1330,27 @@
       const line1 = hasOcc ? "โปรแกรมตรวจสุขภาพทั่วไปและปัจจัยเสี่ยง" : "โปรแกรมตรวจสุขภาพทั่วไป";
       const line2 = mProg.ageLabel || (mainCode === "G2" ? "อายุมากกว่า 35 ปี" : "อายุน้อยกว่า 35 ปี");
 
-      const combinedExams = [
-        ...splitClean(mProg.bloodList), ...splitClean(oProg.bloodList),
-        ...splitClean(mProg.urineList), ...splitClean(oProg.urineList),
-        ...splitClean(mProg.ekgList),   ...splitClean(oProg.ekgList),
-        ...splitClean(mProg.xrayList),  ...splitClean(oProg.xrayList)
+      const mainExams = [
+        ...splitClean(mProg.bloodList),
+        ...splitClean(mProg.urineList),
+        ...splitClean(mProg.ekgList),
+        ...splitClean(mProg.xrayList),
+        ...splitClean(mProg.otherList)
       ];
-      const examsText = combinedExams.length ? combinedExams.join(", ") : "กรุณาติดต่อเจ้าหน้าที่เพื่อตรวจสอบรายการตรวจ";
+      const occExams = hasOcc ? [
+        ...splitClean(oProg.bloodList),
+        ...splitClean(oProg.urineList),
+        ...splitClean(oProg.ekgList),
+        ...splitClean(oProg.xrayList),
+        ...splitClean(oProg.otherList)
+      ] : [];
+
+      const mainExamsText = mainExams.length
+        ? mainExams.join(", ")
+        : "กรุณาติดต่อเจ้าหน้าที่เพื่อตรวจสอบรายการตรวจ";
+      const occExamsText = occExams.length
+        ? occExams.join(", ")
+        : "กรุณาติดต่อเจ้าหน้าที่เพื่อตรวจสอบรายการตรวจปัจจัยเสี่ยง";
 
       const isNeedFasting = (val) => {
         const s = String(val || "").trim().toLowerCase();
@@ -1298,7 +1374,6 @@
       document.getElementById("pName").textContent = u.fullName || "-";
       document.getElementById("pPosition").textContent = u.position || "-";
       document.getElementById("pDept").textContent = u.dept || "-";
-
       const checkupDateTxt = String(u.checkupDate || "").trim();
       document.getElementById("pCheckupDate").textContent = checkupDateTxt || "-";
       document.getElementById("pCheckupDateWrap").classList.toggle("hidden", !checkupDateTxt);
@@ -1319,8 +1394,10 @@
 
       updateQueueSectionUI();
 
-      document.getElementById("backProgLines").innerHTML = `${escHtml(line1)}<br>${escHtml(line2)}`;
-      document.getElementById("backExamText").textContent = examsText;
+      document.getElementById("backMainAge").textContent = line2;
+      document.getElementById("backMainExamText").textContent = mainExamsText;
+      document.getElementById("backOccGroup").classList.toggle("hidden", !hasOcc);
+      document.getElementById("backOccExamText").textContent = occExamsText;
 
       const fBadge = document.getElementById("fastingBadge");
       fBadge.className = fastingBadgeClass;
@@ -1343,7 +1420,10 @@
       document.getElementById("expCheckupDate").textContent = checkupDateTxt || "-";
       document.getElementById("expCheckupDateWrap").classList.toggle("hidden", !checkupDateTxt);
       document.getElementById("expExamCode").textContent = shortCode;
-      document.getElementById("expExams").textContent = examsText;
+      document.getElementById("expMainAge").textContent = line2;
+      document.getElementById("expMainExams").textContent = mainExamsText;
+      document.getElementById("expOccGroup").classList.toggle("hidden", !hasOcc);
+      document.getElementById("expOccExams").textContent = occExamsText;
 
       const expFBadge = document.getElementById("expFastingBadge");
       expFBadge.className = fastingBadgeClass;
