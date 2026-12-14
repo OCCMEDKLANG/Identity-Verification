@@ -883,7 +883,7 @@
         if (GAS_CHECKIN_WEBHOOK && !GAS_CHECKIN_WEBHOOK.startsWith("PUT_")) {
           await fetch(GAS_CHECKIN_WEBHOOK, {
             method: "POST",
-            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               action: "checkin_pad",
               cardDocId: currentScannedDocId,
