@@ -179,42 +179,52 @@
     }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; display: inline-block; animation: livePulse 1.5s infinite; }
 
-    /* จัดหน้าบัตรให้สวยเหมือนภาพหลังบันทึก: โปรแกรมเต็มความกว้างด้านบน (ไม่มีกรอบ) + ชื่อคู่ QR กึ่งกลางขวา */
+    /* จัดหน้าบัตร: แก้วรรณยุกต์ไทยไม่ให้โดนตัด + ขยาย QR ซ้อนลอยด้านขวาใต้บรรทัดแรกโดยไม่ขยายบัตร */
     .front-body {
-      position: relative; z-index: 2; flex: 1; padding: 8px 14px 8px;
+      position: relative; z-index: 2; flex: 1; padding: 7px 14px 8px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .prog-top-full {
-      width: 100%; line-height: 1.22; margin-bottom: 4px;
+      width: 100%; margin-bottom: 2px; position: relative; z-index: 2;
     }
     .prog-line1 {
-      font-size: 13.5px; font-weight: 800; color: #fef08a;
+      font-size: 13.2px; font-weight: 800; color: #fef08a;
+      line-height: 1.5; padding-top: 2px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .prog-line2 {
       font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.95);
+      line-height: 1.4; padding-right: 130px; margin-top: -1px;
     }
     .front-middle-row {
-      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex: 1; display: flex; align-items: center; position: relative; z-index: 2;
     }
     .person-block {
-      flex: 1; min-width: 0; line-height: 1.35;
+      width: 100%; min-width: 0; line-height: 1.38; padding-right: 130px;
     }
     .person-name {
-      font-size: 17.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      margin-bottom: 2px; text-shadow: 0 1px 2px rgba(0,0,0,0.22);
+      font-size: 17px; font-weight: 800; line-height: 1.45; padding-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 1px; text-shadow: 0 1px 2px rgba(0,0,0,0.22);
     }
-    .person-sub { font-size: 11.8px; color: rgba(255,255,255,0.95); line-height: 1.36; }
+    .person-sub { font-size: 11.5px; color: rgba(255,255,255,0.95); line-height: 1.38; }
 
-    .qr-badge-box {
-      background: #ffffff; padding: 5px 5px 4px; border-radius: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-      display: flex; flex-direction: column; align-items: center; width: 102px; flex-shrink: 0;
+    /* กล่อง QR ซ้อนลอยชิดขวาใต้บรรทัดแรก (ไม่ดันขนาดบัตรให้สูงขึ้น) */
+    .front-qr-float {
+      position: absolute; right: 12px; top: 31px; bottom: 37px;
+      display: flex; align-items: center; justify-content: flex-end;
+      z-index: 4; pointer-events: none;
     }
-    .qr-target { width: 88px; height: 88px; }
-    .qr-target img, .qr-target canvas { width: 88px !important; height: 88px !important; display: block; }
+    .qr-badge-box {
+      background: #ffffff; padding: 6px 6px 5px; border-radius: 12px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.26);
+      display: flex; flex-direction: column; align-items: center; width: 122px; flex-shrink: 0;
+    }
+    .qr-target { width: 108px; height: 108px; }
+    .qr-target img, .qr-target canvas { width: 108px !important; height: 108px !important; display: block; }
     .qr-caption {
-      font-size: 8.5px; color: #0f172a; font-weight: 700; margin-top: 3px;
-      line-height: 1.1; text-align: center; white-space: nowrap; letter-spacing: -0.2px;
+      font-size: 8.8px; color: #0f172a; font-weight: 800; margin-top: 3px;
+      line-height: 1.2; text-align: center; white-space: nowrap; letter-spacing: -0.15px;
     }
 
     .front-bottom {
@@ -264,11 +274,10 @@
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 10px;
       flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; margin-bottom: 6px;
     }
-    .back-exam-top { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; flex: 1; min-height: 0; }
-    .back-prog-group { display: flex; flex-direction: column; gap: 1px; }
-    .back-group-head { font-size: 11.2px; font-weight: 800; color: #0f5132; line-height: 1.25; }
-    .back-group-age { font-size: 10.8px; font-weight: 700; color: #475569; line-height: 1.25; margin-bottom: 1px; }
-    .back-exam-list { font-size: 11px; color: #1e293b; line-height: 1.35; }
+    .back-exam-top { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; flex: 1; min-height: 0; padding-top: 4px; }
+    .back-prog-group { display: flex; flex-direction: column; gap: 2px; }
+    .back-group-head { font-size: 11.4px; font-weight: 800; color: #0f5132; line-height: 1.48; }
+    .back-exam-list { font-size: 11px; color: #1e293b; line-height: 1.4; }
     .back-occ-group { margin-top: 6px; }
     .back-occ-head { color: #0f5132; }
     .back-note-inside { font-size: 9.5px; font-weight: 600; color: #dc2626; line-height: 1.28; padding-top: 4px; border-top: 1px dashed #fecaca; flex-shrink: 0; }
@@ -467,27 +476,31 @@
       border: 1px solid rgba(255,255,255,0.45); padding: 2px 11px; border-radius: 999px; color: #fef08a;
     }
     .exp-card-body {
-      padding: 13px 15px 15px;
+      position: relative; padding: 12px 15px 15px;
       display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 192px;
+      min-height: 196px;
     }
     .exp-prog-top {
-      width: 100%; line-height: 1.3; margin-bottom: 8px;
+      width: 100%; margin-bottom: 8px;
     }
-    .exp-prog-line1 { font-size: 14.5px; font-weight: 800; color: #fef08a; }
-    .exp-prog-line2 { font-size: 13px; font-weight: 600; color: #ffffff; opacity: 0.95; }
+    .exp-prog-line1 { font-size: 14.5px; font-weight: 800; color: #fef08a; line-height: 1.48; }
+    .exp-prog-line2 { font-size: 13px; font-weight: 600; color: #ffffff; opacity: 0.95; line-height: 1.4; padding-right: 146px; }
     .exp-mid-row {
-      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex: 1; display: flex; align-items: center;
     }
-    .exp-person-block { flex: 1; min-width: 0; }
-    .exp-person-name { font-size: 21px; font-weight: 800; line-height: 1.3; margin-bottom: 5px; }
+    .exp-person-block { width: 100%; min-width: 0; padding-right: 146px; }
+    .exp-person-name { font-size: 20.5px; font-weight: 800; line-height: 1.4; margin-bottom: 4px; }
     .exp-person-meta { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,0.96); }
+    .exp-qr-float {
+      position: absolute; right: 14px; top: 38px; bottom: 12px;
+      display: flex; align-items: center; justify-content: flex-end;
+    }
     .exp-qr-box {
       background: #ffffff; padding: 8px 8px 6px; border-radius: 12px;
-      width: 124px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.22); flex-shrink: 0;
+      width: 136px; text-align: center; box-shadow: 0 5px 14px rgba(0,0,0,0.24); flex-shrink: 0;
     }
-    .exp-qr-target { width: 106px; height: 106px; margin: 0 auto; }
-    .exp-qr-target img, .exp-qr-target canvas { width: 106px !important; height: 106px !important; display: block; }
+    .exp-qr-target { width: 118px; height: 118px; margin: 0 auto; }
+    .exp-qr-target img, .exp-qr-target canvas { width: 118px !important; height: 118px !important; display: block; }
     .exp-qr-cap { font-size: 9.5px; font-weight: 800; color: #0f172a; margin-top: 4px; line-height: 1.15; white-space: nowrap; }
 
     .exp-info-card {
@@ -509,8 +522,7 @@
     }
     .exp-prog-group { margin-bottom: 8px; }
     .exp-prog-group:last-of-type { margin-bottom: 9px; }
-    .exp-group-head { font-size: 13.5px; font-weight: 800; color: #0f5132; line-height: 1.3; }
-    .exp-group-age { font-size: 12.5px; font-weight: 700; color: #475569; line-height: 1.3; margin-bottom: 2px; }
+    .exp-group-head { font-size: 13.5px; font-weight: 800; color: #0f5132; line-height: 1.48; margin-bottom: 2px; }
     .exp-occ-group { margin-top: 8px; }
     .exp-occ-head { color: #0f5132; }
     .exp-exam-text { font-size: 13px; color: #1e293b; line-height: 1.5; }
@@ -639,7 +651,7 @@
                   <div class="prog-line2" id="frontProgLine2">-</div>
                 </div>
 
-                <!-- ชื่อ-ตำแหน่ง-หน่วยงาน คู่กับ QR Code กึ่งกลางชิดขวา -->
+                <!-- ชื่อ-ตำแหน่ง-หน่วยงาน -->
                 <div class="front-middle-row">
                   <div class="person-block">
                     <div class="person-name" id="pName">-</div>
@@ -649,7 +661,10 @@
                       <span id="pCheckupDateWrap" class="hidden"><br />กำหนดตรวจ: <strong id="pCheckupDate">-</strong></span>
                     </div>
                   </div>
+                </div>
 
+                <!-- QR Code ขยายใหญ่ซ้อนลอยด้านขวา ใต้บรรทัดแรก -->
+                <div class="front-qr-float">
                   <div class="qr-badge-box">
                     <div class="qr-target" id="frontQr"></div>
                     <div class="qr-caption">สำหรับลงทะเบียนหน้างาน</div>
@@ -676,8 +691,7 @@
                 <div class="back-exam-box">
                   <div class="back-exam-top">
                     <div class="back-prog-group">
-                      <div class="back-group-head">โปรแกรมตรวจสุขภาพทั่วไป</div>
-                      <div class="back-group-age" id="backMainAge">-</div>
+                      <div class="back-group-head">โปรแกรมตรวจสุขภาพทั่วไป <span id="backMainAge">-</span></div>
                       <div class="back-exam-list" id="backMainExamText">-</div>
                     </div>
 
@@ -764,6 +778,8 @@
               <span id="expCheckupDateWrap" class="hidden"><br />กำหนดตรวจ: <strong id="expCheckupDate">-</strong></span>
             </div>
           </div>
+        </div>
+        <div class="exp-qr-float">
           <div class="exp-qr-box">
             <div class="exp-qr-target" id="expQr"></div>
             <div class="exp-qr-cap">สำหรับลงทะเบียนหน้างาน</div>
@@ -778,8 +794,7 @@
         <span class="exp-prog-pill" id="expExamCode">-</span>
       </div>
       <div class="exp-prog-group">
-        <div class="exp-group-head">โปรแกรมตรวจสุขภาพทั่วไป</div>
-        <div class="exp-group-age" id="expMainAge">-</div>
+        <div class="exp-group-head">โปรแกรมตรวจสุขภาพทั่วไป <span id="expMainAge">-</span></div>
         <div class="exp-exam-text" id="expMainExams">-</div>
       </div>
       <div class="exp-prog-group exp-occ-group hidden" id="expOccGroup">
@@ -808,7 +823,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc, getDocs, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // =========================================================================
+    // =========================================================================
     // ======= 1. วาง firebaseConfig และ LIFF_ID ของคุณตรงนี้ =======
     // =========================================================================
     const firebaseConfig = {
@@ -846,7 +861,7 @@
 
     // รายการขั้นตอนการเตรียมตัวมาตรฐาน (แสดงใต้ป้ายงดน้ำ-อาหาร)
     const STANDARD_PREP_STEPS = [
-      "ขอความร่วมมือบุคลากรทุกคน ลงทะเบียนล่วงหน้าก่อนเข้ารับการตรวจสุขภาพและตรวจสอบข้อมูลให้เป็นปัจจุบัน",
+      "ขอความร่วมมือบุคลากรทุกคน ลงทะเบียนล่วงหน้าก่อนเข้ารับการตรวจสุขภาพผ่าน หมอ กทม. และตรวจสอบข้อมูลให้เป็นปัจจุบัน",
       "โปรดแสดงบัตรตรวจสุขภาพให้กับเจ้าหน้าที่ จุดคัดกรอง ในวันที่เข้ารับการตรวจ",
       "โปรดตรวจสอบวัน เวลา และสถานที่ที่กำหนดก่อนเข้ารับการตรวจสุขภาพ"
     ];
@@ -977,7 +992,7 @@
         const qrCanvas = expQrEl.querySelector("canvas");
         if (qrCanvas) {
           const qrDataUrl = qrCanvas.toDataURL("image/png");
-          expQrEl.innerHTML = `<img src="${qrDataUrl}" alt="QR Code" style="width:106px;height:106px;display:block;" />`;
+          expQrEl.innerHTML = `<img src="${qrDataUrl}" alt="QR Code" style="width:118px;height:118px;display:block;" />`;
           await new Promise(r => setTimeout(r, 80));
         }
 
@@ -1408,7 +1423,7 @@
 
       const frontQr = document.getElementById("frontQr");
       frontQr.innerHTML = "";
-      new QRCode(frontQr, { text: cardDocId, width: 184, height: 184, correctLevel: QRCode.CorrectLevel.L });
+      new QRCode(frontQr, { text: cardDocId, width: 216, height: 216, correctLevel: QRCode.CorrectLevel.L });
 
       // อัปเดตเทมเพลตส่งออกรูปบัตร (.png)
       document.getElementById("expShortCode").textContent = shortCode;
@@ -1432,7 +1447,7 @@
 
       const expQr = document.getElementById("expQr");
       expQr.innerHTML = "";
-      new QRCode(expQr, { text: cardDocId, width: 212, height: 212, correctLevel: QRCode.CorrectLevel.L });
+      new QRCode(expQr, { text: cardDocId, width: 236, height: 236, correctLevel: QRCode.CorrectLevel.L });
     }
 
     initApp();
