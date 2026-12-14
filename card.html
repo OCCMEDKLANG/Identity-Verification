@@ -133,7 +133,7 @@
       margin-bottom: 14px;
     }
     .card-flipper {
-      position: relative; width: 100%; min-height: 280px;
+      position: relative; width: 100%; min-height: 296px;
       transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
       transform-style: preserve-3d; -webkit-transform-style: preserve-3d; cursor: pointer;
     }
@@ -637,6 +637,7 @@
                     <div class="person-sub">
                       ตำแหน่ง: <strong id="pPosition">-</strong><br />
                       หน่วยงาน: <span id="pDept">-</span>
+                      <span id="pCheckupDateWrap"><br />กำหนดตรวจ: <strong id="pCheckupDate">-</strong></span>
                     </div>
                   </div>
 
@@ -744,6 +745,7 @@
             <div class="exp-person-meta">
               ตำแหน่ง: <strong id="expPosition">-</strong><br />
               หน่วยงาน: <span id="expDept">-</span>
+              <span id="expCheckupDateWrap"><br />กำหนดตรวจ: <strong id="expCheckupDate">-</strong></span>
             </div>
           </div>
           <div class="exp-qr-box">
@@ -1297,6 +1299,10 @@
       document.getElementById("pPosition").textContent = u.position || "-";
       document.getElementById("pDept").textContent = u.dept || "-";
 
+      const checkupDateTxt = String(u.checkupDate || "").trim();
+      document.getElementById("pCheckupDate").textContent = checkupDateTxt || "-";
+      document.getElementById("pCheckupDateWrap").classList.toggle("hidden", !checkupDateTxt);
+
       const statusChip = document.getElementById("statusChip");
       const padSt = String(u.padStatus || "").trim();
       if (u.regStatus && u.regStatus.includes("สำเร็จ")) {
@@ -1334,6 +1340,8 @@
       document.getElementById("expName").textContent = u.fullName || "-";
       document.getElementById("expPosition").textContent = u.position || "-";
       document.getElementById("expDept").textContent = u.dept || "-";
+      document.getElementById("expCheckupDate").textContent = checkupDateTxt || "-";
+      document.getElementById("expCheckupDateWrap").classList.toggle("hidden", !checkupDateTxt);
       document.getElementById("expExamCode").textContent = shortCode;
       document.getElementById("expExams").textContent = examsText;
 
