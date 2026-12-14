@@ -9,18 +9,23 @@
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; margin: 0; padding: 0; }
-    body { background: #eef4f0; color: #0f172a; padding: 16px 14px 48px; }
+    body { background: #eef4f0; color: #0f172a; padding: 14px 12px 48px; }
     .container { max-width: 680px; margin: 0 auto; }
     .hidden { display: none !important; }
 
     .header {
       background: linear-gradient(135deg, #0f5132, #157347); color: #fff;
-      padding: 16px 18px; border-radius: 16px; margin-bottom: 14px;
+      padding: 14px 16px; border-radius: 16px; margin-bottom: 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       box-shadow: 0 6px 18px rgba(15, 81, 50, 0.2);
     }
-    .header h1 { font-size: 18px; font-weight: 800; }
-    .header p { font-size: 12.5px; opacity: 0.92; margin-top: 2px; }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .header-logo {
+      width: 40px; height: 40px; border-radius: 9px; object-fit: contain;
+      background: rgba(255,255,255,0.95); padding: 2px; flex-shrink: 0; display: none;
+    }
+    .header h1 { font-size: 17px; font-weight: 800; line-height: 1.2; }
+    .header p { font-size: 12px; opacity: 0.92; margin-top: 2px; word-break: break-all; }
     .role-badge {
       display: inline-block; margin-top: 4px; padding: 1px 9px; border-radius: 999px;
       font-size: 11px; font-weight: 700; background: rgba(254, 240, 138, 0.22);
@@ -28,24 +33,34 @@
     }
     .btn-logout {
       background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4);
-      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
 
     .card {
-      background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 14px;
+      background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
     }
     .card-title { font-size: 16px; font-weight: 800; color: #0f5132; margin-bottom: 8px; }
 
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .tab-btn {
-      padding: 11px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff;
-      color: #334155; font-size: 14px; font-weight: 700; cursor: pointer;
+    /* แถบแท็บด้านบน (Staff เห็น 3 แท็บ / Admin เห็น 4 แท็บ) */
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px;
     }
-    .tab-btn.active { background: #0f5132; color: #fff; border-color: #0f5132; }
+    .tabs.is-admin {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .tab-btn {
+      padding: 9px 4px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff;
+      color: #334155; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      line-height: 1.25; text-align: center; transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: #0f5132; color: #fff; border-color: #0f5132;
+      box-shadow: 0 3px 10px rgba(15, 81, 50, 0.2);
+    }
 
     label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-top: 8px; margin-bottom: 4px; }
-    input[type="email"], input[type="password"], input[type="file"], input[type="text"], input[type="number"] {
+    input[type="email"], input[type="password"], input[type="file"], input[type="text"], input[type="number"], input[type="date"] {
       width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; background: #fff;
     }
     input:focus { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12); }
@@ -70,6 +85,115 @@
     .log-err { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
 
     #qr-reader { width: 100%; border-radius: 12px; overflow: hidden; margin-top: 10px; border: 1px solid #cbd5e1; }
+
+    /* ================= สไตล์สำหรับ 2 แท็บ Log ใหม่ (บรรทัดเดียวอ่านง่ายบนมือถือ) ================= */
+    .filter-row {
+      display: flex; gap: 6px; align-items: center; margin-bottom: 8px;
+    }
+    .filter-row input[type="date"] {
+      flex: 1; padding: 7px 10px; font-size: 14px;
+    }
+    .btn-mini {
+      padding: 8px 12px; border-radius: 10px; border: 1px solid #0f5132;
+      background: #f0fdf4; color: #0f5132; font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .search-wrap {
+      position: relative; margin-bottom: 10px;
+    }
+    .search-wrap input[type="text"] {
+      padding: 8px 36px 8px 11px; font-size: 14px;
+    }
+    .btn-clear-search {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 26px; border: none; border-radius: 50%;
+      background: #e2e8f0; color: #475569; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .summary-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .summary-count { font-size: 13px; font-weight: 700; color: #334155; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+    }
+    .live-pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #16a34a;
+      display: inline-block; animation: pulseDot 1.6s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .queue-stats-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px;
+    }
+    .q-stat {
+      border-radius: 10px; padding: 7px 6px; text-align: center; border: 1px solid #e2e8f0;
+    }
+    .q-stat-num { font-size: 18px; font-weight: 800; line-height: 1.15; }
+    .q-stat-lbl { font-size: 11px; font-weight: 700; margin-top: 1px; }
+    .q-stat.st-done-box { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .q-stat.st-proc-box { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .q-stat.st-wait-box { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+
+    .stuck-alert-box {
+      background: #fef2f2; border: 1.5px solid #ef4444; color: #991b1b;
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+      font-size: 12.5px; line-height: 1.45;
+    }
+    .stuck-alert-title { font-weight: 800; margin-bottom: 4px; font-size: 13px; }
+
+    /* ตาราง 1 บรรทัดสำหรับมือถือ */
+    .log-list-box {
+      border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff;
+    }
+    .log-row-reg {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 64px 74px;
+      gap: 6px; align-items: center;
+      padding: 9px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13.5px;
+    }
+    .log-row-queue {
+      display: grid;
+      grid-template-columns: 50px minmax(0, 1fr) 70px;
+      gap: 6px; align-items: center;
+      padding: 9px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13.5px;
+    }
+    .log-row-head {
+      background: #f1f5f9; font-size: 12px; font-weight: 800; color: #475569;
+      padding-top: 8px; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1;
+    }
+    .log-row-reg:last-child, .log-row-queue:last-child { border-bottom: none; }
+    .log-row-reg:not(.log-row-head):nth-child(even),
+    .log-row-queue:not(.log-row-head):nth-child(even) { background: #fafcfb; }
+
+    .cell-clip {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cell-name { font-weight: 700; color: #0f172a; }
+    .cell-time { font-size: 12.5px; color: #475569; text-align: center; white-space: nowrap; }
+    .cell-staff {
+      font-size: 12px; font-weight: 600; color: #0f5132; text-align: right;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cell-q-pill {
+      display: inline-block; background: #0f5132; color: #fef08a;
+      font-size: 12.5px; font-weight: 800; padding: 2px 0; width: 44px;
+      text-align: center; border-radius: 7px; letter-spacing: 0.5px;
+    }
+    .log-empty {
+      padding: 26px 14px; text-align: center; color: #64748b; font-size: 13.5px;
+    }
 
     /* Modal Styles */
     .modal-backdrop {
@@ -104,37 +228,26 @@
     .st-wait { background: #fef3c7; color: #92400e; }
     .st-done { background: #dcfce7; color: #166534; }
 
-    .vital-grid-3 {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
-    }
+    .vital-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .vital-grid-3 label { margin-top: 0; font-size: 12.5px; }
 
     .bp-round-card {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
       padding: 10px 12px; margin-top: 8px;
     }
-    .bp-round-card.best-round {
-      background: #f0fdf4; border: 1.5px solid #16a34a;
-    }
+    .bp-round-card.best-round { background: #f0fdf4; border: 1.5px solid #16a34a; }
     .bp-round-head {
       display: flex; justify-content: space-between; align-items: center;
       font-size: 12.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px;
     }
-    .best-pill {
-      font-size: 11px; background: #16a34a; color: #fff; padding: 1px 8px; border-radius: 999px;
-    }
+    .best-pill { font-size: 11px; background: #16a34a; color: #fff; padding: 1px 8px; border-radius: 999px; }
     .bp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .bp-pair label { margin-top: 0; font-size: 12px; }
-    .btn-del-round {
-      background: none; border: none; color: #dc2626; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .btn-del-round { background: none; border: none; color: #dc2626; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .modal-actions {
-      display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 16px;
-    }
+    .modal-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 16px; }
     .modal-actions .btn { margin-top: 0; }
 
-    /* Recheck Summary Box */
     .recheck-card {
       background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
       padding: 12px 14px; margin-top: 8px; font-size: 14px; line-height: 1.6;
@@ -150,10 +263,15 @@
 <body>
   <div class="container">
     <div class="header">
-      <div>
-        <h1>ระบบลงทะเบียนตรวจสุขภาพ รพ.กลาง</h1>
-        <p id="headerSub">สำหรับเจ้าหน้าที่หน้างานและผู้ดูแลระบบ</p>
-        <span id="roleBadge" class="role-badge hidden">-</span>
+      <div class="header-left">
+        <img src="./logo.png" alt="โลโก้ รพ.กลาง" class="header-logo"
+             onload="this.style.display='block';"
+             onerror="this.style.display='none';" />
+        <div style="min-width:0;">
+          <h1>ระบบลงทะเบียนตรวจสุขภาพ รพ.กลาง</h1>
+          <p id="headerSub">สำหรับเจ้าหน้าที่หน้างานและผู้ดูแลระบบ</p>
+          <span id="roleBadge" class="role-badge hidden">-</span>
+        </div>
       </div>
       <button id="btnLogout" class="btn-logout hidden">ออกจากระบบ</button>
     </div>
@@ -171,13 +289,15 @@
 
     <!-- ส่วนทำงานหลักหลังล็อกอิน -->
     <div id="mainAdmin" class="hidden">
-      <!-- แถบแท็บจะแสดงเฉพาะ Admin (Staff จะเห็นเฉพาะหน้าสแกนอย่างเดียว) -->
-      <div id="adminTabsBar" class="tabs hidden">
-        <button id="tabScan" class="tab-btn active" type="button">📷 สแกนลงทะเบียนหน้างาน</button>
-        <button id="tabSync" class="tab-btn" type="button">⬆️ อัปโหลด CSV ขึ้น Firebase</button>
+      <!-- แถบแท็บ: Staff เห็น 3 แท็บ (สแกน / ประวัติลงทะเบียน / เรียกคิวตรวจ) / Admin เห็นเพิ่มอีก 1 แท็บ (อัปโหลด CSV) -->
+      <div id="tabsBar" class="tabs">
+        <button id="tabScan" class="tab-btn active" type="button">📷 สแกน</button>
+        <button id="tabRegLog" class="tab-btn" type="button">📋 ประวัติลงทะเบียน</button>
+        <button id="tabQueueLog" class="tab-btn" type="button">📢 เรียกคิวตรวจ</button>
+        <button id="tabSync" class="tab-btn hidden" type="button">⬆️ อัปโหลด CSV</button>
       </div>
 
-      <!-- แท็บ 1: สแกน QR Code ลงทะเบียนหน้างาน (ทั้ง Admin และ Staff ใช้งานได้) -->
+      <!-- แท็บ 1: สแกน QR Code ลงทะเบียนหน้างาน -->
       <div id="panelScan" class="card">
         <div class="card-title">📷 สแกน QR Code บนบัตรผู้รับบริการ</div>
         <p style="font-size:13px; color:#475569; margin-bottom:8px;">
@@ -189,7 +309,86 @@
         <div id="scanLog" class="log-box hidden"></div>
       </div>
 
-      <!-- แท็บ 2: อัปโหลด CSV (เฉพาะ Admin ระดับสูงสุดเท่านั้น) -->
+      <!-- แท็บ 2 (ใหม่): ประวัติการลงทะเบียน (Log แสดงประวัติการลงทะเบียน) -->
+      <div id="panelRegLog" class="card hidden">
+        <div class="card-title">📋 ประวัติการลงทะเบียน</div>
+
+        <div class="filter-row">
+          <input type="date" id="regLogDate" />
+          <button type="button" id="btnRegToday" class="btn-mini">วันนี้</button>
+        </div>
+
+        <div class="search-wrap">
+          <input type="text" id="regLogSearch" placeholder="🔍 ค้นหาชื่อ-สกุลผู้รับบริการ..." />
+          <button type="button" id="btnRegClearSearch" class="btn-clear-search hidden" title="ล้างคำค้นหา">✕</button>
+        </div>
+
+        <div class="summary-bar">
+          <div class="summary-count" id="regLogCount">ลงทะเบียนแล้ว: 0 คน</div>
+          <span class="live-badge"><span class="live-pulse-dot"></span> อัปเดตสด</span>
+        </div>
+
+        <div id="regLogErr" class="log-box log-err hidden" style="margin-top:0; margin-bottom:10px;"></div>
+
+        <div class="log-list-box">
+          <div class="log-row-reg log-row-head">
+            <div>ชื่อ-สกุล</div>
+            <div style="text-align:center;">เวลา</div>
+            <div style="text-align:right;">จนท.</div>
+          </div>
+          <div id="regLogBody">
+            <div class="log-empty">กำลังโหลดข้อมูล...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- แท็บ 3 (ใหม่): การบันทึกข้อมูลส่งตรวจ (Log สำหรับเรียกคิว - FIFO) -->
+      <div id="panelQueueLog" class="card hidden">
+        <div class="card-title">📢 การบันทึกข้อมูลส่งตรวจ (เรียกคิว)</div>
+
+        <div class="filter-row">
+          <input type="date" id="queueLogDate" />
+          <button type="button" id="btnQueueToday" class="btn-mini">วันนี้</button>
+        </div>
+
+        <div class="queue-stats-bar">
+          <div class="q-stat st-done-box">
+            <div class="q-stat-num" id="statDone">0</div>
+            <div class="q-stat-lbl">✅ เสร็จสิ้น</div>
+          </div>
+          <div class="q-stat st-proc-box">
+            <div class="q-stat-num" id="statProc">0</div>
+            <div class="q-stat-lbl">⌨️ กำลังคีย์</div>
+          </div>
+          <div class="q-stat st-wait-box">
+            <div class="q-stat-num" id="statWait">0</div>
+            <div class="q-stat-lbl">⏳ รอคีย์</div>
+          </div>
+        </div>
+
+        <!-- กล่องเตือนอัตโนมัติเมื่อมีคิวค้าง "กำลังคีย์" เกิน 5 นาที -->
+        <div id="stuckAlertBox" class="stuck-alert-box hidden"></div>
+
+        <div class="summary-bar">
+          <div class="summary-count">แสดงเฉพาะคิวที่ PAD บันทึกเสร็จแล้ว (ล่าสุดบนสุด)</div>
+          <span class="live-badge"><span class="live-pulse-dot"></span> สด</span>
+        </div>
+
+        <div id="queueLogErr" class="log-box log-err hidden" style="margin-top:0; margin-bottom:10px;"></div>
+
+        <div class="log-list-box">
+          <div class="log-row-queue log-row-head">
+            <div style="text-align:center;">คิว</div>
+            <div>ชื่อ-สกุล</div>
+            <div style="text-align:center;">เวลาลงทะเบียน</div>
+          </div>
+          <div id="queueLogBody">
+            <div class="log-empty">กำลังโหลดข้อมูล...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- แท็บ 4: อัปโหลด CSV (เฉพาะ Admin ระดับสูงสุดเท่านั้น) -->
       <div id="panelSync" class="hidden">
         <div class="card">
           <div class="card-title">1. อัปโหลดตารางโปรแกรมตรวจ (Program_Master.csv)</div>
@@ -250,7 +449,6 @@
         </div>
       </div>
 
-      <!-- กล่องกรอกความดัน (รองรับสูงสุด 3 รอบ) -->
       <div id="bpRoundsContainer"></div>
       <button type="button" id="btnAddBpRound" class="btn-add-bp">+ เพิ่มรอบวัดความดัน (ครั้งที่ 2)</button>
 
@@ -299,8 +497,8 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+    import { getFirestore, doc, getDoc, writeBatch, runTransaction, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+   
     // =========================================================================
     // ======= 1. วาง firebaseConfig ของคุณตรงนี้ =======
     // =========================================================================
@@ -328,6 +526,8 @@
 
     let isAdminUser = false;
     let currentUserEmail = "";
+    let activeTab = "scan";
+
     let programRows = [];
     let staffRows = [];
     let html5QrCode = null;
@@ -337,6 +537,13 @@
     let bpRounds = [{ sbp: "", dbp: "" }];
     let preparedPayload = null;
 
+    // ตัวแปรสำหรับ 2 แท็บ Log แบบ Real-time
+    let unsubscribeLog = null;
+    let listeningLogDate = "";
+    let cachedDayDocs = [];
+    let isLoadingLog = false;
+    let stuckCheckTimer = null;
+
     async function sha256(text) {
       const data = new TextEncoder().encode(text);
       const hashBuffer = await crypto.subtle.digest("SHA-256", data);
@@ -344,6 +551,26 @@
     }
     function cleanDigits(v) { return String(v || "").replace(/[^0-9]/g, "").trim(); }
     function cleanStr(v) { return String(v || "").trim(); }
+
+    function escHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function shortStaffName(email) {
+      const s = String(email || "").trim();
+      if (!s) return "-";
+      return s.includes("@") ? s.split("@")[0] : s;
+    }
+
+    function toMs(isoStr) {
+      if (!isoStr) return 0;
+      const t = Date.parse(isoStr);
+      return isNaN(t) ? 0 : t;
+    }
 
     function getTodayKeyBkk() {
       const now = new Date();
@@ -354,11 +581,245 @@
       return `${y}-${m}-${d}`;
     }
 
+    // ================= จัดการการสลับแท็บทั้ง 4 แท็บ =================
+    function switchTab(tabName) {
+      if (tabName === "sync" && !isAdminUser) return;
+      activeTab = tabName;
+
+      if (tabName !== "scan") {
+        stopCamera();
+      }
+
+      const map = [
+        { key: "scan",     btn: "tabScan",     panel: "panelScan" },
+        { key: "regLog",   btn: "tabRegLog",   panel: "panelRegLog" },
+        { key: "queueLog", btn: "tabQueueLog", panel: "panelQueueLog" },
+        { key: "sync",     btn: "tabSync",     panel: "panelSync" }
+      ];
+
+      map.forEach(item => {
+        document.getElementById(item.btn).classList.toggle("active", item.key === tabName);
+        document.getElementById(item.panel).classList.toggle("hidden", item.key !== tabName);
+      });
+
+      if (tabName === "regLog") {
+        const d = document.getElementById("regLogDate").value || getTodayKeyBkk();
+        ensureLogListener(d);
+        renderRegLog();
+      } else if (tabName === "queueLog") {
+        const d = document.getElementById("queueLogDate").value || getTodayKeyBkk();
+        ensureLogListener(d);
+        renderQueueLog();
+      }
+    }
+
+    document.getElementById("tabScan").onclick = () => switchTab("scan");
+    document.getElementById("tabRegLog").onclick = () => switchTab("regLog");
+    document.getElementById("tabQueueLog").onclick = () => switchTab("queueLog");
+    document.getElementById("tabSync").onclick = () => switchTab("sync");
+
+    // ================= ระบบดึงข้อมูล Log แบบ Real-time จาก Firebase =================
+    function stopLogListener() {
+      if (unsubscribeLog) {
+        unsubscribeLog();
+        unsubscribeLog = null;
+      }
+      listeningLogDate = "";
+      cachedDayDocs = [];
+      isLoadingLog = false;
+    }
+
+    function ensureLogListener(dateKey) {
+      if (!dateKey || !currentUserEmail) return;
+      if (listeningLogDate === dateKey && unsubscribeLog) return;
+
+      stopLogListener();
+      listeningLogDate = dateKey;
+      isLoadingLog = true;
+
+      document.getElementById("regLogErr").classList.add("hidden");
+      document.getElementById("queueLogErr").classList.add("hidden");
+      document.getElementById("regLogBody").innerHTML = '<div class="log-empty">กำลังโหลดข้อมูล...</div>';
+      document.getElementById("queueLogBody").innerHTML = '<div class="log-empty">กำลังโหลดข้อมูล...</div>';
+
+      const q = query(collection(db, "checkup_cards"), where("regDate", "==", dateKey));
+      unsubscribeLog = onSnapshot(q, (snap) => {
+        const list = [];
+        snap.forEach(d => {
+          list.push({ id: d.id, ...d.data() });
+        });
+        cachedDayDocs = list;
+        isLoadingLog = false;
+
+        if (activeTab === "regLog") renderRegLog();
+        if (activeTab === "queueLog") renderQueueLog();
+      }, (err) => {
+        const msg = err.code === "permission-denied"
+          ? "❌ ไม่มีสิทธิ์อ่านรายการ Log (กรุณาเพิ่มสิทธิ์ allow list: if request.auth != null; ใน Firebase Firestore Rules)"
+          : "❌ โหลดข้อมูลไม่สำเร็จ: " + err.message;
+        const e1 = document.getElementById("regLogErr");
+        const e2 = document.getElementById("queueLogErr");
+        isLoadingLog = false;
+        e1.textContent = msg; e1.classList.remove("hidden");
+        e2.textContent = msg; e2.classList.remove("hidden");
+      });
+    }
+
+    // แสดงผลแท็บ 1: ประวัติการลงทะเบียน (ล่าสุดอยู่บน -> เก่าอยู่ล่าง)
+    function renderRegLog() {
+      const targetDate = document.getElementById("regLogDate").value || getTodayKeyBkk();
+      if (listeningLogDate !== targetDate) {
+        ensureLogListener(targetDate);
+        return;
+      }
+      if (isLoadingLog) {
+        document.getElementById("regLogBody").innerHTML = '<div class="log-empty">กำลังโหลดข้อมูล...</div>';
+        return;
+      }
+
+      const keyword = cleanStr(document.getElementById("regLogSearch").value).toLowerCase();
+      document.getElementById("btnRegClearSearch").classList.toggle("hidden", keyword === "");
+
+      const registered = cachedDayDocs
+        .filter(item => String(item.regStatus || "").includes("สำเร็จ"))
+        .sort((a, b) => {
+          const tDiff = toMs(b.regTimestamp) - toMs(a.regTimestamp);
+          if (tDiff !== 0) return tDiff;
+          return (parseInt(b.queueInt || b.queueNo || 0, 10)) - (parseInt(a.queueInt || a.queueNo || 0, 10));
+        });
+
+      const filtered = keyword
+        ? registered.filter(item => String(item.fullName || "").toLowerCase().includes(keyword))
+        : registered;
+
+      const countEl = document.getElementById("regLogCount");
+      countEl.textContent = keyword
+        ? `พบ ${filtered.length} คน (จากทั้งหมด ${registered.length} คน)`
+        : `ลงทะเบียนแล้ว: ${registered.length} คน`;
+
+      const bodyEl = document.getElementById("regLogBody");
+      if (filtered.length === 0) {
+        bodyEl.innerHTML = `<div class="log-empty">${keyword ? "ไม่พบรายชื่อที่ค้นหา" : "ยังไม่มีประวัติการลงทะเบียนในวันที่เลือก"}</div>`;
+        return;
+      }
+
+      bodyEl.innerHTML = filtered.map(item => `
+        <div class="log-row-reg">
+          <div class="cell-clip cell-name" title="${escHtml(item.fullName || "-")}">${escHtml(item.fullName || "-")}</div>
+          <div class="cell-time">${escHtml(item.regTime || "-")}</div>
+          <div class="cell-staff" title="${escHtml(item.checkedBy || "-")}">${escHtml(shortStaffName(item.checkedBy))}</div>
+        </div>
+      `).join("");
+    }
+
+    // แสดงผลแท็บ 2: การบันทึกข้อมูลส่งตรวจ / เรียกคิว (เฉพาะ PAD เสร็จสิ้น ล่าสุดบนสุด)
+    function renderQueueLog() {
+      const targetDate = document.getElementById("queueLogDate").value || getTodayKeyBkk();
+      if (listeningLogDate !== targetDate) {
+        ensureLogListener(targetDate);
+        return;
+      }
+      if (isLoadingLog) {
+        document.getElementById("queueLogBody").innerHTML = '<div class="log-empty">กำลังโหลดข้อมูล...</div>';
+        return;
+      }
+
+      const registered = cachedDayDocs.filter(item => String(item.regStatus || "").includes("สำเร็จ"));
+
+      const doneList = [];
+      const procList = [];
+      const waitList = [];
+
+      registered.forEach(item => {
+        const st = String(item.padStatus || "").trim();
+        if (st === "เสร็จสิ้น") doneList.push(item);
+        else if (st === "กำลังคีย์") procList.push(item);
+        else waitList.push(item);
+      });
+
+      document.getElementById("statDone").textContent = doneList.length;
+      document.getElementById("statProc").textContent = procList.length;
+      document.getElementById("statWait").textContent = waitList.length;
+
+      // ตรวจสอบคิวค้างสถานะ "กำลังคีย์" เกิน 5 นาที
+      const nowMs = Date.now();
+      const stuckItems = procList.filter(item => {
+        const startMs = toMs(item.padStartedAt || item.padUpdatedAt);
+        return startMs > 0 && (nowMs - startMs) >= 5 * 60 * 1000;
+      });
+
+      const stuckBox = document.getElementById("stuckAlertBox");
+      if (stuckItems.length > 0) {
+        const lines = stuckItems.map(item => {
+          const startMs = toMs(item.padStartedAt || item.padUpdatedAt);
+          const mins = Math.max(5, Math.floor((nowMs - startMs) / 60000));
+          const mc = item.padMachine || "ไม่ระบุเครื่อง";
+          return `• คิว <strong>${escHtml(item.queueNo || "-")}</strong> ${escHtml(item.fullName || "-")} (เครื่อง <strong>${escHtml(mc)}</strong> — ค้างมา ${mins} นาที)`;
+        }).join("<br>");
+        stuckBox.innerHTML = `<div class="stuck-alert-title">⚠️ พบคิวค้างสถานะ "กำลังคีย์" เกิน 5 นาที (กรุณาตรวจสอบหน้าจอคอมพิวเตอร์):</div>${lines}`;
+        stuckBox.classList.remove("hidden");
+      } else {
+        stuckBox.classList.add("hidden");
+      }
+
+      // เรียง FIFO ตามเวลาที่ PAD บันทึกเสร็จ (ล่าสุดอยู่บนสุด -> เก่าอยู่ล่างสุด)
+      doneList.sort((a, b) => {
+        const tDiff = toMs(b.padCompletedAt || b.padUpdatedAt || b.regTimestamp) -
+                      toMs(a.padCompletedAt || a.padUpdatedAt || a.regTimestamp);
+        if (tDiff !== 0) return tDiff;
+        return (parseInt(b.queueInt || b.queueNo || 0, 10)) - (parseInt(a.queueInt || a.queueNo || 0, 10));
+      });
+
+      const bodyEl = document.getElementById("queueLogBody");
+      if (doneList.length === 0) {
+        bodyEl.innerHTML = '<div class="log-empty">ยังไม่มีคิวที่บันทึกข้อมูลส่งตรวจเสร็จสิ้นในวันที่เลือก</div>';
+        return;
+      }
+
+      bodyEl.innerHTML = doneList.map(item => `
+        <div class="log-row-queue">
+          <div style="text-align:center;"><span class="cell-q-pill">${escHtml(item.queueNo || "-")}</span></div>
+          <div class="cell-clip cell-name" title="${escHtml(item.fullName || "-")}">${escHtml(item.fullName || "-")}</div>
+          <div class="cell-time">${escHtml(item.regTime || "-")}</div>
+        </div>
+      `).join("");
+    }
+
+    // Event ของตัวกรองวันที่และช่องค้นหาในแท็บ Log
+    document.getElementById("regLogDate").addEventListener("change", (e) => {
+      const val = e.target.value || getTodayKeyBkk();
+      ensureLogListener(val);
+      renderRegLog();
+    });
+    document.getElementById("btnRegToday").onclick = () => {
+      const today = getTodayKeyBkk();
+      document.getElementById("regLogDate").value = today;
+      ensureLogListener(today);
+      renderRegLog();
+    };
+    document.getElementById("regLogSearch").addEventListener("input", () => renderRegLog());
+    document.getElementById("btnRegClearSearch").onclick = () => {
+      document.getElementById("regLogSearch").value = "";
+      renderRegLog();
+    };
+
+    document.getElementById("queueLogDate").addEventListener("change", (e) => {
+      const val = e.target.value || getTodayKeyBkk();
+      ensureLogListener(val);
+      renderQueueLog();
+    });
+    document.getElementById("btnQueueToday").onclick = () => {
+      const today = getTodayKeyBkk();
+      document.getElementById("queueLogDate").value = today;
+      ensureLogListener(today);
+      renderQueueLog();
+    };
+
+    // ================= ตรวจสอบสถานะล็อกอิน =================
     onAuthStateChanged(auth, (user) => {
       const roleBadge = document.getElementById("roleBadge");
-      const adminTabsBar = document.getElementById("adminTabsBar");
-      const panelSync = document.getElementById("panelSync");
-      const panelScan = document.getElementById("panelScan");
+      const tabsBar = document.getElementById("tabsBar");
+      const tabSync = document.getElementById("tabSync");
 
       if (user) {
         currentUserEmail = (user.email || "").toLowerCase();
@@ -370,18 +831,35 @@
         document.getElementById("headerSub").textContent = "ผู้ใช้งาน: " + user.email;
         roleBadge.classList.remove("hidden");
 
+        // ตั้งค่าวันที่เริ่มต้นของแท็บ Log เป็นวันนี้
+        const today = getTodayKeyBkk();
+        document.getElementById("regLogDate").value = today;
+        document.getElementById("queueLogDate").value = today;
+
         if (isAdminUser) {
           roleBadge.textContent = "👑 ระดับ: Admin (ผู้ดูแลระบบ)";
-          adminTabsBar.classList.remove("hidden");
+          tabsBar.classList.add("is-admin");
+          tabSync.classList.remove("hidden");
         } else {
           roleBadge.textContent = "🩺 ระดับ: Staff (เจ้าหน้าที่หน้างาน)";
-          adminTabsBar.classList.add("hidden");
-          panelSync.classList.add("hidden");
-          panelScan.classList.remove("hidden");
+          tabsBar.classList.remove("is-admin");
+          tabSync.classList.add("hidden");
         }
+
+        switchTab("scan");
+
+        // ตั้งเวลาตรวจเช็กคิวค้างทุก 15 วินาทีเมื่อเปิดหน้าแท็บเรียกคิว
+        if (stuckCheckTimer) clearInterval(stuckCheckTimer);
+        stuckCheckTimer = setInterval(() => {
+          if (activeTab === "queueLog") renderQueueLog();
+        }, 15000);
       } else {
         isAdminUser = false;
         currentUserEmail = "";
+        stopCamera();
+        stopLogListener();
+        if (stuckCheckTimer) { clearInterval(stuckCheckTimer); stuckCheckTimer = null; }
+
         document.getElementById("loginBox").classList.remove("hidden");
         document.getElementById("mainAdmin").classList.add("hidden");
         document.getElementById("btnLogout").classList.add("hidden");
@@ -402,22 +880,8 @@
     };
     document.getElementById("btnLogout").onclick = () => {
       stopCamera();
+      stopLogListener();
       signOut(auth);
-    };
-
-    document.getElementById("tabScan").onclick = () => {
-      document.getElementById("tabScan").classList.add("active");
-      document.getElementById("tabSync").classList.remove("active");
-      document.getElementById("panelScan").classList.remove("hidden");
-      document.getElementById("panelSync").classList.add("hidden");
-    };
-    document.getElementById("tabSync").onclick = () => {
-      if (!isAdminUser) return;
-      document.getElementById("tabSync").classList.add("active");
-      document.getElementById("tabScan").classList.remove("active");
-      document.getElementById("panelSync").classList.remove("hidden");
-      document.getElementById("panelScan").classList.add("hidden");
-      stopCamera();
     };
 
     // ================= อัปโหลด CSV (เฉพาะ Admin) =================
@@ -584,11 +1048,11 @@
           <div class="bp-pair">
             <div>
               <label>ความดันบน (SBP)</label>
-              <input type="number" min="60" max="200" class="bp-sbp-in" data-idx="${idx}" value="${r.sbp}" placeholder="60-200" />
+              <input type="number" min="60" max="200" class="bp-sbp-in" data-idx="${idx}" value="${escHtml(r.sbp)}" placeholder="60-200" />
             </div>
             <div>
               <label>ความดันล่าง (DBP)</label>
-              <input type="number" min="40" max="130" class="bp-dbp-in" data-idx="${idx}" value="${r.dbp}" placeholder="40-130" />
+              <input type="number" min="40" max="130" class="bp-dbp-in" data-idx="${idx}" value="${escHtml(r.dbp)}" placeholder="40-130" />
             </div>
           </div>
         `;
@@ -633,7 +1097,9 @@
     // ================= กล้องสแกน QR Code =================
     async function stopCamera() {
       if (html5QrCode && cameraRunning) {
-        await html5QrCode.stop();
+        try {
+          await html5QrCode.stop();
+        } catch (_) {}
         cameraRunning = false;
         document.getElementById("qr-reader").classList.add("hidden");
         document.getElementById("btnToggleCam").textContent = "เปิดกล้องสแกน QR Code";
@@ -679,7 +1145,6 @@
         currentScannedData = snap.data();
         const u = currentScannedData;
 
-        // แสดงเฉพาะ ชื่อ ตำแหน่ง หน่วยงาน โปรแกรม สถานะ (ซ่อนเลขบัตรประชาชน)
         document.getElementById("srName").textContent = u.fullName || "-";
         document.getElementById("srPosition").textContent = `ตำแหน่ง: ${u.position || "-"}`;
         document.getElementById("srDept").textContent = `หน่วยงาน: ${u.dept || "-"}`;
@@ -769,7 +1234,6 @@
       const bestIdx = findBestBpIndex(validRounds);
       const bestBp = validRounds[bestIdx >= 0 ? bestIdx : 0];
 
-      // ตรวจสอบช่วง Min / Max ที่กำหนด
       const warnings = [];
       if (w < 20 || w > 200) warnings.push(`น้ำหนัก (${w} kg) อยู่นอกเกณฑ์ 20–200 kg`);
       if (h < 100 || h > 200) warnings.push(`ส่วนสูง (${h} cm) อยู่นอกเกณฑ์ 100–200 cm`);
@@ -824,7 +1288,7 @@
       document.getElementById("vitalModal").classList.remove("hidden");
     };
 
-    // ================= บันทึกจริง (ออกคิวรายวัน + อัปเดต Firebase + ส่งคิวเข้า Checkup_2570) =================
+    // ================= บันทึกจริง (ออกคิวรายวัน + อัปเดต Firebase + ส่งคิวเข้า Checkup_2570 แบบมี Retry) =================
     document.getElementById("btnConfirmFinal").onclick = async () => {
       if (!currentScannedDocId || !preparedPayload) return;
       const btn = document.getElementById("btnConfirmFinal");
@@ -835,7 +1299,7 @@
       try {
         const now = new Date();
         const todayKey = getTodayKeyBkk();
-        const timeStr = now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + " น.";
+        const timeStr = now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" }) + " น.";
 
         const cardRef = doc(db, "checkup_cards", currentScannedDocId);
         const counterRef = doc(db, "daily_counters", todayKey);
@@ -857,10 +1321,12 @@
             tx.set(counterRef, { count: queueInt, updatedAt: now.toISOString() }, { merge: true });
           }
 
-          // อัปเดตเฉพาะคีย์ที่ Firestore Rules อนุญาตสำหรับ Staff
+          const prevPadSt = String(existingData.padStatus || "").trim();
+          const keepPadSt = (prevPadSt === "เสร็จสิ้น" || prevPadSt === "กำลังคีย์") ? prevPadSt : "รอคีย์";
+
           tx.update(cardRef, {
             regStatus: "ลงทะเบียนสำเร็จ",
-            padStatus: existingData.padStatus === "เสร็จสิ้น" ? "เสร็จสิ้น" : "รอคีย์",
+            padStatus: keepPadSt,
             regDate: todayKey,
             regTime: timeStr,
             regTimestamp: now.toISOString(),
@@ -880,7 +1346,7 @@
 
         // ส่งข้อมูลเข้าชีท Checkup_2570 (GAS Webhook) พร้อมตรวจคำตอบและ Retry 3 รอบ
         let sheetMsg = "(ยังไม่ได้ใส่ลิงก์ GAS_CHECKIN_WEBHOOK)";
-        if (GAS_CHECKIN_WEBHOOK && !GAS_CHECKIN_WEBHOOK.startsWith("PUT_")) {
+        if (GAS_CHECKIN_WEBHOOK && !GAS_CHECKIN_WEBHOOK.startsWith("PUT_") && !GAS_CHECKIN_WEBHOOK.startsWith("*")) {
           const payload = JSON.stringify({
             action: "checkin_pad",
             cardDocId: currentScannedDocId,
@@ -899,7 +1365,7 @@
             regTime: timeStr,
             checkedBy: currentUserEmail
           });
-        
+
           let gasOk = false;
           let lastErr = "";
           for (let attempt = 1; attempt <= 3; attempt++) {
@@ -914,15 +1380,15 @@
                 gasOk = true;
                 break;
               }
-              lastErr = json?.message || "GAS ตอบกลับไม่สำเร็จ";
+              lastErr = (json && json.message) ? json.message : "GAS ตอบกลับไม่สำเร็จ";
             } catch (err) {
               lastErr = err.message;
             }
-            await new Promise(r => setTimeout(r, 1200)); // รอ 1.2 วินาทีก่อนลองใหม่
+            await new Promise(r => setTimeout(r, 1200));
           }
-        
+
           if (!gasOk) {
-            throw new Error("บันทึก Firebase แล้ว แต่ส่งเข้าชีท Checkup_2570 ไม่สำเร็จ (" + lastErr + ") กรุณากดบันทึกใหม่อีกครั้ง");
+            throw new Error("บันทึก Firebase แล้ว แต่ส่งเข้าชีท Checkup_2570 ไม่สำเร็จ (" + lastErr + ") กรุณากดปุ่ม ตกลง อีกครั้ง");
           }
           sheetMsg = "ส่งเข้าชีท Checkup_2570 (สถานะ: รอคีย์) เรียบร้อยแล้ว";
         }
