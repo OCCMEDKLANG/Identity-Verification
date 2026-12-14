@@ -917,6 +917,7 @@
               dept: cleanStr(r.Department),
               progMain: cleanStr(r.Prog_Main).toUpperCase() || "G1",
               progOcc: cleanStr(r.Prog_OCC).toUpperCase(),
+              checkupDate: cleanStr(r.Checkup_Date),
               updatedAt: new Date().toISOString()
             }
           });
