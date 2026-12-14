@@ -133,7 +133,7 @@
       margin-bottom: 14px;
     }
     .card-flipper {
-      position: relative; width: 100%; min-height: 272px;
+      position: relative; width: 100%; min-height: 286px;
       transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
       transform-style: preserve-3d; -webkit-transform-style: preserve-3d; cursor: pointer;
     }
@@ -207,7 +207,11 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       margin-bottom: 1px; text-shadow: 0 1px 2px rgba(0,0,0,0.22);
     }
-    .person-sub { font-size: 11.5px; color: rgba(255,255,255,0.95); line-height: 1.38; }
+    .person-sub {
+      font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.95);
+      line-height: 1.38; display: flex; flex-direction: column; gap: 2px;
+    }
+    .person-line { overflow-wrap: break-word; word-break: break-word; }
 
     /* กล่อง QR ซ้อนลอยชิดขวาใต้บรรทัดแรก (ไม่ดันขนาดบัตรให้สูงขึ้น) */
     .front-qr-float {
@@ -490,7 +494,11 @@
     }
     .exp-person-block { width: 100%; min-width: 0; padding-right: 146px; }
     .exp-person-name { font-size: 20.5px; font-weight: 800; line-height: 1.4; margin-bottom: 4px; }
-    .exp-person-meta { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,0.96); }
+    .exp-person-meta {
+      font-size: 13.5px; font-weight: 600; line-height: 1.45; color: rgba(255,255,255,0.96);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .exp-person-line { overflow-wrap: break-word; word-break: break-word; }
     .exp-qr-float {
       position: absolute; right: 14px; top: 38px; bottom: 12px;
       display: flex; align-items: center; justify-content: flex-end;
@@ -656,9 +664,9 @@
                   <div class="person-block">
                     <div class="person-name" id="pName">-</div>
                     <div class="person-sub">
-                      ตำแหน่ง: <strong id="pPosition">-</strong><br />
-                      หน่วยงาน: <span id="pDept">-</span>
-                      <span id="pCheckupDateWrap" class="hidden"><br />กำหนดตรวจ: <strong id="pCheckupDate">-</strong></span>
+                      <div class="person-line" id="pPosition">-</div>
+                      <div class="person-line" id="pDept">-</div>
+                      <div class="person-line hidden" id="pCheckupDateWrap">กำหนดตรวจ: <span id="pCheckupDate">-</span></div>
                     </div>
                   </div>
                 </div>
@@ -773,9 +781,9 @@
           <div class="exp-person-block">
             <div class="exp-person-name" id="expName">-</div>
             <div class="exp-person-meta">
-              ตำแหน่ง: <strong id="expPosition">-</strong><br />
-              หน่วยงาน: <span id="expDept">-</span>
-              <span id="expCheckupDateWrap" class="hidden"><br />กำหนดตรวจ: <strong id="expCheckupDate">-</strong></span>
+              <div class="exp-person-line" id="expPosition">-</div>
+              <div class="exp-person-line" id="expDept">-</div>
+              <div class="exp-person-line hidden" id="expCheckupDateWrap">กำหนดตรวจ: <span id="expCheckupDate">-</span></div>
             </div>
           </div>
         </div>
