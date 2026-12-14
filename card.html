@@ -132,8 +132,7 @@
 
     .card-face {
       position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--card-radius);
-      backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
-      padding: 3px; box-shadow: 0 14px 28px rgba(15, 45, 30, 0.22); background: rgba(255, 255, 255, 0.35);
+      backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: 3px; box-shadow: 0 14px 28px rgba(15, 45, 30, 0.22); background: rgba(255, 255, 255, 0.35);
     }
     .card-face-front::before {
       content: ""; position: absolute; top: 50%; left: 50%; width: 170%; height: 260%;
@@ -189,8 +188,36 @@
     .status-done { background: #dcfce7; color: #166534; }
     .flip-cue { font-size: 11px; color: rgba(255,255,255,0.94); white-space: nowrap; font-weight: 600; }
 
-    /* ด้านหลังบัตร */
-    .card-back { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); background: linear-gradient(135deg, #0f5132, #198754); }
+    .card-face-front {
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
+      z-index: 2;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.2s ease 0.18s, visibility 0.2s ease 0.18s;
+    }
+    .card-back {
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
+      background: linear-gradient(135deg, #0f5132, #198754);
+      z-index: 1;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease 0.18s, visibility 0.2s ease 0.18s;
+    }
+    .card-flipper.is-flipped .card-face-front {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .card-flipper.is-flipped .card-back {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
     .card-back-inner { background: #ffffff; color: var(--text); }
     .back-top-ribbon { background: #0f5132; color: #ffffff; padding: 6px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .back-body { padding: 8px 13px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
@@ -945,10 +972,13 @@
         ];
       }
 
-      const fastingYes = String(mProg.fastingRequired || "").toLowerCase().includes("true") ||
-                         String(mProg.fastingRequired || "").includes("งด") ||
-                         String(oProg.fastingRequired || "").toLowerCase().includes("true") ||
-                         String(oProg.fastingRequired || "").includes("งด") ||
+      const isNeedFasting = (val) => {
+        const s = String(val || "").trim().toLowerCase();
+        if (!s || s === "false" || s.includes("ไม่")) return false;
+        return s === "true" || s.includes("งด") || s === "yes";
+      };
+      const fastingYes = isNeedFasting(mProg.fastingRequired) ||
+                         isNeedFasting(oProg.fastingRequired) ||
                          mainCode === "G2";
 
       document.getElementById("frontShortCode").textContent = shortCode;
