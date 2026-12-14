@@ -878,31 +878,52 @@
           return { queueStr, queueInt };
         });
 
-        // ส่งข้อมูลเข้าชีท Checkup_2570 (GAS Webhook)
+        // ส่งข้อมูลเข้าชีท Checkup_2570 (GAS Webhook) พร้อมตรวจคำตอบและ Retry 3 รอบ
         let sheetMsg = "(ยังไม่ได้ใส่ลิงก์ GAS_CHECKIN_WEBHOOK)";
         if (GAS_CHECKIN_WEBHOOK && !GAS_CHECKIN_WEBHOOK.startsWith("PUT_")) {
-          await fetch(GAS_CHECKIN_WEBHOOK, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              action: "checkin_pad",
-              cardDocId: currentScannedDocId,
-              idCard: currentScannedData.idCard,
-              fullName: currentScannedData.fullName,
-              progMain: currentScannedData.progMain,
-              progOcc: currentScannedData.progOcc || "",
-              weight: preparedPayload.weight,
-              height: preparedPayload.height,
-              sbp: preparedPayload.sbp,
-              dbp: preparedPayload.dbp,
-              pulse: preparedPayload.pulse,
-              queueNo: queueResult.queueStr,
-              queueInt: queueResult.queueInt,
-              regDate: todayKey,
-              regTime: timeStr,
-              checkedBy: currentUserEmail
-            })
+          const payload = JSON.stringify({
+            action: "checkin_pad",
+            cardDocId: currentScannedDocId,
+            idCard: currentScannedData.idCard,
+            fullName: currentScannedData.fullName,
+            progMain: currentScannedData.progMain,
+            progOcc: currentScannedData.progOcc || "",
+            weight: preparedPayload.weight,
+            height: preparedPayload.height,
+            sbp: preparedPayload.sbp,
+            dbp: preparedPayload.dbp,
+            pulse: preparedPayload.pulse,
+            queueNo: queueResult.queueStr,
+            queueInt: queueResult.queueInt,
+            regDate: todayKey,
+            regTime: timeStr,
+            checkedBy: currentUserEmail
           });
+        
+          let gasOk = false;
+          let lastErr = "";
+          for (let attempt = 1; attempt <= 3; attempt++) {
+            try {
+              const res = await fetch(GAS_CHECKIN_WEBHOOK, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: payload
+              });
+              const json = await res.json();
+              if (json && json.status === "ok") {
+                gasOk = true;
+                break;
+              }
+              lastErr = json?.message || "GAS ตอบกลับไม่สำเร็จ";
+            } catch (err) {
+              lastErr = err.message;
+            }
+            await new Promise(r => setTimeout(r, 1200)); // รอ 1.2 วินาทีก่อนลองใหม่
+          }
+        
+          if (!gasOk) {
+            throw new Error("บันทึก Firebase แล้ว แต่ส่งเข้าชีท Checkup_2570 ไม่สำเร็จ (" + lastErr + ") กรุณากดบันทึกใหม่อีกครั้ง");
+          }
           sheetMsg = "ส่งเข้าชีท Checkup_2570 (สถานะ: รอคีย์) เรียบร้อยแล้ว";
         }
 
