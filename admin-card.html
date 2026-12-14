@@ -479,7 +479,7 @@
     // ======= 3. วางลิงก์ GAS Web App (จากชีท Checkup_2570) ตรงนี้ =======
     const GAS_CHECKIN_WEBHOOK = "https://script.google.com/macros/s/AKfycbyQglzYtAQeH9J9IIsLiAyqmaeVJc3NZ5rO4ltZANZO17FGelTeLM3BSfQy9CMO3oPN/exec";
     // =========================================================================
-
+    
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -511,6 +511,19 @@
     }
     function cleanDigits(v) { return String(v || "").replace(/[^0-9]/g, "").trim(); }
     function cleanStr(v) { return String(v || "").trim(); }
+    function getCsvCol(row, keys) {
+      if (!row) return "";
+      for (const k of keys) {
+        if (row[k] !== undefined && row[k] !== null) return cleanStr(row[k]);
+      }
+      const lowerTargets = keys.map(k => k.trim().toLowerCase());
+      for (const prop of Object.keys(row)) {
+        if (lowerTargets.includes(prop.trim().toLowerCase())) {
+          return cleanStr(row[prop]);
+        }
+      }
+      return "";
+    }
 
     function escHtml(str) {
       return String(str || "")
@@ -852,13 +865,14 @@
           if (!code) continue;
           batch.set(doc(db, "card_programs", code), {
             progCode: code,
-            ageLabel: cleanStr(r.Age_Label),
-            bloodList: cleanStr(r.Blood_List),
-            urineList: cleanStr(r.Urine_List),
-            ekgList: cleanStr(r.EKG_List),
-            xrayList: cleanStr(r.XRay_List),
-            fastingRequired: cleanStr(r.Fasting_Required),
-            prepSteps: cleanStr(r.Prep_Steps),
+            ageLabel: getCsvCol(r, ["Age_Label"]),
+            bloodList: getCsvCol(r, ["Blood_List"]),
+            urineList: getCsvCol(r, ["Urine_List"]),
+            ekgList: getCsvCol(r, ["EKG_List"]),
+            xrayList: getCsvCol(r, ["XRay_List"]),
+            otherList: getCsvCol(r, ["อื่นๆ", "Other_List", "Other"]),
+            fastingRequired: getCsvCol(r, ["Fasting_Required"]),
+            prepSteps: getCsvCol(r, ["Prep_Steps"]),
             updatedAt: new Date().toISOString()
           }, { merge: true });
           count++;
@@ -915,9 +929,9 @@
               position: cleanStr(r.Position),
               staffType: cleanStr(r.Staff_Type),
               dept: cleanStr(r.Department),
-              progMain: cleanStr(r.Prog_Main).toUpperCase() || "G1",
-              progOcc: cleanStr(r.Prog_OCC).toUpperCase(),
-              checkupDate: cleanStr(r.Checkup_Date),
+              progMain: getCsvCol(r, ["Prog_Main"]).toUpperCase() || "G1",
+              progOcc: getCsvCol(r, ["Prog_OCC"]).toUpperCase(),
+              checkupDate: getCsvCol(r, ["Checkup_Date", "กำหนดตรวจ"]),
               updatedAt: new Date().toISOString()
             }
           });
