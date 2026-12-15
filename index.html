@@ -135,6 +135,38 @@
     <p class="mt-4 text-emerald-900 font-bold text-sm" id="loadingText">กำลังตรวจสอบข้อมูล...</p>
   </div>
 
+  <!-- ป๊อปอัพยืนยันข้อตกลง PDPA ใหม่สำหรับผู้ใช้งานฐานข้อมูลเดิม (สถานะ Unverified) -->
+  <div id="reconsentModal" class="hidden fixed inset-0 bg-slate-900/70 z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl max-h-[85dvh] flex flex-col overflow-y-auto">
+      <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mb-2.5">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f5132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <h3 class="font-extrabold text-emerald-900 text-base text-center mb-1.5">อัปเดตข้อตกลงและยินยอม (PDPA)</h3>
+      <p class="text-xs text-slate-500 text-center mb-3 leading-relaxed">
+        ระบบได้ปรับปรุงนโยบายคุ้มครองข้อมูลส่วนบุคคล กรุณาอ่านและกดยินยอมเพื่อดำเนินการต่อ (ท่านไม่ต้องกรอกประวัติใหม่)
+      </p>
+      <div class="pdpa-scroll bg-slate-50 border border-emerald-100 rounded-xl p-3 text-left text-xs text-slate-700 leading-relaxed mb-3 space-y-2">
+        <p>กลุ่มงานอาชีวเวชกรรม โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร มีความจำเป็นต้องเก็บรวบรวม ใช้ และเชื่อมโยงข้อมูลส่วนบุคคลของท่าน ได้แก่ บัญชี LINE, ชื่อ-นามสกุล, เลขประจำตัวประชาชน, วันเดือนปีเกิด, หมายเลขโทรศัพท์, ตำแหน่ง, ประเภทบุคลากร, หน่วยงาน และข้อมูลที่เกี่ยวข้องกับการรับบริการด้านสุขภาพ เพื่อวัตถุประสงค์ดังต่อไปนี้</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>เพื่อยืนยันตัวตน ผูกบัญชี LINE และอำนวยความสะดวกในการเข้าถึงบริการด้านอาชีวเวชกรรม</li>
+          <li>เพื่อใช้ในการตรวจสุขภาพประจำปี การรายงานผลการตรวจสุขภาพ การสำรวจและบันทึกประวัติวัคซีน รวมถึงการแจ้งเตือนนัดหมายและสถานะบริการ</li>
+          <li>เพื่อจัดทำฐานข้อมูล ประมวลผลสถิติ และนำไปใช้ในการพัฒนาการจัดบริการหรือกิจกรรมส่งเสริมสุขภาพบุคลากรโรงพยาบาลกลางต่อไป</li>
+        </ol>
+        <p>ข้อมูลของท่านจะถูกเก็บรักษาไว้เป็นความลับตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) และไม่เปิดเผยแก่บุคคลภายนอกที่ไม่เกี่ยวข้อง ทั้งนี้ ท่านสามารถขอแก้ไขข้อมูลส่วนบุคคล หรือยกเลิกการผูกบัญชีได้ตลอดเวลา</p>
+      </div>
+      <label class="radio-card bg-white border-slate-300 mb-3 text-left cursor-pointer items-center">
+        <input type="checkbox" id="chkReconsent" onchange="toggleReconsentBtn()">
+        <span class="text-xs font-bold text-slate-800">ข้าพเจ้ายินยอมให้ใช้ข้อมูลส่วนบุคคลตามวัตถุประสงค์ข้างต้น</span>
+      </label>
+      <button type="button" id="btnReconsentSubmit" onclick="submitReconsent()" disabled class="w-full bg-emerald-800 text-white font-bold py-3 rounded-xl hover:bg-emerald-900 shadow-md transition disabled:opacity-50 disabled:cursor-not-allowed text-sm">
+        ยินยอมและดำเนินการต่อ
+      </button>
+      <button type="button" id="btnReconsentLater" onclick="declineReconsent()" class="w-full bg-slate-100 text-slate-700 font-bold py-2.5 rounded-xl mt-2 hover:bg-slate-200 text-sm">
+        ไม่ใช่ตอนนี้
+      </button>
+    </div>
+  </div>
+
   <!-- หัวเว็บแบรนด์ รพ.กลาง -->
   <div class="page-brand">
     <div class="brand-icon" id="brandIconBox">
@@ -145,7 +177,6 @@
     </div>
     <div>
       <div class="text-base font-extrabold text-emerald-950 leading-tight">โรงพยาบาลกลาง</div>
-      <div class="text-xs font-semibold text-emerald-800">กลุ่มงานอาชีวเวชกรรม</div>
     </div>
   </div>
 
@@ -1082,6 +1113,18 @@
           banner.textContent = 'พบข้อมูลของท่านในฐานบุคลากรโรงพยาบาลกลาง กรุณาตรวจสอบข้อมูล (แก้ไขตำแหน่ง/หน่วยงานได้) และกรอกเบอร์โทรศัพท์';
           banner.classList.remove('hidden');
         } else {
+          const idCheckHash = await sha256(cid);
+          const idCheckSnap = await getDoc(doc(db, "card_id_check", idCheckHash));
+          if (idCheckSnap.exists()) {
+            Swal.fire({
+              title: 'วันเดือนปีเกิดไม่ถูกต้อง',
+              text: 'ข้อมูลวันเดือนปีเกิดไม่ถูกต้อง กรุณาตรวจสอบข้อมูล หรือติดต่อเจ้าหน้าที่กลุ่มงานอาชีวเวชกรรม',
+              icon: 'warning',
+              confirmButtonText: 'ปิด',
+              confirmButtonColor: '#0f5132'
+            });
+            return;
+          }
           pendingMasterData = null;
           document.getElementById('f_prefix').value = '';
           window.togglePrefix();
@@ -1283,11 +1326,17 @@
         // เช็กสถานะผูกบัญชีด่วนจาก Firebase line_links
         const lineLinkId = await sha256(globalUserId);
         const linkSnap = await getDoc(doc(db, "line_links", lineLinkId));
-        isLinkedActive = linkSnap.exists() && String(linkSnap.data().status || "Active").trim() === "Active";
+        const linkStatus = linkSnap.exists() ? String(linkSnap.data().status || "Active").trim() : "";
+        isLinkedActive = (linkStatus === "Active");
+        const isLegacyUnverified = (linkStatus === "Unverified");
 
         document.getElementById('loading').classList.add('hidden');
 
-        if (isLinkedActive) {
+        if (isLegacyUnverified) {
+          document.getElementById('chkReconsent').checked = false;
+          document.getElementById('btnReconsentSubmit').disabled = true;
+          document.getElementById('reconsentModal').classList.remove('hidden');
+        } else if (isLinkedActive) {
           document.getElementById('verifyLineBadge').textContent = `เชื่อมต่อบัญชี LINE แล้ว (${globalDisplayName})`;
           document.getElementById('verifySection').classList.remove('hidden');
         } else {
@@ -1298,6 +1347,50 @@
         Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
       }
     }
+
+    window.toggleReconsentBtn = function() {
+      document.getElementById('btnReconsentSubmit').disabled = !document.getElementById('chkReconsent').checked;
+    };
+
+    window.declineReconsent = function() {
+      document.getElementById('reconsentModal').classList.add('hidden');
+      document.getElementById('mainDashboard').classList.remove('hidden');
+    };
+
+    window.submitReconsent = async function() {
+      if (!document.getElementById('chkReconsent').checked) return;
+      const accessToken = (typeof liff !== 'undefined' && liff.isLoggedIn()) ? liff.getAccessToken() : '';
+      if (!accessToken) {
+        Swal.fire('เซสชันหมดอายุ', 'กรุณาปิดหน้าต่างนี้แล้วเปิดใหม่ผ่านแอป LINE', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnReconsentSubmit');
+      const laterBtn = document.getElementById('btnReconsentLater');
+      btn.disabled = true;
+      laterBtn.disabled = true;
+      btn.innerText = 'กำลังบันทึกการยินยอม...';
+
+      try {
+        const res = await callAPI(GAS_WEBHOOK_URL, 'acceptConsent', {
+          accessToken: accessToken,
+          consentStatus: 'ยินยอม v1.0'
+        });
+        if (!res || res.status !== 'ok') {
+          throw new Error((res && res.message) ? res.message : 'บันทึกไม่สำเร็จ');
+        }
+        isLinkedActive = true;
+        document.getElementById('reconsentModal').classList.add('hidden');
+        document.getElementById('verifyLineBadge').textContent = `เชื่อมต่อบัญชี LINE แล้ว (${globalDisplayName})`;
+        document.getElementById('verifySection').classList.remove('hidden');
+      } catch (err) {
+        Swal.fire('ข้อผิดพลาด', err.message, 'error');
+        btn.disabled = false;
+      } finally {
+        laterBtn.disabled = false;
+        btn.innerText = 'ยินยอมและดำเนินการต่อ';
+      }
+    };
 
     // ================= ยืนยันตัวตนด้วยวันเกิด 8 หลัก (อ่านตรงจาก Firebase เร็ว < 0.3 วิ) =================
     window.verifyDOB = async function() {
@@ -1321,26 +1414,32 @@
 
         if (!lookupSnap.exists() || String(lookupSnap.data().status || "Active").trim() === "Cancel") {
           checkError(dobInput, false);
-          Swal.fire('วันเกิดไม่ถูกต้อง', 'กรุณาตรวจสอบวัน/เดือน/ปีเกิด (พ.ศ.) และลองใหม่อีกครั้ง', 'error');
+          Swal.fire({
+            title: 'วันเดือนปีเกิดไม่ถูกต้อง',
+            text: 'ข้อมูลวันเดือนปีเกิดไม่ถูกต้อง กรุณาตรวจสอบข้อมูล หรือติดต่อเจ้าหน้าที่กลุ่มงานอาชีวเวชกรรม',
+            icon: 'warning',
+            confirmButtonText: 'ปิด',
+            confirmButtonColor: '#0f5132'
+          });
           return;
         }
 
         const lookupData = lookupSnap.data();
         const cardDocId = lookupData.cardDocId;
 
-        // 1) ดึงข้อมูลส่วนตัวล่าสุดจาก line_profiles ก่อน
+        // 1) ดึงข้อมูลส่วนตัวล่าสุดจาก line_profiles และเช็กสถานะบัตรใน checkup_cards
         let srcData = null;
-        const profSnap = await getDoc(doc(db, "line_profiles", lookupId));
+        const [profSnap, cardSnap] = await Promise.all([
+          getDoc(doc(db, "line_profiles", lookupId)),
+          getDoc(doc(db, "checkup_cards", cardDocId))
+        ]);
+        const hasCardInMaster = cardSnap.exists();
         if (profSnap.exists() && String(profSnap.data().status || "Active").trim() !== "Cancel") {
           srcData = profSnap.data();
           hasLineProfileDoc = true;
-        } else {
-          // กรณีถูกผูกบัญชีมาจากการอัปโหลด CSV โดยตรง ให้ดึงข้อมูลตั้งต้นจาก checkup_cards
+        } else if (hasCardInMaster) {
           hasLineProfileDoc = false;
-          const cardSnap = await getDoc(doc(db, "checkup_cards", cardDocId));
-          if (cardSnap.exists()) {
-            srcData = cardSnap.data();
-          }
+          srcData = cardSnap.data();
         }
 
         if (!srcData) {
@@ -1363,7 +1462,7 @@
           dept: srcData.dept || '',
           type: srcData.staffType || srcData.type || '',
           phone: cleanDigits(srcData.phone || ''),
-          verifyStatus: srcData.verifyStatus || lookupData.verifyStatus || 'ยืนยันแล้ว'
+                    verifyStatus: hasCardInMaster ? 'ยืนยันแล้ว' : (srcData.verifyStatus || lookupData.verifyStatus || 'ยังไม่ถูกยืนยัน')
         };
 
         document.getElementById('m_intro_name').innerText = getDisplayFullName(mainUserProfile);
