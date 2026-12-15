@@ -708,6 +708,47 @@
     </div>
   </div>
 
+  <!-- 2.5 ป๊อปอัพยืนยันข้อตกลง PDPA ใหม่สำหรับผู้ใช้งานฐานข้อมูลเดิม (สถานะ Unverified) -->
+  <div id="reconsentModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:375px;">
+      <div class="modal-icon-top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="modal-title center">อัปเดตข้อตกลงและยินยอม (PDPA)</div>
+      <div style="font-size:12.5px; color:#475569; text-align:center; margin-bottom:10px; line-height:1.45;">
+        เนื่องจากระบบได้ปรับปรุงนโยบายคุ้มครองข้อมูลส่วนบุคคล กรุณาอ่านและกดยินยอมเพื่อดำเนินการต่อ (ท่านไม่ต้องกรอกประวัติใหม่)
+      </div>
+      <div class="pdpa-scroll-body" style="max-height:34dvh; margin-bottom:12px;">
+        <p>กลุ่มงานอาชีวเวชกรรม โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร มีความจำเป็นต้องเก็บรวบรวม ใช้ และเชื่อมโยงข้อมูลส่วนบุคคลของท่าน ได้แก่ บัญชี LINE, ชื่อ-นามสกุล, เลขประจำตัวประชาชน, วันเดือนปีเกิด, หมายเลขโทรศัพท์, ตำแหน่ง, ประเภทบุคลากร, หน่วยงาน และข้อมูลที่เกี่ยวข้องกับการรับบริการด้านสุขภาพ เพื่อวัตถุประสงค์ดังต่อไปนี้</p>
+        <ol>
+          <li>เพื่อยืนยันตัวตน ผูกบัญชี LINE และอำนวยความสะดวกในการเข้าถึงบริการด้านอาชีวเวชกรรม</li>
+          <li>เพื่อใช้ในการตรวจสุขภาพประจำปี การรายงานผลการตรวจสุขภาพ การสำรวจและบันทึกประวัติวัคซีน รวมถึงการแจ้งเตือนนัดหมายและสถานะบริการ</li>
+          <li>เพื่อจัดทำฐานข้อมูล ประมวลผลสถิติ และนำไปใช้ในการพัฒนาการจัดบริการหรือกิจกรรมส่งเสริมสุขภาพบุคลากรโรงพยาบาลกลางต่อไป</li>
+        </ol>
+        <p style="margin-bottom:0;">ข้อมูลของท่านจะถูกเก็บรักษาไว้เป็นความลับตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) และไม่เปิดเผยแก่บุคคลภายนอกที่ไม่เกี่ยวข้อง ทั้งนี้ ท่านสามารถขอแก้ไขข้อมูลส่วนบุคคล หรือยกเลิกการผูกบัญชีได้ตลอดเวลา</p>
+      </div>
+      <label class="pdpa-check-card" id="reconsentCheckCard" style="margin-bottom:10px;">
+        <input type="checkbox" id="chkReconsent" onchange="onReconsentCheckChange()" />
+        <span class="pdpa-check-text">ข้าพเจ้ายินยอมให้ใช้ข้อมูลส่วนบุคคลตามวัตถุประสงค์ข้างต้น</span>
+      </label>
+      <div id="reconsentErr" class="auth-error hidden" style="margin-top:0; margin-bottom:10px;"></div>
+      <button type="button" id="btnReconsentSubmit" class="btn-unlock" disabled onclick="submitReconsent()">ยินยอมและดำเนินการต่อ</button>
+      <button type="button" id="btnReconsentLater" class="btn-secondary" onclick="declineReconsent()">ไม่ใช่ตอนนี้</button>
+    </div>
+  </div>
+
+  <!-- 2.6 ป๊อปอัพแจ้งเตือนข้อผิดพลาดการตรวจสอบข้อมูล (แยกไม่พบเลขบัตร / วันเกิดไม่ถูกต้อง) -->
+  <div id="alertPopupModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAlertPopup()">
+    <div class="modal-card">
+      <div class="modal-icon-top warn" id="alertPopupIcon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="modal-title center warn" id="alertPopupTitle">แจ้งเตือน</div>
+      <div class="modal-text center" id="alertPopupBody">-</div>
+      <button type="button" class="btn-unlock" onclick="closeAlertPopup()">ปิด</button>
+    </div>
+  </div>
+
   <!-- 3. ป๊อปอัพทวนความถูกต้องก่อนยืนยันผูกบัญชี -->
   <div id="linkRecheckModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -760,7 +801,6 @@
       </div>
       <div>
         <div class="brand-title">โรงพยาบาลกลาง</div>
-        <div class="brand-sub">กลุ่มงานอาชีวเวชกรรม</div>
       </div>
     </div>
 
@@ -807,55 +847,67 @@
         <div id="authError" class="auth-error hidden"></div>
       </div>
 
-      <!-- สติ๊กเกอร์โบกมือขยับได้ เชิญชวนผูกบัญชี (แสดงเฉพาะผู้ที่เปิดผ่าน LINE แต่ยังไม่ผูกบัญชี) -->
+      <!-- สติ๊กเกอร์คุณหมอโบกมือขยับได้ เชิญชวนผูกบัญชี (แสดงเฉพาะผู้ที่เปิดผ่าน LINE แต่ยังไม่ผูกบัญชี) -->
       <div id="linkPromoCard" class="link-promo-card hidden" onclick="startLinkFlow()">
         <div class="mascot-wrap" aria-hidden="true">
-          <svg viewBox="0 0 80 80" width="74" height="74" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 84 84" width="76" height="76" fill="none" xmlns="http://www.w3.org/2000/svg">
             <!-- วงกลมพื้นหลังอ่อน -->
-            <circle cx="38" cy="42" r="32" fill="#dcfce7" />
+            <circle cx="39" cy="43" r="34" fill="#dcfce7" />
             <!-- ดาววิ้งด้านบนขวา -->
             <g class="mascot-sparkle" fill="#16a34a">
-              <path d="M68 12 L70 17 L75 19 L70 21 L68 26 L66 21 L61 19 L66 17 Z" />
-              <circle cx="14" cy="18" r="2.5" fill="#f59e0b" />
+              <path d="M71 10 L73 15 L78 17 L73 19 L71 24 L69 19 L64 17 L69 15 Z" />
+              <circle cx="13" cy="18" r="2.6" fill="#f59e0b" />
             </g>
-            <!-- ลำตัวเสื้อกาวน์/ชุดบุคลากรสีเขียว รพ.กลาง -->
-            <path d="M18 70 C18 54, 58 54, 58 70 Z" fill="#0f5132" />
-            <path d="M31 56 L38 65 L45 56 Z" fill="#ffffff" />
-            <!-- เครื่องหมายกาชาดเล็กบนอกเสื้อ -->
-            <rect x="44" y="61" width="6" height="2" rx="1" fill="#fef08a" />
-            <rect x="46" y="59" width="2" height="6" rx="1" fill="#fef08a" />
-            <!-- แขนขวาโบกมือทักทาย (ขยับไปมา) -->
+            <!-- แขนขวาคุณหมอโบกมือทักทาย (ขยับไปมา) -->
             <g class="mascot-wave-arm">
-              <path d="M54 56 C61 50, 66 42, 66 34" stroke="#0f5132" stroke-width="7.5" stroke-linecap="round" />
-              <circle cx="67" cy="31" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1" stroke-opacity="0.25" />
-              <!-- เส้นสัญลักษณ์การโบกมือ -->
-              <path d="M74 23 C76 26, 76 29, 74 32" stroke="#16a34a" stroke-width="2" stroke-linecap="round" />
+              <path d="M55 58 C63 51, 68 42, 68 33" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+              <path d="M55 58 C63 51, 68 42, 68 33" stroke="#0f5132" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.25" />
+              <!-- มือคุณหมอ -->
+              <circle cx="69" cy="30" r="6" fill="#fed7aa" stroke="#0f5132" stroke-width="1.5" />
+              <!-- เส้นสัญลักษณ์โบกมือ -->
+              <path d="M76 22 C79 25, 79 29, 76 32" stroke="#16a34a" stroke-width="2" stroke-linecap="round" />
             </g>
-            <!-- หูมาสคอตหมีน้อย -->
-            <circle cx="22" cy="24" r="7" fill="#fef3c7" stroke="#0f5132" stroke-width="2" />
-            <circle cx="54" cy="24" r="7" fill="#fef3c7" stroke="#0f5132" stroke-width="2" />
-            <circle cx="22" cy="24" r="3.5" fill="#fdba74" />
-            <circle cx="54" cy="24" r="3.5" fill="#fdba74" />
-            <!-- ใบหน้า -->
-            <circle cx="38" cy="37" r="19" fill="#fff7ed" stroke="#0f5132" stroke-width="2.2" />
-            <!-- หมวกพยาบาล/บุคลากรด้านบน -->
-            <path d="M27 20 C27 14, 49 14, 49 20 L47 23 L29 23 Z" fill="#ffffff" stroke="#0f5132" stroke-width="1.8" />
-            <rect x="35.5" y="17.5" width="5" height="1.8" rx="0.8" fill="#16a34a" />
-            <rect x="37.1" y="15.9" width="1.8" height="5" rx="0.8" fill="#16a34a" />
-            <!-- ดวงตายิ้ม แก้มแดง ปากยิ้ม -->
-            <circle cx="31" cy="36" r="2.3" fill="#0f172a" />
-            <circle cx="45" cy="36" r="2.3" fill="#0f172a" />
-            <circle cx="31.7" cy="35.2" r="0.8" fill="#ffffff" />
-            <circle cx="45.7" cy="35.2" r="0.8" fill="#ffffff" />
-            <ellipse cx="26.5" cy="40.5" rx="3" ry="1.8" fill="#fca5a5" opacity="0.7" />
-            <ellipse cx="49.5" cy="40.5" rx="3" ry="1.8" fill="#fca5a5" opacity="0.7" />
-            <path d="M34 42 Q38 46.5 42 42" stroke="#0f5132" stroke-width="2.2" stroke-linecap="round" fill="none" />
+            <!-- เสื้อกาวน์แพทย์สีขาว -->
+            <path d="M16 74 C16 55, 62 55, 62 74 Z" fill="#ffffff" stroke="#0f5132" stroke-width="2" />
+            <!-- เสื้อเชิ้ตด้านในสีเขียวแพทย์ + เนกไท -->
+            <path d="M31 56 L39 68 L47 56 Z" fill="#15803d" />
+            <path d="M37.5 58 L40.5 58 L41 66 L39 69 L37 66 Z" fill="#0b3d26" />
+            <!-- ปกเสื้อกาวน์ -->
+            <path d="M31 56 L27 64 L35 63" fill="#f8fafc" stroke="#0f5132" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M47 56 L51 64 L43 63" fill="#f8fafc" stroke="#0f5132" stroke-width="1.4" stroke-linejoin="round" />
+            <!-- หูฟังแพทย์ (Stethoscope) คล้องคอ -->
+            <path d="M29 56 C27 64, 29 69, 32 70" stroke="#334155" stroke-width="2.4" stroke-linecap="round" fill="none" />
+            <path d="M49 56 C51 64, 49 69, 46 70" stroke="#334155" stroke-width="2.4" stroke-linecap="round" fill="none" />
+            <circle cx="46" cy="70" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="1.6" />
+            <!-- กระเป๋าเสื้อ + เครื่องหมายกากบาทสีเขียว -->
+            <rect x="49" y="65" width="7" height="2" rx="1" fill="#16a34a" />
+            <rect x="51.5" y="62.5" width="2" height="7" rx="1" fill="#16a34a" />
+            <!-- คอและใบหน้าคุณหมอ -->
+            <rect x="35" y="49" width="8" height="7" rx="3" fill="#fed7aa" />
+            <circle cx="21" cy="36" r="3.5" fill="#fed7aa" stroke="#0f5132" stroke-width="1.5" />
+            <circle cx="57" cy="36" r="3.5" fill="#fed7aa" stroke="#0f5132" stroke-width="1.5" />
+            <circle cx="39" cy="35" r="18" fill="#ffedd5" stroke="#0f5132" stroke-width="2" />
+            <!-- ทรงผมคุณหมอเรียบร้อย -->
+            <path d="M21 33 C21 19, 32 15, 40 15 C50 15, 57 21, 57 33 C54 27, 48 24, 39 24 C30 24, 25 27, 21 33 Z" fill="#1e293b" />
+            <path d="M26 22 C31 19, 36 20, 41 23" stroke="#475569" stroke-width="1.5" stroke-linecap="round" />
+            <!-- แว่นตาคุณหมอใส่น่ารัก + ดวงตายิ้ม -->
+            <circle cx="32.5" cy="35.5" r="4.6" fill="#ffffff" fill-opacity="0.35" stroke="#0f5132" stroke-width="1.5" />
+            <circle cx="45.5" cy="35.5" r="4.6" fill="#ffffff" fill-opacity="0.35" stroke="#0f5132" stroke-width="1.5" />
+            <line x1="37.1" y1="35.5" x2="40.9" y2="35.5" stroke="#0f5132" stroke-width="1.5" />
+            <circle cx="32.5" cy="35.5" r="2" fill="#0f172a" />
+            <circle cx="45.5" cy="35.5" r="2" fill="#0f172a" />
+            <circle cx="33.2" cy="34.8" r="0.7" fill="#ffffff" />
+            <circle cx="46.2" cy="34.8" r="0.7" fill="#ffffff" />
+            <!-- แก้มแดง + รอยยิ้ม -->
+            <ellipse cx="27" cy="40.5" rx="2.8" ry="1.6" fill="#fca5a5" opacity="0.75" />
+            <ellipse cx="51" cy="40.5" rx="2.8" ry="1.6" fill="#fca5a5" opacity="0.75" />
+            <path d="M35 42.5 Q39 46.5 43 42.5" stroke="#0f5132" stroke-width="2" stroke-linecap="round" fill="none" />
           </svg>
         </div>
         <div class="promo-content">
           <span class="promo-pill">แนะนำสำหรับบุคลากร</span>
-          <div class="promo-title">ผูกบัญชี LINE ครั้งเดียว ใช้งานสะดวกกว่า!</div>
-          <div class="promo-desc">ครั้งต่อไปไม่ต้องกรอกเลขบัตรประชาชน เพื่อเข้าถึงบริการด้านสุขภาพได้รวดเร็วยิ่งขึ้น</div>
+          <div class="promo-title">ผูกบัญชี LINE ครั้งเดียว<br />ใช้งานสะดวกกว่า!</div>
+          <div class="promo-desc">ครั้งต่อไปไม่ต้องกรอกเลขบัตรประชาชน เพื่อเข้าถึงบริการด้านสุขภาพได้สะดวกรวดเร็ว เช่น รายงานผลการตรวจสุขภาพ ข้อมูลประวัติวัคซีน เป็นต้น</div>
           <span class="promo-cta">ผูกบัญชี LINE เลย →</span>
         </div>
       </div>
@@ -1223,22 +1275,121 @@
 
     // รายชื่อหน่วยงานเบื้องต้นสำหรับช่องค้นหา (สามารถเพิ่มชื่อหน่วยงานของ รพ.กลาง ต่อท้ายได้เลย)
     const COMMON_DEPARTMENTS = [
-      "กลุ่มงานอาชีวเวชกรรม",
-      "กลุ่มงานการพยาบาล",
-      "กลุ่มงานบริหารทั่วไป",
-      "กลุ่มงานเทคนิคการแพทย์",
-      "กลุ่มงานรังสีวิทยา",
-      "กลุ่มงานเภสัชกรรม",
+      "โรงพยาบาลกลาง",
       "กลุ่มงานเวชศาสตร์ฉุกเฉินและนิติเวชวิทยา",
-      "ฝ่ายโภชนาการ",
-      "งานซ่อมบำรุง",
-      "งานจ่ายกลาง (CSSD)",
+      "หน่วยงานอุบัติเหตุและฉุกเฉิน",
+      "กลุ่มงานบริการการแพทย์ฉุกเฉินและรับส่งต่อ",
+      "กลุ่มงานรังสีวิทยา",
+      "หน่วยเอกซเรย์ (x-ray) และห้องตรวจพิเศษโรคหัวใจ (EKG)",
+      "หน่วยเอกซเรย์ x-ray (การพยาบาล)",
+      "ศูนย์ส่องกล้อง",
+      "หน่วยแพทย์กู้ชีวิต",
+      "ห้องตรวจศัลยกรรมกระดูก",
+      "คลินิกโรคติดเชื้อทางเดินหายใจ(ARI)",
+      "หน่วยปรึกษาสุขภาพและจิตวิทยา",
+      "หน่วย TB DOTS",
+      "ห้องตรวจประกันสังคม",
+      "ห้องตรวจประกันสุขภาพ",
+      "ห้องตรวจศัลยกรรมทั่วไป",
+      "ห้องตรวจอายุรกรรมทั่วไป",
+      "ห้องผ่าตัดเล็ก",
+      "Premium Clinic",
+      "กลุ่มงานทันตกรรม",
+      "หน่วยตรวจโรค ตา หู คอ จมูก (EENT)",
+      "ห้องตรวจโรค หู คอ จมูก",
+      "ห้องตรวจโรคตา",
+      "ห้องตรวจกุมารเวชกรรมทั่วไป",
+      "ห้องตรวจสูตินรีเวชกรรม (ANC)",
+      "ห้องตรวจสูตินรีเวชกรรมและกุมารเวชกรรม (ANC)",
+      "เวชภัณฑ์กลาง (CSSD)",
+      "หน่วยงานวิสัญญีวิทยา (AN)",
+      "ห้องผ่าตัด (OR)",
+      "กลุ่มงานเภสัชกรรม",
+      "ศูนย์เครื่องช่วยหายใจ",
+      "ศูนย์เครื่องมือแพทย์",
+      "ห้องตรวจพิเศษโรคหัวใจ (EKG)",
+      "หอผู้ป่วยหนักโรคหัวใจ (CCU)",
+      "หอผู้ป่วยหนักระบบทางเดินหายใจ (RCU)",
+      "หอผู้ป่วยหนักศัลยกรรม (SICU)",
+      "หอผู้ป่วยหนักอายุรกรรม (MICU)",
+      "หน่วยไตเทียม",
+      "ห้องคลอด (LR)",
+      "หออภิบาลทารกแรกเกิด (NICU)",
+      "กลุ่มงานเวชศาสตร์ชุมชน",
+      "กลุ่มงานจิตเวช",
+      "กลุ่มงานประกันสุขภาพ",
+      "กลุ่มงานอาชีวเวชกรรม",
+      "หอผู้ป่วยศัลยกรรมชายสามัญ 20/8",
+      "หอผู้ป่วยศัลยกรรมชายสามัญ 20/9",
+      "หอผู้ป่วยศัลยกรรมพิเศษ 20/9",
+      "หอผู้ป่วยศัลยกรรมหญิงสามัญ 20/9",
+      "หอผู้ป่วยศัลยกรรมกระดูกชายสามัญ 20/10",
+      "หอผู้ป่วยศัลยกรรมกระดูกพิเศษ 20/10",
+      "หอผู้ป่วยศัลยกรรมกระดูกหญิงสามัญ 20/10",
+      "หน่วยโรคมะเร็งและโรคเลือด",
+      "หอผู้ป่วยศัลยกรรมพิเศษ 20/11",
+      "หอผู้ป่วยอายุรกรรมชายสามัญ 20/11",
+      "IC",
+      "กลุ่มงานเทคนิคการแพทย์",
+      "กลุ่มงานเวชกรรมฟื้นฟู",
+      "หน่วยเวชกรรมฟื้นฟู (กายภาพบำบัด)",
+      "กลุ่มงานเวชศาสตร์ผู้สูงอายุ",
+      "กลุ่มงานโสต ศอ นาสิก",
+      "กลุ่มงานกุมารเวชกรรม",
+      "กลุ่มงานจักษุวิทยา",
+      "กลุ่มงานธนาคารเลือด",
+      "กลุ่มงานพยาธิวิทยา",
+      "กลุ่มงานวิสัญญีวิทยา",
+      "กลุ่มงานศัลยกรรม",
+      "กลุ่มงานสูติ-นรีเวชกรรม",
+      "กลุ่มงานออร์โธปิดิกส์",
+      "กลุ่มงานอายุรกรรม",
+      "งานเวชระเบียน",
+      "งานศึกษาอบรม",
+      "งานสวนและต้นไม้",
+      "งานสวัสดิการ",
+      "ห้องสมุด",
+      "ฝ่ายวิชาการและแผนงาน",
+      "ศูนย์เด็กเล็กน่าอยู่คู่นมแม่ (Day Care)",
+      "หอผู้ป่วยสูติกรรมพิเศษ 20/13",
+      "หอผู้ป่วยสูติกรรมหลังคลอด 20/13 และศูนย์เด็กเล็กน่าอยู่คู่นมแม่ กทม.และคลินิกนมแม่ (Day Care)",
+      "หอผู้ป่วยสูติกรรมหลังคลอด 20/13",
+      "หอผู้ป่วยอายุรกรรมชายสามัญ 20/14",
+      "หอผู้ป่วยอายุรกรรมพิเศษ 20/14",
+      "หอผู้ป่วยอายุรกรรมหญิงสามัญ 20/14",
+      "กลุ่มงานส่งเสริมการวิจัย",
+      "หอผู้ป่วยกุมารเวชกรรมทั่วไป 20/15",
+      "หอผู้ป่วยอายุรกรรมพิเศษ 20/15",
+      "หอผู้ป่วยอายุรกรรมหญิงสามัญ 20/15",
+      "กลุ่มงานการแพทย์แผนไทยและการแพทย์ทางเลือก",
+      "กลุ่มงานพัฒนาคุณภาพ",
+      "ฝ่ายพัสดุ",
+      "ศูนย์ตรวจและรักษาสายตา (Lasik Center)",
+      "หอผู้ป่วยศัลยกรรมพิเศษ 20/16",
+      "ศูนย์พร้อมใจ",
+      "หอผู้ป่วยสูติ-นรีเวชกรรม 20/17",
+      "ศูนย์สารสนเทศและสถิติ",
+      "ฝ่ายการพยาบาล",
+      "ฝ่ายงบประมาณการเงินและบัญชี",
+      "งานเย็บผ้า",
+      "งานการเจ้าหน้าที่",
       "งานซักฟอก",
-      "หอผู้ป่วยใน",
-      "งานผู้ป่วยนอก (OPD)",
-      "ห้องผ่าตัด",
-      "งานการเงินและบัญชี",
-      "งานทรัพยากรบุคคล"
+      "งานธุรการ",
+      "งานประชาสัมพันธ์",
+      "งานยานพาหนะ",
+      "งานรักษาความปลอดภัย",
+      "งานรักษาความสะอาด",
+      "ฝ่ายบริหารงานทั่วไป",
+      "ศูนย์โทรศัพท์กลาง",
+      "สำนักงานผู้บริหาร",
+      "งานเวชนิทัศน์",
+      "ศูนย์ UMSC",
+      "กลุ่มงานแพทยศาสตร์ศึกษา",
+      "จุดคัดกรอง",
+      "ฝ่ายโภชนาการ",
+      "ฝ่ายซ่อมบำรุงและกำจัดของเสีย",
+      "ศูนย์เปล",
+      "ห้องสีฟ้า"
     ];
 
     const STANDARD_STAFF_TYPES = [
@@ -1520,6 +1671,66 @@
       document.getElementById("notFoundMasterModal").classList.add("hidden");
     };
 
+    function showAlertPopup(title, bodyText) {
+      document.getElementById("alertPopupTitle").textContent = title || "แจ้งเตือน";
+      document.getElementById("alertPopupBody").textContent = bodyText || "";
+      document.getElementById("alertPopupModal").classList.remove("hidden");
+    }
+
+    window.closeAlertPopup = function() {
+      document.getElementById("alertPopupModal").classList.add("hidden");
+    };
+
+    window.onReconsentCheckChange = function() {
+      const checked = document.getElementById("chkReconsent").checked;
+      document.getElementById("reconsentCheckCard").classList.toggle("checked", checked);
+      document.getElementById("btnReconsentSubmit").disabled = !checked;
+    };
+
+    window.declineReconsent = function() {
+      document.getElementById("reconsentModal").classList.add("hidden");
+      configureAuthView("web");
+      showMainSection("authSection");
+    };
+
+    window.submitReconsent = async function() {
+      if (!document.getElementById("chkReconsent").checked) return;
+      const btn = document.getElementById("btnReconsentSubmit");
+      const laterBtn = document.getElementById("btnReconsentLater");
+      const errEl = document.getElementById("reconsentErr");
+      errEl.classList.add("hidden");
+
+      const accessToken = (typeof liff !== "undefined" && liff.isLoggedIn()) ? liff.getAccessToken() : "";
+      if (!accessToken) {
+        errEl.textContent = "เซสชัน LINE หมดอายุ กรุณาปิดหน้านี้แล้วเปิดใหม่ผ่านแอป LINE";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      laterBtn.disabled = true;
+      btn.textContent = "กำลังบันทึกการยินยอม...";
+
+      try {
+        await callGasApi({
+          action: "acceptConsent",
+          accessToken: accessToken,
+          consentStatus: "ยินยอม v1.0"
+        });
+        isLineLinkedActive = true;
+        document.getElementById("reconsentModal").classList.add("hidden");
+        configureAuthView("line");
+        showMainSection("authSection");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+        btn.disabled = false;
+      } finally {
+        laterBtn.disabled = false;
+        btn.textContent = "ยินยอมและดำเนินการต่อ";
+      }
+    };
+
     window.checkMasterForLink = async function() {
       const errEl = document.getElementById("linkStep1Err");
       const btn = document.getElementById("btnCheckMaster");
@@ -1574,6 +1785,17 @@
           setStaffTypeSelect("lf", u.staffType || "");
           document.getElementById("lfDept").value = u.dept || "";
         } else {
+          // ตรวจสอบว่ามีเลขบัตรนี้ในระบบอยู่แล้วแต่วันเกิดไม่ตรงหรือไม่
+          const idCheckHash = await sha256(cid);
+          const idCheckSnap = await getDoc(doc(db, "card_id_check", idCheckHash));
+          if (idCheckSnap.exists()) {
+            showAlertPopup(
+              "วันเดือนปีเกิดไม่ถูกต้อง",
+              "ข้อมูลวันเดือนปีเกิดไม่ถูกต้อง กรุณาตรวจสอบข้อมูล หรือติดต่อเจ้าหน้าที่กลุ่มงานอาชีวเวชกรรม"
+            );
+            return;
+          }
+
           pendingLinkMasterData = null;
           banner.classList.add("hidden");
 
@@ -1725,7 +1947,8 @@
         if (res.hasCard) {
           subscribeToCard(res.cardDocId);
         } else {
-          showUnverifiedScreen(currentProfileData);
+          currentCardDocId = res.cardDocId;
+          showUnverifiedScreen(currentProfileData, res.cardDocId);
         }
       } catch (err) {
         errEl.textContent = err.message;
@@ -1738,7 +1961,7 @@
     };
 
     // ================= หน้าจอ "รอการตรวจสอบยืนยันข้อมูล" (จัดวางเรียบร้อย 2 คอลัมน์) =================
-    function showUnverifiedScreen(profile) {
+    function showUnverifiedScreen(profile, watchCardDocId) {
       if (unsubscribeCard) { unsubscribeCard(); unsubscribeCard = null; }
       stopCounterListener();
 
@@ -1752,6 +1975,16 @@
         <div class="unv-row"><span class="unv-label">เบอร์โทรศัพท์</span><span class="unv-val">${escHtml(p.phone || "-")}</span></div>
       `;
       showMainSection("unverifiedSection");
+
+      // ฟังแบบ Real-time เผื่อ Admin กดอนุมัติสิทธิ์ให้ บัตรตรวจจะเด้งขึ้นทันทีโดยไม่ต้องรีเฟรช
+      const targetDocId = watchCardDocId || p.cardDocId || "";
+      if (targetDocId) {
+        unsubscribeCard = onSnapshot(doc(db, "checkup_cards", targetDocId), (snap) => {
+          if (snap.exists()) {
+            subscribeToCard(targetDocId);
+          }
+        });
+      }
     }
 
     // ================= สร้างและบันทึกไฟล์ PNG (รองรับ iPhone/LINE/Android/PC) =================
@@ -1980,7 +2213,21 @@
           // เช็กสถานะผูกบัญชีจาก Firebase ทันที (< 0.2 วิ)
           const lineLinkId = await sha256(liffUserId);
           const linkSnap = await getDoc(doc(db, "line_links", lineLinkId));
-          isLineLinkedActive = linkSnap.exists() && String(linkSnap.data().status || "Active").trim() === "Active";
+          const linkStatus = linkSnap.exists() ? String(linkSnap.data().status || "Active").trim() : "";
+          isLineLinkedActive = (linkStatus === "Active");
+          const isLegacyUnverified = (linkStatus === "Unverified");
+
+          // กรณีเป็นผู้ใช้ฐานข้อมูลเดิมที่ยังไม่ได้ยืนยันข้อตกลง PDPA ใหม่ -> เด้งป๊อปอัพขอความยินยอมก่อนเสมอ
+          if (isLegacyUnverified) {
+            configureAuthView("web");
+            showMainSection("none");
+            document.getElementById("chkReconsent").checked = false;
+            document.getElementById("reconsentCheckCard").classList.remove("checked");
+            document.getElementById("btnReconsentSubmit").disabled = true;
+            document.getElementById("reconsentErr").classList.add("hidden");
+            document.getElementById("reconsentModal").classList.remove("hidden");
+            return;
+          }
 
           // หากมีเซสชันเดิมในรอบการเปิดหน้าต่างนี้ ให้เปิดต่อทันที
           if (restoredSession && restoredSession.docId) {
@@ -1992,7 +2239,8 @@
               const pSnap = await getDoc(doc(db, "line_profiles", restoredSession.lookupId));
               if (pSnap.exists() && pSnap.data().status === "Active") {
                 currentProfileData = pSnap.data();
-                showUnverifiedScreen(currentProfileData);
+                currentCardDocId = restoredSession.docId;
+                showUnverifiedScreen(currentProfileData, restoredSession.docId);
                 return;
               }
             }
@@ -2039,16 +2287,27 @@
       try {
         if (authMode === "line") {
           const dob = cleanDigits(document.getElementById("dobLine").value);
-          if (!liffUserId) throw new Error("ไม่พบบัญชี LINE กรุณาเปิดผ่านแอป LINE อีกครั้ง");
-          if (dob.length !== 8) throw new Error("กรุณากรอกวันเดือนปีเกิด พ.ศ. ให้ครบ 8 หลัก (เช่น 05012530)");
+          if (!liffUserId) {
+            showAlertPopup("ไม่สามารถเชื่อมต่อ LINE", "ไม่พบบัญชี LINE กรุณาเปิดลิงก์ผ่านแอป LINE อีกครั้ง");
+            return;
+          }
+          if (dob.length !== 8) {
+            showAlertPopup("ข้อมูลไม่ครบถ้วน", "กรุณากรอกวันเดือนปีเกิด พ.ศ. ให้ครบ 8 หลัก (เช่น 05012530)");
+            return;
+          }
 
           const lineLookupId = await sha256(`${liffUserId}|${dob}`);
           const lookupSnap = await getDoc(doc(db, "card_lookup_line", lineLookupId));
           if (!lookupSnap.exists() || String(lookupSnap.data().status || "Active").trim() === "Cancel") {
-            throw new Error("วันเดือนปีเกิดไม่ถูกต้อง กรุณาตรวจสอบและลองใหม่อีกครั้ง");
+            showAlertPopup(
+              "วันเดือนปีเกิดไม่ถูกต้อง",
+              "ข้อมูลวันเดือนปีเกิดไม่ถูกต้อง กรุณาตรวจสอบข้อมูล หรือติดต่อเจ้าหน้าที่กลุ่มงานอาชีวเวชกรรม"
+            );
+            return;
           }
 
           const cardDocId = lookupSnap.data().cardDocId;
+          currentCardDocId = cardDocId;
 
           try {
             const pSnap = await getDoc(doc(db, "line_profiles", lineLookupId));
@@ -2063,18 +2322,38 @@
           if (cardSnap.exists()) {
             subscribeToCard(cardDocId);
           } else {
-            showUnverifiedScreen(currentProfileData);
+            showUnverifiedScreen(currentProfileData, cardDocId);
           }
         } else {
           const cid = cleanDigits(document.getElementById("cidWeb").value);
           const dob = cleanDigits(document.getElementById("dobWeb").value);
-          if (cid.length !== 13) throw new Error("กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก");
-          if (dob.length !== 8) throw new Error("กรุณากรอกวันเดือนปีเกิด พ.ศ. ให้ครบ 8 หลัก (เช่น 05012530)");
+          if (cid.length !== 13) {
+            showAlertPopup("ข้อมูลไม่ครบถ้วน", "กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก");
+            return;
+          }
+          if (dob.length !== 8) {
+            showAlertPopup("ข้อมูลไม่ครบถ้วน", "กรุณากรอกวันเดือนปีเกิด พ.ศ. ให้ครบ 8 หลัก (เช่น 05012530)");
+            return;
+          }
 
           const cardDocId = await sha256(`${cid}|${dob}`);
           const checkSnap = await getDoc(doc(db, "checkup_cards", cardDocId));
           if (!checkSnap.exists()) {
-            throw new Error("ไม่พบข้อมูลบุคลากร หรือเลขบัตรประชาชน/วันเกิดไม่ถูกต้อง");
+            // แยกเช็กว่าเลขบัตรมีในฐานข้อมูลหรือไม่ (เพื่อแจ้งต่างกันระหว่างไม่พบเลขบัตรกับวันเกิดผิด)
+            const idCheckHash = await sha256(cid);
+            const idCheckSnap = await getDoc(doc(db, "card_id_check", idCheckHash));
+            if (idCheckSnap.exists()) {
+              showAlertPopup(
+                "วันเดือนปีเกิดไม่ถูกต้อง",
+                "ข้อมูลวันเดือนปีเกิดไม่ถูกต้อง กรุณาตรวจสอบข้อมูล หรือติดต่อเจ้าหน้าที่กลุ่มงานอาชีวเวชกรรม"
+              );
+            } else {
+              showAlertPopup(
+                "ไม่พบข้อมูลบัตรตรวจสุขภาพ",
+                "อ้างอิงจากเลขบัตรประชาชน ไม่พบข้อมูลบัตรตรวจสุขภาพของท่าน ข้อมูลนี้เฉพาะบุคลากรโรงพยาบาลกลางเท่านั้น (กรณีเป็นบุคลากรบรรจุใหม่โปรดติดต่อเจ้าหน้าที่กลุ่มงานอาชีวเวชกรรม)"
+              );
+            }
+            return;
           }
 
           currentProfileData = null;
@@ -2084,8 +2363,7 @@
           subscribeToCard(cardDocId);
         }
       } catch (e) {
-        errEl.textContent = e.message;
-        errEl.classList.remove("hidden");
+        showAlertPopup("เกิดข้อผิดพลาด", e.message);
       } finally {
         btn.disabled = false;
         btn.textContent = "เปิดบัตรตรวจสุขภาพของฉัน";
@@ -2117,7 +2395,7 @@
       unsubscribeCard = onSnapshot(doc(db, "checkup_cards", cardDocId), (snap) => {
         if (!snap.exists()) {
           if (currentProfileData) {
-            showUnverifiedScreen(currentProfileData);
+            showUnverifiedScreen(currentProfileData, currentCardDocId || (currentProfileData && currentProfileData.cardDocId));
           } else {
             resetToAuth();
           }
