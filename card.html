@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>บัตรตรวจสุขภาพอิเล็กทรอนิกส์ รพ.กลาง</title>
+  <title>&#8203;</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,16 +41,14 @@
 
     .hidden { display: none !important; }
 
-    /* หัวเว็บแบรนด์ รพ.กลาง */
+    /* หัวเว็บแบรนด์ รพ.กลาง (เรียบง่าย สะอาดตา ไม่มีข้อความบัตรตรวจสุขภาพให้สับสน) */
     .page-brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       margin-bottom: 14px;
       padding: 0 2px;
-      gap: 8px;
+      gap: 10px;
     }
-    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .brand-icon {
       width: 40px; height: 40px; border-radius: 10px;
       background: linear-gradient(135deg, #0f5132, #198754);
@@ -61,21 +59,29 @@
     .brand-icon.has-logo { background: transparent; box-shadow: none; border-radius: 8px; }
     .brand-logo-img { width: 40px; height: 40px; object-fit: contain; display: none; }
     .brand-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-    .brand-title { font-size: 16.5px; font-weight: 800; color: #0b3d26; line-height: 1.2; }
-    .brand-sub { font-size: 11.5px; color: #2d6a4f; white-space: nowrap; }
-    .brand-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .btn-logout-mini {
-      background: rgba(255,255,255,0.92); border: 1px solid rgba(15,81,50,0.25);
-      color: #0f5132; font-size: 11.5px; font-weight: 700; padding: 5px 10px;
-      border-radius: 999px; cursor: pointer; flex-shrink: 0; white-space: nowrap;
-    }
-    .btn-profile-mini {
-      background: #0f5132; border: 1px solid #0f5132;
-      color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 5px 10px;
-      border-radius: 999px; cursor: pointer; flex-shrink: 0; white-space: nowrap;
-    }
+    .brand-title { font-size: 17px; font-weight: 800; color: #0b3d26; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: #2d6a4f; font-weight: 600; line-height: 1.3; }
 
-    /* ================= หน้ายืนยันตัวตน / PDPA / ฟอร์มผูกบัญชี (กันฟอนต์ซ้อน 100%) ================= */
+    /* ================= หน้าจอโหลดขณะตรวจสอบสถานะผูกบัญชี (ป้องกันการกะพริบให้สับสน) ================= */
+    .init-loading-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 42px 20px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(15, 81, 50, 0.08);
+      border: 1px solid rgba(15, 81, 50, 0.12);
+    }
+    .init-spinner {
+      width: 40px; height: 40px; margin: 0 auto 14px;
+      border: 3.5px solid #dcfce7; border-top-color: #0f5132;
+      border-radius: 50%; animation: spinLoader 0.85s linear infinite;
+    }
+    @keyframes spinLoader { to { transform: rotate(360deg); } }
+    .init-loading-text { font-size: 14.5px; font-weight: 700; color: #0f5132; }
+    .init-loading-sub { font-size: 12.5px; color: #64748b; margin-top: 4px; }
+
+    /* ================= หน้ายืนยันตัวตน / PDPA / ประวัติข้อมูลส่วนบุคคล ================= */
     .auth-card {
       background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
@@ -87,22 +93,13 @@
     .auth-title { font-size: 17px; font-weight: 800; color: #0f5132; margin-bottom: 4px; line-height: 1.35; }
     .auth-sub { font-size: 13px; color: #475569; margin-bottom: 14px; line-height: 1.5; }
 
-    .mode-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #f1f5f9; padding: 4px; border-radius: 12px; margin-bottom: 14px;
-    }
-    .mode-tab {
-      border: none; background: transparent; color: #475569; font-size: 13px; font-weight: 700;
-      padding: 9px 6px; border-radius: 9px; cursor: pointer; transition: all 0.2s; line-height: 1.3;
-    }
-    .mode-tab.active { background: #0f5132; color: #ffffff; box-shadow: 0 2px 6px rgba(15, 81, 50, 0.25); }
-
     .liff-badge {
       font-size: 12.5px; padding: 8px 11px; border-radius: 10px; margin-bottom: 12px;
       background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; line-height: 1.45;
+      display: flex; align-items: center; gap: 7px;
     }
-    .liff-badge.warn {
-      background: #fffbeb; color: #92400e; border-color: #fcd34d;
+    .liff-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #16a34a; flex-shrink: 0;
     }
 
     .form-group { margin-bottom: 13px; position: relative; }
@@ -142,28 +139,15 @@
 
     /* กล่องค้นหาหน่วยงานแบบ Custom (แทน datalist ป้องกันฟอนต์ซ้อนบน Android/iOS 100%) */
     .dept-suggest-box {
-      position: relative;
-      margin-top: 4px;
-      background: #ffffff;
-      border: 1.5px solid #0f5132;
-      border-radius: 10px;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
-      overflow: hidden;
-      z-index: 30;
+      position: relative; margin-top: 4px; background: #ffffff;
+      border: 1.5px solid #0f5132; border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12); overflow: hidden; z-index: 30;
     }
     .dept-suggest-item {
-      width: 100%;
-      text-align: left;
-      background: #ffffff;
-      border: none;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 10px 12px;
-      font-size: 14px;
-      line-height: 1.45;
-      color: #0f172a;
-      cursor: pointer;
-      display: block;
-      word-break: break-word;
+      width: 100%; text-align: left; background: #ffffff; border: none;
+      border-bottom: 1px solid #e2e8f0; padding: 10px 12px;
+      font-size: 14px; line-height: 1.45; color: #0f172a; cursor: pointer;
+      display: block; word-break: break-word;
     }
     .dept-suggest-item:last-child { border-bottom: none; }
     .dept-suggest-item:active, .dept-suggest-item:hover { background: #ecfdf5; color: #0f5132; font-weight: 700; }
@@ -180,16 +164,6 @@
       background: #ffffff; color: #334155; font-size: 14.5px; font-weight: 700;
       cursor: pointer; margin-top: 8px; line-height: 1.3;
     }
-    .btn-danger-outline {
-      width: 100%; border: 1.5px solid #fca5a5; border-radius: 12px; padding: 10px 14px; min-height: 42px;
-      background: #fef2f2; color: #b91c1c; font-size: 14px; font-weight: 700;
-      cursor: pointer; margin-top: 10px; line-height: 1.3;
-    }
-    .btn-link-inline {
-      width: 100%; margin-top: 10px; padding: 9px 12px; border-radius: 10px;
-      border: 1px dashed #157347; background: #f0fdf4; color: #0f5132;
-      font-size: 13.5px; font-weight: 700; cursor: pointer;
-    }
     .auth-error {
       margin-top: 12px; padding: 10px 12px; border-radius: 10px;
       background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
@@ -200,9 +174,70 @@
       line-height: 1.45; margin-bottom: 12px;
     }
     .info-banner.ok { background: #ecfdf5; border: 1px solid #86efac; color: #166534; }
-    .info-banner.warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
 
-    /* ================= หน้าข้อตกลงและยินยอม (PDPA สไตล์เรียบหรูคล้ายตัวอย่าง) ================= */
+    /* ================= สติ๊กเกอร์โบกมือเชิญชวนผูกบัญชี (แสดงด้านล่างสำหรับผู้ใช้ LINE ที่ยังไม่ผูกบัญชี) ================= */
+    .link-promo-card {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1.5px solid #86efac;
+      border-radius: 18px;
+      padding: 14px 14px 14px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(15, 81, 50, 0.1);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .link-promo-card:active { transform: scale(0.98); }
+    .mascot-wrap {
+      width: 74px; height: 74px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      animation: mascotFloat 2.8s ease-in-out infinite;
+    }
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .mascot-wave-arm {
+      transform-origin: 54px 44px;
+      animation: waveHand 1.4s ease-in-out infinite;
+    }
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-22deg); }
+      55% { transform: rotate(16deg); }
+      75% { transform: rotate(-14deg); }
+    }
+    .mascot-sparkle {
+      animation: sparkleBlink 2s ease-in-out infinite;
+    }
+    @keyframes sparkleBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    .promo-content { flex: 1; min-width: 0; }
+    .promo-pill {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      color: #065f46; background: #dcfce7; padding: 2px 8px;
+      border-radius: 999px; margin-bottom: 4px;
+    }
+    .promo-title {
+      font-size: 14.5px; font-weight: 800; color: #0f5132; line-height: 1.3; margin-bottom: 3px;
+    }
+    .promo-desc {
+      font-size: 12.2px; color: #475569; line-height: 1.4; margin-bottom: 7px;
+    }
+    .promo-cta {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #0f5132; color: #ffffff; font-size: 12.5px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(15, 81, 50, 0.22);
+    }
+
+    /* ================= หน้าข้อตกลงและยินยอม (PDPA) ================= */
     .pdpa-wrap {
       background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px;
       padding: 18px 16px; text-align: center;
@@ -234,27 +269,53 @@
     }
     .pdpa-check-text { font-size: 13.5px; font-weight: 700; color: #0f172a; line-height: 1.4; }
 
-    /* ================= การ์ดแจ้งเตือน "รอการยืนยันข้อมูล" (บุคลากรใหม่/ไม่พบชื่อในฐานตรวจ) ================= */
+    /* ================= การ์ดแจ้งเตือน "รอการตรวจสอบยืนยันข้อมูล" (ปรับจัดวางใหม่ให้เรียบร้อยสวยงาม) ================= */
     .unverified-card {
-      background: rgba(255, 255, 255, 0.97);
-      border: 2px solid #f59e0b;
-      border-radius: 18px;
-      padding: 20px 18px;
-      box-shadow: 0 10px 26px rgba(180, 83, 9, 0.12);
+      background: rgba(255, 255, 255, 0.98);
+      border: 1.5px solid #fcd34d;
+      border-radius: 20px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 12px 28px rgba(180, 83, 9, 0.1);
       margin-bottom: 14px;
     }
-    .unv-badge {
-      display: inline-block; background: #fef3c7; color: #92400e;
-      border: 1px solid #fcd34d; border-radius: 999px;
-      padding: 3px 12px; font-size: 12px; font-weight: 800; margin-bottom: 8px;
+    .unv-header {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 14px;
     }
-    .unv-title { font-size: 19px; font-weight: 800; color: #92400e; margin-bottom: 8px; }
-    .unv-body { font-size: 13.8px; color: #334155; line-height: 1.6; }
-    .unv-body p { margin-bottom: 8px; }
+    .unv-icon-circle {
+      width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 10px;
+      background: #fef3c7; border: 1.5px solid #fde68a;
+      display: flex; align-items: center; justify-content: center;
+      color: #b45309;
+    }
+    .unv-title { font-size: 18.5px; font-weight: 800; color: #92400e; line-height: 1.3; }
+    .unv-desc {
+      font-size: 13.5px; color: #475569; line-height: 1.6;
+      text-align: center; margin-bottom: 12px;
+    }
+    .unv-contact-box {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px;
+      padding: 10px 12px; text-align: center;
+      font-size: 13px; font-weight: 700; color: #0f5132; line-height: 1.5;
+      margin-bottom: 14px;
+    }
     .unv-profile-box {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
-      padding: 11px 13px; margin-top: 12px; font-size: 13.2px; color: #1e293b; line-height: 1.55;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 12px 14px;
     }
+    .unv-profile-head {
+      font-size: 12.5px; font-weight: 800; color: #0f5132;
+      padding-bottom: 7px; margin-bottom: 6px; border-bottom: 1px solid #e2e8f0;
+    }
+    .unv-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding: 5px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13px; line-height: 1.4;
+    }
+    .unv-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .unv-label { color: #64748b; font-weight: 600; flex-shrink: 0; }
+    .unv-val { color: #0f172a; font-weight: 700; text-align: right; word-break: break-word; }
 
     /* ================= 3D CREDIT CARD ================= */
     .card-scene {
@@ -310,7 +371,6 @@
     }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; display: inline-block; animation: livePulse 1.5s infinite; }
 
-    /* จัดหน้าบัตร: แก้วรรณยุกต์ไทย + ขยาย QR ซ้อนลอย + ตำแหน่ง/หน่วยงาน/กำหนดตรวจขนาดเท่ากันตัดบรรทัดสวย */
     .front-body {
       position: relative; z-index: 2; flex: 1; padding: 7px 14px 8px;
       display: flex; flex-direction: column; justify-content: space-between;
@@ -364,7 +424,6 @@
     .status-done { background: #dcfce7; color: #166534; }
     .flip-cue { font-size: 11px; color: rgba(255,255,255,0.94); white-space: nowrap; font-weight: 600; }
 
-    /* แก้บั๊กพลิกบัตรกลับด้านบน iPhone / LINE WebKit */
     .card-face-front {
       transform: rotateY(0deg) translateZ(1px); -webkit-transform: rotateY(0deg) translateZ(1px);
       z-index: 2; opacity: 1; visibility: visible;
@@ -446,21 +505,34 @@
 
     /* ================= Modals (ป๊อปอัพต่างๆ) ================= */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68);
       display: flex; align-items: center; justify-content: center;
       z-index: 9990; padding: 16px;
     }
     .modal-card {
-      background: #ffffff; width: 100%; max-width: 360px; max-height: 84dvh;
-      border-radius: 18px; padding: 18px 16px; display: flex; flex-direction: column;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32); animation: popIn 0.25s ease-out;
+      background: #ffffff; width: 100%; max-width: 355px; max-height: 84dvh;
+      border-radius: 20px; padding: 22px 18px 18px; display: flex; flex-direction: column;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3); animation: popIn 0.25s ease-out;
       overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
-    .modal-title { font-size: 17px; font-weight: 800; color: #0f5132; margin-bottom: 8px; line-height: 1.35; }
-    .modal-text { font-size: 14px; color: #334155; line-height: 1.55; margin-bottom: 10px; }
+    .modal-icon-top {
+      width: 48px; height: 48px; border-radius: 14px; margin: 0 auto 12px;
+      background: #ecfdf5; border: 1px solid #bbf7d0; color: #0f5132;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-icon-top.warn {
+      background: #fef3c7; border-color: #fde68a; color: #b45309;
+    }
+    .modal-title { font-size: 17.5px; font-weight: 800; color: #0f5132; margin-bottom: 8px; line-height: 1.35; }
+    .modal-title.center { text-align: center; }
+    .modal-title.warn { color: #92400e; }
+    .modal-text { font-size: 14px; color: #334155; line-height: 1.6; margin-bottom: 10px; }
+    .modal-text.center { text-align: center; }
+    .modal-text p { margin-bottom: 8px; }
+    .modal-text p:last-child { margin-bottom: 0; }
     .modal-note {
       font-size: 12.5px; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0;
-      border-radius: 10px; padding: 8px 10px; line-height: 1.45; margin-bottom: 14px;
+      border-radius: 11px; padding: 9px 11px; line-height: 1.5; margin-bottom: 14px;
     }
     .recheck-summary {
       background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
@@ -596,29 +668,47 @@
     .exp-footer-note { background: #0f5132; color: #ffffff; border-radius: 10px; padding: 9px 12px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.4; }
 
     @media (prefers-reduced-motion: reduce) {
-      .card-face-front::before, .card-front-inner::after, .live-dot, .queue-status-pill.processing { animation: none !important; }
+      .card-face-front::before, .card-front-inner::after, .live-dot,
+      .queue-status-pill.processing, .mascot-wrap, .mascot-wave-arm, .mascot-sparkle { animation: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. ป๊อปอัพชวนผูกบัญชี (แสดงเมื่อเปิดผ่าน LINE แต่ยังไม่เคยผูกบัญชี) -->
+  <!-- 1. ป๊อปอัพชวนผูกบัญชี (แสดงเมื่อเปิดผ่าน LINE แต่ยังไม่เคยผูกบัญชี — ภาษาทางการ ปุ่มกระชับ) -->
   <div id="linkPromptModal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <div class="modal-title">ยังไม่ได้ผูกบัญชี LINE</div>
-      <div class="modal-text">
-        ท่านยังไม่เคยยืนยันตัวตนเพื่อผูกบัญชี LINE ข้อมูลประวัติบุคลากรโรงพยาบาลกลาง<br />
-        ต้องการผูกบัญชีตอนนี้เพื่อใช้การเข้าถึงข้อมูลบริการด้านสุขภาพหรือไม่
+      <div class="modal-icon-top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </div>
+      <div class="modal-title center">แจ้งเตือนการผูกบัญชี LINE</div>
+      <div class="modal-text center">
+        <p>ท่านยังไม่ได้ยืนยันตัวตนเพื่อผูกบัญชี LINE เข้ากับฐานข้อมูลประวัติบุคลากรโรงพยาบาลกลาง</p>
+        <p>ท่านประสงค์จะดำเนินการผูกบัญชีในขณะนี้ เพื่อความสะดวกในการเข้าถึงบริการด้านสุขภาพหรือไม่</p>
       </div>
       <div class="modal-note">
-        หมายเหตุ: การดำเนินการนี้เพื่อความสะดวกรวดเร็ว ในการเข้าถึงการรับบริการเท่านั้น
+        <strong>หมายเหตุ:</strong> การผูกบัญชีมีวัตถุประสงค์เพื่อเพิ่มความสะดวกรวดเร็วในการเข้าถึงการรับบริการเท่านั้น
       </div>
-      <button type="button" class="btn-unlock" onclick="startLinkFlow()">ตกลง (ผูกบัญชี)</button>
-      <button type="button" class="btn-secondary" onclick="declineLinkFlow()">ไม่ใช่ตอนนี้ (เข้าดูบัตรโดยไม่ผูกบัญชี)</button>
+      <button type="button" class="btn-unlock" onclick="startLinkFlow()">ตกลง</button>
+      <button type="button" class="btn-secondary" onclick="declineLinkFlow()">ไม่ใช่ตอนนี้</button>
     </div>
   </div>
 
-  <!-- 2. ป๊อปอัพทวนความถูกต้องก่อนยืนยันผูกบัญชี -->
+  <!-- 2. ป๊อปอัพแจ้งเตือนกรณีไม่พบข้อมูลในฐานรายชื่อบุคลากร รพ.กลาง -->
+  <div id="notFoundMasterModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-icon-top warn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="modal-title center warn">ไม่พบข้อมูลบุคลากร</div>
+      <div class="modal-text center">
+        ไม่พบข้อมูลของท่านในฐานข้อมูลรายชื่อบุคลากรโรงพยาบาลกลาง หากเป็นบุคลากรบรรจุใหม่สามารถดำเนินการกรอกข้อมูลเพื่อผูกบัญชีก่อนได้ เจ้าหน้าที่จะดำเนินการเพิ่มรายชื่อให้ภายหลัง
+      </div>
+      <button type="button" class="btn-unlock" onclick="closeNotFoundModal()">ปิด</button>
+    </div>
+  </div>
+
+  <!-- 3. ป๊อปอัพทวนความถูกต้องก่อนยืนยันผูกบัญชี -->
   <div id="linkRecheckModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-title">ตรวจสอบความถูกต้องของข้อมูล</div>
@@ -627,58 +717,6 @@
       <div id="linkRecheckErr" class="auth-error hidden" style="margin-top:0; margin-bottom:10px;"></div>
       <button type="button" id="btnConfirmLinkSubmit" class="btn-unlock" onclick="submitLinkAccount()">ยืนยันผูกบัญชี</button>
       <button type="button" id="btnBackLinkEdit" class="btn-secondary" onclick="closeLinkRecheck()">ย้อนกลับแก้ไข</button>
-    </div>
-  </div>
-
-  <!-- 3. ป๊อปอัพจัดการข้อมูลส่วนตัว & ยกเลิกผูกบัญชี (เฉพาะผู้ที่ผูกบัญชี LINE) -->
-  <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div class="modal-title" style="margin-bottom:0;">ข้อมูลส่วนตัวของฉัน</div>
-        <button type="button" class="btn-save-close" onclick="closeProfileModal()">✕ ปิด</button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">ชื่อ-นามสกุล <span class="req-star">*</span></label>
-        <input type="text" id="epFullName" class="form-control" placeholder="เช่น นายสมชาย ใจดี" />
-      </div>
-      <div class="form-group">
-        <label class="form-label">ตำแหน่ง <span class="req-star">*</span></label>
-        <input type="text" id="epPosition" class="form-control" placeholder="ระบุตำแหน่งปัจจุบัน" />
-      </div>
-      <div class="form-group">
-        <label class="form-label">ประเภทบุคลากร <span class="req-star">*</span></label>
-        <select id="epStaffType" class="form-control" onchange="toggleOtherStaffType('ep')">
-          <option value="">-- เลือกประเภทบุคลากร --</option>
-          <option value="ข้าราชการ">ข้าราชการ</option>
-          <option value="ลูกจ้างประจำ">ลูกจ้างประจำ</option>
-          <option value="ลูกจ้างชั่วคราว">ลูกจ้างชั่วคราว</option>
-          <option value="พนักงานประกันสังคม">พนักงานประกันสังคม</option>
-          <option value="ลูกจ้างรายวัน">ลูกจ้างรายวัน</option>
-          <option value="ลูกจ้างรายวัน (สายการแพทย์)">ลูกจ้างรายวัน (สายการแพทย์)</option>
-          <option value="ลูกจ้างห้วงเวลา">ลูกจ้างห้วงเวลา</option>
-          <option value="อื่นๆ">อื่นๆ (โปรดระบุ)</option>
-        </select>
-        <input type="text" id="epStaffTypeOther" class="form-control hidden" style="margin-top:8px;" placeholder="ระบุประเภทบุคลากร" />
-      </div>
-      <div class="form-group">
-        <label class="form-label">หน่วยงานที่ปฏิบัติงานจริง <span class="req-star">*</span></label>
-        <input type="text" id="epDept" class="form-control" autocomplete="off" placeholder="พิมพ์ค้นหา หรือพิมพ์ชื่อหน่วยงาน" oninput="renderDeptSuggestions('ep')" onfocus="renderDeptSuggestions('ep')" />
-        <div id="epDeptSuggest" class="dept-suggest-box hidden"></div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">เบอร์โทรศัพท์ <span class="req-star">*</span></label>
-        <input type="tel" id="epPhone" class="form-control" maxlength="10" placeholder="เช่น 0812345678" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
-      </div>
-
-      <div class="profile-note-short">
-        **ข้อมูลตำแหน่งและหน่วยงานที่ท่านแก้ไขในหน้านี้จะบันทึกไว้ในประวัติส่วนบุคคล เท่านั้น
-      </div>
-
-      <div id="epMsg" class="auth-error hidden" style="margin-top:0; margin-bottom:10px;"></div>
-
-      <button type="button" id="btnSaveProfileEdit" class="btn-unlock" onclick="saveProfileEdit()">บันทึกการแก้ไขข้อมูล</button>
-      <button type="button" id="btnCancelLineLink" class="btn-danger-outline" onclick="confirmCancelLink()">ยกเลิกการผูกบัญชี LINE</button>
     </div>
   </div>
 
@@ -712,61 +750,115 @@
   </div>
 
   <div class="app-container">
-    <!-- หัวแบรนด์ รพ.กลาง -->
+    <!-- หัวแบรนด์ รพ.กลาง (ไม่มีปุ่มส่วนเกินและไม่มีข้อความบัตรตรวจสุขภาพให้สับสน) -->
     <div class="page-brand">
-      <div class="brand-left">
-        <div class="brand-icon" id="brandIconBox">
-          <img src="./logo.png" alt="โลโก้โรงพยาบาลกลาง" class="brand-logo-img" id="mainLogoImg"
-               onload="this.style.display='block'; document.getElementById('brandFallback').style.display='none'; document.getElementById('brandIconBox').classList.add('has-logo');"
-               onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';" />
-          <span id="brandFallback" class="brand-fallback">+</span>
-        </div>
-        <div>
-          <div class="brand-title">โรงพยาบาลกลาง</div>
-          <div class="brand-sub">บัตรตรวจสุขภาพอิเล็กทรอนิกส์ ประจำปี 2570</div>
-        </div>
+      <div class="brand-icon" id="brandIconBox">
+        <img src="./logo.png" alt="โลโก้โรงพยาบาลกลาง" class="brand-logo-img" id="mainLogoImg"
+             onload="this.style.display='block'; document.getElementById('brandFallback').style.display='none'; document.getElementById('brandIconBox').classList.add('has-logo');"
+             onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';" />
+        <span id="brandFallback" class="brand-fallback">+</span>
       </div>
-      <div class="brand-actions">
-        <button id="btnOpenProfile" class="btn-profile-mini hidden" onclick="openProfileModal()">ข้อมูลส่วนตัว</button>
-        <button id="btnSignOutCard" class="btn-logout-mini hidden" onclick="logoutCard()">เปลี่ยนบัญชี</button>
+      <div>
+        <div class="brand-title">โรงพยาบาลกลาง</div>
+        <div class="brand-sub">กลุ่มงานอาชีวเวชกรรม</div>
       </div>
     </div>
 
-    <!-- ส่วนที่ 1: หน้ายืนยันตัวตน (เข้าดูบัตร) -->
-    <div id="authSection" class="auth-card">
-      <div class="auth-title">ยืนยันตัวตนเพื่อเปิดบัตรตรวจสุขภาพ</div>
-      <div class="auth-sub">เลือกช่องทางที่สะดวกเพื่อตรวจสอบโปรแกรมตรวจและการเตรียมตัวของท่าน</div>
+    <!-- ส่วนที่ 0: หน้าจอโหลดขณะตรวจสอบสถานะการผูกบัญชี (แสดงก่อน ไม่ให้ฟอร์มกะพริบขึ้นมากวน) -->
+    <div id="initLoadingSection" class="init-loading-card">
+      <div class="init-spinner"></div>
+      <div class="init-loading-text">กำลังตรวจสอบข้อมูล...</div>
+      <div class="init-loading-sub">กรุณารอสักครู่</div>
+    </div>
 
-      <div class="mode-tabs">
-        <button id="tabLine" class="mode-tab active" type="button" onclick="switchAuthMode('line')">เปิดผ่าน LINE</button>
-        <button id="tabWeb" class="mode-tab" type="button" onclick="switchAuthMode('web')">ไม่ได้ผูก LINE</button>
+    <!-- ส่วนที่ 1: หน้ายืนยันตัวตน (แสดงตามเงื่อนไขจริง ไม่มีแท็บสลับ) -->
+    <div id="authSection" class="hidden">
+      <div class="auth-card">
+        <div class="auth-title">ยืนยันตัวตนเพื่อเปิดบัตรตรวจสุขภาพ</div>
+        <div class="auth-sub" id="authSubtitle">กรุณากรอกเลขประจำตัวประชาชนและวันเดือนปีเกิด (พ.ศ.) ของท่าน</div>
+
+        <!-- โหมด A: เคยผูกบัญชี LINE แล้ว -> กรอกเฉพาะวันเกิด 8 หลัก -->
+        <div id="panelLine" class="hidden">
+          <div id="liffStatusBox" class="liff-badge">
+            <span class="liff-badge-dot"></span>
+            <span id="liffStatusText">เชื่อมต่อบัญชี LINE แล้ว</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dobLine">วัน/เดือน/ปีเกิด (พ.ศ. 8 หลัก)</label>
+            <input type="tel" id="dobLine" class="form-control" maxlength="10" placeholder="เช่น 05/01/2530 หรือ 05012530" oninput="formatDobInput(this)" />
+            <div class="input-hint">กรอกเฉพาะตัวเลข เช่น เกิด 5 ม.ค. 2530 พิมพ์ 05012530</div>
+          </div>
+        </div>
+
+        <!-- โหมด B: ยังไม่ผูกบัญชี LINE หรือเปิดจากเบราว์เซอร์ -> กรอกเลขบัตร + วันเกิด -->
+        <div id="panelWeb" class="hidden">
+          <div class="form-group">
+            <label class="form-label" for="cidWeb">เลขบัตรประชาชน 13 หลัก</label>
+            <input type="tel" id="cidWeb" class="form-control" maxlength="13" placeholder="กรอกเฉพาะตัวเลข 13 หลัก" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dobWeb">วัน/เดือน/ปีเกิด (พ.ศ. 8 หลัก)</label>
+            <input type="tel" id="dobWeb" class="form-control" maxlength="10" placeholder="เช่น 05/01/2530 หรือ 05012530" oninput="formatDobInput(this)" />
+            <div class="input-hint">กรอกเฉพาะตัวเลข เช่น เกิด 5 ม.ค. 2530 พิมพ์ 05012530</div>
+          </div>
+        </div>
+
+        <button id="btnUnlock" class="btn-unlock" type="button" onclick="unlockCard()">เปิดบัตรตรวจสุขภาพของฉัน</button>
+        <div id="authError" class="auth-error hidden"></div>
       </div>
 
-      <div id="panelLine">
-        <div id="liffStatusBox" class="liff-badge">กำลังตรวจสอบการเชื่อมต่อ LINE...</div>
-        <div class="form-group" id="lineDobGroup">
-          <label class="form-label" for="dobLine">วัน/เดือน/ปีเกิด (พ.ศ. 8 หลัก)</label>
-          <input type="tel" id="dobLine" class="form-control" maxlength="10" placeholder="เช่น 05/01/2530 หรือ 05012530" oninput="formatDobInput(this)" />
-          <div class="input-hint">กรอกเฉพาะตัวเลข เช่น เกิด 5 ม.ค. 2530 พิมพ์ 05012530</div>
+      <!-- สติ๊กเกอร์โบกมือขยับได้ เชิญชวนผูกบัญชี (แสดงเฉพาะผู้ที่เปิดผ่าน LINE แต่ยังไม่ผูกบัญชี) -->
+      <div id="linkPromoCard" class="link-promo-card hidden" onclick="startLinkFlow()">
+        <div class="mascot-wrap" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="74" height="74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- วงกลมพื้นหลังอ่อน -->
+            <circle cx="38" cy="42" r="32" fill="#dcfce7" />
+            <!-- ดาววิ้งด้านบนขวา -->
+            <g class="mascot-sparkle" fill="#16a34a">
+              <path d="M68 12 L70 17 L75 19 L70 21 L68 26 L66 21 L61 19 L66 17 Z" />
+              <circle cx="14" cy="18" r="2.5" fill="#f59e0b" />
+            </g>
+            <!-- ลำตัวเสื้อกาวน์/ชุดบุคลากรสีเขียว รพ.กลาง -->
+            <path d="M18 70 C18 54, 58 54, 58 70 Z" fill="#0f5132" />
+            <path d="M31 56 L38 65 L45 56 Z" fill="#ffffff" />
+            <!-- เครื่องหมายกาชาดเล็กบนอกเสื้อ -->
+            <rect x="44" y="61" width="6" height="2" rx="1" fill="#fef08a" />
+            <rect x="46" y="59" width="2" height="6" rx="1" fill="#fef08a" />
+            <!-- แขนขวาโบกมือทักทาย (ขยับไปมา) -->
+            <g class="mascot-wave-arm">
+              <path d="M54 56 C61 50, 66 42, 66 34" stroke="#0f5132" stroke-width="7.5" stroke-linecap="round" />
+              <circle cx="67" cy="31" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1" stroke-opacity="0.25" />
+              <!-- เส้นสัญลักษณ์การโบกมือ -->
+              <path d="M74 23 C76 26, 76 29, 74 32" stroke="#16a34a" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <!-- หูมาสคอตหมีน้อย -->
+            <circle cx="22" cy="24" r="7" fill="#fef3c7" stroke="#0f5132" stroke-width="2" />
+            <circle cx="54" cy="24" r="7" fill="#fef3c7" stroke="#0f5132" stroke-width="2" />
+            <circle cx="22" cy="24" r="3.5" fill="#fdba74" />
+            <circle cx="54" cy="24" r="3.5" fill="#fdba74" />
+            <!-- ใบหน้า -->
+            <circle cx="38" cy="37" r="19" fill="#fff7ed" stroke="#0f5132" stroke-width="2.2" />
+            <!-- หมวกพยาบาล/บุคลากรด้านบน -->
+            <path d="M27 20 C27 14, 49 14, 49 20 L47 23 L29 23 Z" fill="#ffffff" stroke="#0f5132" stroke-width="1.8" />
+            <rect x="35.5" y="17.5" width="5" height="1.8" rx="0.8" fill="#16a34a" />
+            <rect x="37.1" y="15.9" width="1.8" height="5" rx="0.8" fill="#16a34a" />
+            <!-- ดวงตายิ้ม แก้มแดง ปากยิ้ม -->
+            <circle cx="31" cy="36" r="2.3" fill="#0f172a" />
+            <circle cx="45" cy="36" r="2.3" fill="#0f172a" />
+            <circle cx="31.7" cy="35.2" r="0.8" fill="#ffffff" />
+            <circle cx="45.7" cy="35.2" r="0.8" fill="#ffffff" />
+            <ellipse cx="26.5" cy="40.5" rx="3" ry="1.8" fill="#fca5a5" opacity="0.7" />
+            <ellipse cx="49.5" cy="40.5" rx="3" ry="1.8" fill="#fca5a5" opacity="0.7" />
+            <path d="M34 42 Q38 46.5 42 42" stroke="#0f5132" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          </svg>
         </div>
-        <button id="btnStartLinkInline" class="btn-link-inline hidden" type="button" onclick="startLinkFlow()">
-          ผูกบัญชี LINE เพื่อใช้งานสะดวกในครั้งถัดไป
-        </button>
+        <div class="promo-content">
+          <span class="promo-pill">แนะนำสำหรับบุคลากร</span>
+          <div class="promo-title">ผูกบัญชี LINE ครั้งเดียว ใช้งานสะดวกกว่า!</div>
+          <div class="promo-desc">ครั้งต่อไปไม่ต้องกรอกเลขบัตรประชาชน เพื่อเข้าถึงบริการด้านสุขภาพได้รวดเร็วยิ่งขึ้น</div>
+          <span class="promo-cta">ผูกบัญชี LINE เลย →</span>
+        </div>
       </div>
-
-      <div id="panelWeb" class="hidden">
-        <div class="form-group">
-          <label class="form-label" for="cidWeb">เลขบัตรประชาชน 13 หลัก</label>
-          <input type="tel" id="cidWeb" class="form-control" maxlength="13" placeholder="กรอกเฉพาะตัวเลข 13 หลัก" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="dobWeb">วัน/เดือน/ปีเกิด (พ.ศ. 8 หลัก)</label>
-          <input type="tel" id="dobWeb" class="form-control" maxlength="10" placeholder="เช่น 05/01/2530 หรือ 05012530" oninput="formatDobInput(this)" />
-        </div>
-      </div>
-
-      <button id="btnUnlock" class="btn-unlock" type="button" onclick="unlockCard()">เปิดบัตรตรวจสุขภาพของฉัน</button>
-      <div id="authError" class="auth-error hidden"></div>
     </div>
 
     <!-- ส่วนที่ 1.5: หน้าข้อตกลงและยินยอม (PDPA) -->
@@ -796,9 +888,9 @@
       </div>
     </div>
 
-    <!-- ส่วนที่ 1.6: ฟอร์มกรอกข้อมูลเพื่อผูกบัญชี LINE (2 ขั้นตอนย่อย กันฟอนต์ซ้อน 100%) -->
+    <!-- ส่วนที่ 1.6: ฟอร์มกรอกประวัติข้อมูลส่วนบุคคล (2 ขั้นตอนย่อย กันฟอนต์ซ้อน 100%) -->
     <div id="linkFormSection" class="auth-card hidden">
-      <div class="auth-title">ผูกบัญชี LINE บุคลากรโรงพยาบาลกลาง</div>
+      <div class="auth-title">ประวัติข้อมูลส่วนบุคคล</div>
       <div class="auth-sub" id="linkFormSub">ขั้นที่ 1: กรอกเลขบัตรประชาชนและวันเกิดเพื่อตรวจสอบประวัติ</div>
 
       <!-- ขั้นที่ 1: ตรวจสอบเลขบัตร + วันเกิด -->
@@ -819,7 +911,7 @@
 
       <!-- ขั้นที่ 2: ตรวจสอบ/กรอกข้อมูลส่วนตัว -->
       <div id="linkStep2" class="hidden">
-        <div id="linkMatchBanner" class="info-banner ok"></div>
+        <div id="linkMatchBanner" class="info-banner ok hidden"></div>
 
         <div class="form-group">
           <label class="form-label">เลขบัตรประชาชน / วันเกิด (พ.ศ.)</label>
@@ -892,16 +984,26 @@
       </div>
     </div>
 
-    <!-- ส่วนที่ 2A: การ์ดแจ้งเตือนกรณี "รอการยืนยันข้อมูล" (ผูกบัญชีแล้วแต่ยังไม่พบชื่อในฐานตรวจปี 2570) -->
+    <!-- ส่วนที่ 2A: การ์ดแจ้งเตือนกรณี "รอการตรวจสอบยืนยันข้อมูล" (ปรับจัดวางกระชับ สวยงาม เป็นระเบียบ) -->
     <div id="unverifiedSection" class="hidden">
       <div class="unverified-card">
-        <span class="unv-badge">ผูกบัญชี LINE เรียบร้อยแล้ว</span>
-        <div class="unv-title">รอการยืนยันข้อมูล</div>
-        <div class="unv-body">
-          <p>ระบบได้รับข้อมูลการลงทะเบียนของท่านแล้ว แต่ยังไม่พบข้อมูลสิทธิ์และโปรแกรมตรวจสุขภาพประจำปี 2570 ในฐานข้อมูลบุคลากรโรงพยาบาลกลาง (อาจเป็นบุคลากรบรรจุใหม่หรืออยู่ระหว่างปรับปรุงรายชื่อ)</p>
-          <p style="margin-bottom:0; font-weight:700; color:#0f5132;">กรุณาติดต่อเจ้าหน้าที่ กลุ่มงานอาชีวเวชกรรม โรงพยาบาลกลาง เพื่อตรวจสอบสิทธิ์และบันทึกข้อมูลบัตรตรวจสุขภาพของท่านต่อไป</p>
+        <div class="unv-header">
+          <div class="unv-icon-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="unv-title">รอการตรวจสอบยืนยันข้อมูล</div>
         </div>
-        <div class="unv-profile-box" id="unvProfileSummary">-</div>
+
+        <div class="unv-desc">
+          ระบบบันทึกข้อมูลของท่านเรียบร้อยแล้ว แต่ยังไม่พบสิทธิ์และโปรแกรมตรวจสุขภาพประจำปี 2570 ในฐานข้อมูลบุคลากร (อาจเป็นบุคลากรบรรจุใหม่หรืออยู่ระหว่างปรับปรุงรายชื่อ)
+        </div>
+
+        <div class="unv-contact-box">
+          กรุณาติดต่อกลุ่มงานอาชีวเวชกรรม โรงพยาบาลกลาง<br />
+          เพื่อตรวจสอบสิทธิ์และออกบัตรตรวจสุขภาพของท่าน
+        </div>
+
+        <div class="unv-profile-box" id="unvProfileSummary"></div>
       </div>
     </div>
 
@@ -1155,7 +1257,7 @@
       "โปรดตรวจสอบวัน เวลา และสถานที่ที่กำหนดก่อนเข้ารับการตรวจสุขภาพ"
     ];
 
-    let authMode = "line";
+    let authMode = "web";
     let liffUserId = "";
     let liffDisplayName = "";
     let isInLineClient = false;
@@ -1167,8 +1269,6 @@
     let listeningDateKey = "";
 
     let currentCardDocId = "";
-    let currentVerifiedDob8 = "";
-    let currentLineLookupId = "";
     let currentProfileData = null;
     let latestUserData = null;
     let latestDoneQueues = [];
@@ -1241,12 +1341,28 @@
     }
 
     function showMainSection(name) {
-      const sections = ["authSection", "pdpaSection", "linkFormSection", "unverifiedSection", "cardSection"];
+      const sections = ["initLoadingSection", "authSection", "pdpaSection", "linkFormSection", "unverifiedSection", "cardSection"];
       sections.forEach(id => document.getElementById(id).classList.toggle("hidden", id !== name));
+    }
 
-      const isLoggedInView = (name === "cardSection" || name === "unverifiedSection");
-      document.getElementById("btnSignOutCard").classList.toggle("hidden", !isLoggedInView);
-      document.getElementById("btnOpenProfile").classList.toggle("hidden", !(isLoggedInView && isLineLinkedActive && currentVerifiedDob8));
+    // ตั้งค่าหน้ายืนยันตัวตนตามเงื่อนไขจริง (ไม่มีแท็บสลับ)
+    function configureAuthView(mode) {
+      authMode = mode;
+      document.getElementById("authError").classList.add("hidden");
+      const isLineMode = (mode === "line");
+
+      document.getElementById("panelLine").classList.toggle("hidden", !isLineMode);
+      document.getElementById("panelWeb").classList.toggle("hidden", isLineMode);
+
+      if (isLineMode) {
+        document.getElementById("authSubtitle").textContent = "กรุณากรอกวันเดือนปีเกิด (พ.ศ.) เพื่อยืนยันตัวตนและเปิดบัตรตรวจสุขภาพ";
+        document.getElementById("liffStatusText").textContent = `เชื่อมต่อบัญชี LINE แล้ว (${liffDisplayName || "ผู้ใช้ LINE"})`;
+        document.getElementById("linkPromoCard").classList.add("hidden");
+      } else {
+        document.getElementById("authSubtitle").textContent = "กรุณากรอกเลขประจำตัวประชาชนและวันเดือนปีเกิด (พ.ศ.) ของท่าน";
+        // แสดงสติ๊กเกอร์โบกมือเชิญชวนผูกบัญชี เฉพาะกรณีเปิดผ่าน LINE และยังไม่ผูกบัญชี
+        document.getElementById("linkPromoCard").classList.toggle("hidden", !(liffUserId && !isLineLinkedActive));
+      }
     }
 
     async function callGasApi(payloadObj) {
@@ -1267,7 +1383,6 @@
           throw new Error((json && json.message) ? json.message : "ดำเนินการไม่สำเร็จ");
         } catch (err) {
           lastErr = err.message;
-          // หากเป็น Error เชิงเงื่อนไขข้อมูล (เช่น ผูกซ้ำ) ไม่ต้อง Retry
           if (attempt === 1 && /Failed to fetch|NetworkError|JSON/i.test(lastErr)) {
             await new Promise(r => setTimeout(r, 1000));
             continue;
@@ -1283,15 +1398,6 @@
       if (v.length >= 5) input.value = `${v.substring(0,2)}/${v.substring(2,4)}/${v.substring(4)}`;
       else if (v.length >= 3) input.value = `${v.substring(0,2)}/${v.substring(2)}`;
       else input.value = v;
-    };
-
-    window.switchAuthMode = function(mode) {
-      authMode = mode;
-      document.getElementById("tabLine").classList.toggle("active", mode === "line");
-      document.getElementById("tabWeb").classList.toggle("active", mode === "web");
-      document.getElementById("panelLine").classList.toggle("hidden", mode !== "line");
-      document.getElementById("panelWeb").classList.toggle("hidden", mode !== "web");
-      document.getElementById("authError").classList.add("hidden");
     };
 
     window.toggleFlip = function() {
@@ -1327,13 +1433,11 @@
     };
 
     document.addEventListener("click", (e) => {
-      ["lf", "ep"].forEach(p => {
-        const inp = document.getElementById(p + "Dept");
-        const box = document.getElementById(p + "DeptSuggest");
-        if (inp && box && !inp.contains(e.target) && !box.contains(e.target)) {
-          box.classList.add("hidden");
-        }
-      });
+      const inp = document.getElementById("lfDept");
+      const box = document.getElementById("lfDeptSuggest");
+      if (inp && box && !inp.contains(e.target) && !box.contains(e.target)) {
+        box.classList.add("hidden");
+      }
     });
 
     window.toggleOtherPrefix = function() {
@@ -1365,7 +1469,7 @@
       }
     }
 
-    // ================= Flow ชวนผูกบัญชี -> PDPA -> กรอกข้อมูล -> Recheck -> บันทึก =================
+    // ================= Flow ชวนผูกบัญชี -> PDPA -> ประวัติข้อมูลส่วนบุคคล -> Recheck -> บันทึก =================
     window.startLinkFlow = function() {
       document.getElementById("linkPromptModal").classList.add("hidden");
       if (!liffUserId) {
@@ -1381,17 +1485,13 @@
 
     window.declineLinkFlow = function() {
       document.getElementById("linkPromptModal").classList.add("hidden");
+      configureAuthView("web");
       showMainSection("authSection");
-      switchAuthMode("web");
     };
 
     window.cancelLinkFlowToAuth = function() {
+      configureAuthView(isLineLinkedActive ? "line" : "web");
       showMainSection("authSection");
-      if (isLineLinkedActive) {
-        switchAuthMode("line");
-      } else {
-        switchAuthMode("web");
-      }
     };
 
     window.onPdpaCheckChange = function() {
@@ -1414,6 +1514,10 @@
       document.getElementById("linkStep2").classList.add("hidden");
       document.getElementById("linkStep1").classList.remove("hidden");
       document.getElementById("linkFormSub").textContent = "ขั้นที่ 1: กรอกเลขบัตรประชาชนและวันเกิดเพื่อตรวจสอบประวัติ";
+    };
+
+    window.closeNotFoundModal = function() {
+      document.getElementById("notFoundMasterModal").classList.add("hidden");
     };
 
     window.checkMasterForLink = async function() {
@@ -1457,7 +1561,8 @@
           pendingLinkMasterData = snap.data();
           const u = pendingLinkMasterData;
           banner.className = "info-banner ok";
-          banner.textContent = "พบข้อมูลของท่านในฐานบุคลากรโรงพยาบาลกลาง กรุณาตรวจสอบข้อมูล (แก้ไขตำแหน่ง/หน่วยงานได้) และกรอกเบอร์โทรศัพท์";
+          banner.textContent = "พบข้อมูลของท่านในฐานบุคลากรโรงพยาบาลกลาง กรุณาตรวจสอบข้อมูลและกรอกเบอร์โทรศัพท์";
+          banner.classList.remove("hidden");
 
           const sp = splitFullName(u.fullName);
           document.getElementById("lfPrefix").value = sp.prefix;
@@ -1470,8 +1575,7 @@
           document.getElementById("lfDept").value = u.dept || "";
         } else {
           pendingLinkMasterData = null;
-          banner.className = "info-banner warn";
-          banner.textContent = "ยังไม่พบข้อมูลของท่านในฐานตรวจสุขภาพประจำปี 2570 ท่านสามารถกรอกข้อมูลเพื่อผูกบัญชีไว้ก่อนได้ (สถานะ: รอการยืนยันข้อมูล)";
+          banner.classList.add("hidden");
 
           document.getElementById("lfPrefix").value = "";
           document.getElementById("lfPrefixOther").value = "";
@@ -1488,6 +1592,11 @@
         document.getElementById("linkStep2").classList.remove("hidden");
         document.getElementById("linkFormSub").textContent = "ขั้นที่ 2: ตรวจสอบและกรอกข้อมูลส่วนบุคคล";
         window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // กรณีไม่พบข้อมูลในฐาน -> แสดงป๊อปอัพแจ้งเตือนให้กด "ปิด" ก่อนเข้ากรอกข้อมูล
+        if (!snap.exists()) {
+          document.getElementById("notFoundMasterModal").classList.remove("hidden");
+        }
       } catch (e) {
         errEl.textContent = "ตรวจสอบข้อมูลไม่สำเร็จ: " + e.message;
         errEl.classList.remove("hidden");
@@ -1596,8 +1705,7 @@
         });
 
         isLineLinkedActive = true;
-        currentVerifiedDob8 = pendingLinkSubmitPayload.dob;
-        currentLineLookupId = res.lookupId || (await sha256(`${liffUserId}|${currentVerifiedDob8}`));
+        const lookupId = res.lookupId || (await sha256(`${liffUserId}|${pendingLinkSubmitPayload.dob}`));
         currentProfileData = {
           ...pendingLinkSubmitPayload,
           dob: formatDobSlash(pendingLinkSubmitPayload.dob),
@@ -1607,11 +1715,10 @@
 
         document.getElementById("linkRecheckModal").classList.add("hidden");
 
-        // บันทึกเซสชันเฉพาะการเปิดหน้าต่างรอบนี้ (ปิด LINE เปิดใหม่จะถามวันเกิดยืนยันอีกรอบ)
         sessionStorage.setItem("klang_card_session", JSON.stringify({
           docId: res.cardDocId,
-          dob8: currentVerifiedDob8,
-          lookupId: currentLineLookupId,
+          dob8: pendingLinkSubmitPayload.dob,
+          lookupId: lookupId,
           isLine: true
         }));
 
@@ -1630,159 +1737,22 @@
       }
     };
 
-    // ================= หน้าจอ "รอการยืนยันข้อมูล" (บุคลากรใหม่) =================
+    // ================= หน้าจอ "รอการตรวจสอบยืนยันข้อมูล" (จัดวางเรียบร้อย 2 คอลัมน์) =================
     function showUnverifiedScreen(profile) {
       if (unsubscribeCard) { unsubscribeCard(); unsubscribeCard = null; }
       stopCounterListener();
 
       const p = profile || {};
       document.getElementById("unvProfileSummary").innerHTML = `
-        <div style="font-weight:800; color:#0f5132; margin-bottom:4px;">ข้อมูลที่ลงทะเบียนไว้:</div>
-        <div><strong>ชื่อ-นามสกุล:</strong> ${escHtml(p.fullName || "-")}</div>
-        <div><strong>ตำแหน่ง:</strong> ${escHtml(p.position || "-")}</div>
-        <div><strong>ประเภทบุคลากร:</strong> ${escHtml(p.staffType || "-")}</div>
-        <div><strong>หน่วยงาน:</strong> ${escHtml(p.dept || "-")}</div>
-        <div><strong>เบอร์โทรศัพท์:</strong> ${escHtml(p.phone || "-")}</div>
+        <div class="unv-profile-head">ข้อมูลที่ลงทะเบียนไว้</div>
+        <div class="unv-row"><span class="unv-label">ชื่อ-นามสกุล</span><span class="unv-val">${escHtml(p.fullName || "-")}</span></div>
+        <div class="unv-row"><span class="unv-label">ตำแหน่ง</span><span class="unv-val">${escHtml(p.position || "-")}</span></div>
+        <div class="unv-row"><span class="unv-label">ประเภทบุคลากร</span><span class="unv-val">${escHtml(p.staffType || "-")}</span></div>
+        <div class="unv-row"><span class="unv-label">หน่วยงาน</span><span class="unv-val">${escHtml(p.dept || "-")}</span></div>
+        <div class="unv-row"><span class="unv-label">เบอร์โทรศัพท์</span><span class="unv-val">${escHtml(p.phone || "-")}</span></div>
       `;
       showMainSection("unverifiedSection");
     }
-
-    // ================= จัดการข้อมูลส่วนตัว & ยกเลิกผูกบัญชี (Cancel) =================
-    window.openProfileModal = async function() {
-      const errEl = document.getElementById("epMsg");
-      errEl.classList.add("hidden");
-
-      // ดึงข้อมูลล่าสุดจาก line_profiles ถ้ามี
-      if (currentLineLookupId) {
-        try {
-          const pSnap = await getDoc(doc(db, "line_profiles", currentLineLookupId));
-          if (pSnap.exists() && pSnap.data().status !== "Cancel") {
-            currentProfileData = pSnap.data();
-          }
-        } catch (_) {}
-      }
-
-      const src = currentProfileData || latestUserData || {};
-      document.getElementById("epFullName").value = src.fullName || "";
-      document.getElementById("epPosition").value = src.position || "";
-      setStaffTypeSelect("ep", src.staffType || "");
-      document.getElementById("epDept").value = src.dept || "";
-      document.getElementById("epPhone").value = cleanDigits(src.phone || "");
-
-      document.getElementById("profileModal").classList.remove("hidden");
-    };
-
-    window.closeProfileModal = function() {
-      document.getElementById("profileModal").classList.add("hidden");
-    };
-
-    window.saveProfileEdit = async function() {
-      const errEl = document.getElementById("epMsg");
-      const btn = document.getElementById("btnSaveProfileEdit");
-      errEl.classList.add("hidden");
-
-      const fullName  = document.getElementById("epFullName").value.trim();
-      const position  = document.getElementById("epPosition").value.trim();
-      const typeSel   = document.getElementById("epStaffType").value;
-      const typeOth   = document.getElementById("epStaffTypeOther").value.trim();
-      const dept      = document.getElementById("epDept").value.trim();
-      const phone     = cleanDigits(document.getElementById("epPhone").value);
-
-      if (!fullName || !position || !dept) {
-        errEl.textContent = "กรุณากรอกชื่อ-นามสกุล ตำแหน่ง และหน่วยงานให้ครบถ้วน";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (!typeSel || (typeSel === "อื่นๆ" && !typeOth)) {
-        errEl.textContent = "กรุณาเลือกหรือระบุประเภทบุคลากร";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (phone.length < 9 || phone.length > 10) {
-        errEl.textContent = "กรุณากรอกเบอร์โทรศัพท์ 9–10 หลักให้ถูกต้อง";
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      const staffType = typeSel === "อื่นๆ" ? typeOth : typeSel;
-      const accessToken = (typeof liff !== "undefined" && liff.isLoggedIn()) ? liff.getAccessToken() : "";
-      if (!accessToken) {
-        errEl.textContent = "เซสชัน LINE หมดอายุ กรุณาปิดแล้วเปิดใหม่ผ่านแอป LINE";
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "กำลังบันทึก...";
-
-      try {
-        await callGasApi({
-          action: "updateProfile",
-          accessToken: accessToken,
-          dob: currentVerifiedDob8,
-          fullName,
-          position,
-          staffType,
-          dept,
-          phone
-        });
-
-        currentProfileData = {
-          ...(currentProfileData || {}),
-          fullName, position, staffType, dept, phone
-        };
-
-        if (!document.getElementById("unverifiedSection").classList.contains("hidden")) {
-          showUnverifiedScreen(currentProfileData);
-        }
-
-        closeProfileModal();
-        alert("บันทึกการแก้ไขข้อมูลส่วนตัวเรียบร้อยแล้ว");
-      } catch (err) {
-        errEl.textContent = err.message;
-        errEl.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "บันทึกการแก้ไขข้อมูล";
-      }
-    };
-
-    window.confirmCancelLink = async function() {
-      if (!confirm("ยืนยันการยกเลิกผูกบัญชี LINE หรือไม่?\n(ท่านยังสามารถกลับมาผูกบัญชีใหม่ได้ภายหลัง)")) {
-        return;
-      }
-      const btn = document.getElementById("btnCancelLineLink");
-      const errEl = document.getElementById("epMsg");
-      errEl.classList.add("hidden");
-
-      const accessToken = (typeof liff !== "undefined" && liff.isLoggedIn()) ? liff.getAccessToken() : "";
-      if (!accessToken) {
-        errEl.textContent = "เซสชัน LINE หมดอายุ กรุณาปิดแล้วเปิดใหม่ผ่านแอป LINE";
-        errEl.classList.remove("hidden");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "กำลังยกเลิกการผูกบัญชี...";
-
-      try {
-        await callGasApi({
-          action: "cancelLink",
-          accessToken: accessToken
-        });
-        isLineLinkedActive = false;
-        closeProfileModal();
-        alert("ยกเลิกการผูกบัญชี LINE เรียบร้อยแล้ว");
-        window.logoutCard();
-        updateLineAuthUI();
-      } catch (err) {
-        errEl.textContent = err.message;
-        errEl.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "ยกเลิกการผูกบัญชี LINE";
-      }
-    };
 
     // ================= สร้างและบันทึกไฟล์ PNG (รองรับ iPhone/LINE/Android/PC) =================
     window.closeSaveModal = function() {
@@ -1951,12 +1921,10 @@
       }
     }
 
-    window.logoutCard = function() {
+    function resetToAuth() {
       if (unsubscribeCard) { unsubscribeCard(); unsubscribeCard = null; }
       stopCounterListener();
       currentCardDocId = "";
-      currentVerifiedDob8 = "";
-      currentLineLookupId = "";
       currentProfileData = null;
       latestUserData = null;
       latestDoneQueues = [];
@@ -1964,27 +1932,9 @@
       sessionStorage.removeItem("klang_card_session");
       document.getElementById("doneBackdrop").classList.add("hidden");
       document.getElementById("saveImgModal").classList.add("hidden");
-      document.getElementById("profileModal").classList.add("hidden");
       document.getElementById("cardFlipper").classList.remove("is-flipped");
+      configureAuthView(isLineLinkedActive ? "line" : "web");
       showMainSection("authSection");
-    };
-
-    function updateLineAuthUI() {
-      const statusBox = document.getElementById("liffStatusBox");
-      const linkBtn = document.getElementById("btnStartLinkInline");
-      if (!liffUserId) {
-        linkBtn.classList.add("hidden");
-        return;
-      }
-      if (isLineLinkedActive) {
-        statusBox.className = "liff-badge";
-        statusBox.textContent = `เชื่อมต่อบัญชี LINE แล้ว (${liffDisplayName}) — กรุณากรอกวันเกิดเพื่อยืนยันตัวตน`;
-        linkBtn.classList.add("hidden");
-      } else {
-        statusBox.className = "liff-badge warn";
-        statusBox.textContent = `บัญชี LINE (${liffDisplayName}) ยังไม่ได้ผูกกับระบบ — ท่านสามารถผูกบัญชี หรือสลับไปแท็บ "ไม่ได้ผูก LINE"`;
-        linkBtn.classList.remove("hidden");
-      }
     }
 
     async function loadPrograms() {
@@ -1997,9 +1947,11 @@
     }
 
     async function initApp() {
+      // แสดงหน้าจอโหลดระหว่างตรวจสอบสถานะ เพื่อไม่ให้ฟอร์มกะพริบขึ้นมาก่อน
+      showMainSection("initLoadingSection");
+
       await loadPrograms();
 
-      const statusBox = document.getElementById("liffStatusBox");
       let restoredSession = null;
       try {
         const rawSess = sessionStorage.getItem("klang_card_session");
@@ -2007,10 +1959,11 @@
       } catch (_) {}
 
       if (!LIFF_ID || LIFF_ID.startsWith("PUT_") || LIFF_ID.startsWith("*")) {
-        statusBox.textContent = "ยังไม่ได้ใส่ LIFF_ID — สามารถใช้แท็บ 'ไม่ได้ผูก LINE' เพื่อทดสอบได้ทันที";
-        switchAuthMode("web");
         if (restoredSession && restoredSession.docId) {
           subscribeToCard(restoredSession.docId);
+        } else {
+          configureAuthView("web");
+          showMainSection("authSection");
         }
         return;
       }
@@ -2029,18 +1982,14 @@
           const linkSnap = await getDoc(doc(db, "line_links", lineLinkId));
           isLineLinkedActive = linkSnap.exists() && String(linkSnap.data().status || "Active").trim() === "Active";
 
-          updateLineAuthUI();
-
-          // หากมีเซสชันเดิมในรอบการเปิดหน้าต่างนี้ (เช่น สลับแอปขณะรอคิว) ให้เปิดต่อได้เลย
+          // หากมีเซสชันเดิมในรอบการเปิดหน้าต่างนี้ ให้เปิดต่อทันที
           if (restoredSession && restoredSession.docId) {
-            currentVerifiedDob8 = restoredSession.dob8 || "";
-            currentLineLookupId = restoredSession.lookupId || "";
             const cSnap = await getDoc(doc(db, "checkup_cards", restoredSession.docId));
             if (cSnap.exists()) {
               subscribeToCard(restoredSession.docId);
               return;
-            } else if (currentLineLookupId) {
-              const pSnap = await getDoc(doc(db, "line_profiles", currentLineLookupId));
+            } else if (restoredSession.lookupId) {
+              const pSnap = await getDoc(doc(db, "line_profiles", restoredSession.lookupId));
               if (pSnap.exists() && pSnap.data().status === "Active") {
                 currentProfileData = pSnap.data();
                 showUnverifiedScreen(currentProfileData);
@@ -2050,27 +1999,29 @@
           }
 
           if (isLineLinkedActive) {
-            // เคยผูกแล้ว -> แสดงหน้ายืนยันตัวตนด้วยวันเกิด 8 หลัก
+            // เคยผูกแล้ว -> แสดงหน้ายืนยันตัวตนด้วยวันเกิด 8 หลักเท่านั้น
+            configureAuthView("line");
             showMainSection("authSection");
-            switchAuthMode("line");
           } else {
-            // ยังไม่เคยผูก -> เด้งป๊อปอัพชวนผูกบัญชีทันที
-            showMainSection("authSection");
-            switchAuthMode("web");
+            // ยังไม่เคยผูก -> ซ่อนฟอร์มไว้ก่อน แล้วเด้งป๊อปอัพแจ้งเตือนทันที
+            configureAuthView("web");
+            showMainSection("none");
             document.getElementById("linkPromptModal").classList.remove("hidden");
           }
         } else if (isInLineClient) {
           liff.login();
         } else {
-          statusBox.textContent = "เปิดผ่านเบราว์เซอร์ทั่วไป — กรุณาใช้แท็บ 'ไม่ได้ผูก LINE'";
-          switchAuthMode("web");
+          // เปิดจากเบราว์เซอร์ภายนอก -> แสดงหน้ากรอกเลขบัตร + วันเกิด
           if (restoredSession && restoredSession.docId) {
             subscribeToCard(restoredSession.docId);
+          } else {
+            configureAuthView("web");
+            showMainSection("authSection");
           }
         }
       } catch (err) {
-        statusBox.textContent = "ไม่สามารถเชื่อมต่อ LINE ได้ — กรุณาใช้แท็บ 'ไม่ได้ผูก LINE'";
-        switchAuthMode("web");
+        configureAuthView("web");
+        showMainSection("authSection");
       }
     }
 
@@ -2088,23 +2039,17 @@
       try {
         if (authMode === "line") {
           const dob = cleanDigits(document.getElementById("dobLine").value);
-          if (!liffUserId) throw new Error("ไม่พบบัญชี LINE กรุณาสลับไปใช้แท็บ 'ไม่ได้ผูก LINE'");
+          if (!liffUserId) throw new Error("ไม่พบบัญชี LINE กรุณาเปิดผ่านแอป LINE อีกครั้ง");
           if (dob.length !== 8) throw new Error("กรุณากรอกวันเดือนปีเกิด พ.ศ. ให้ครบ 8 หลัก (เช่น 05012530)");
 
           const lineLookupId = await sha256(`${liffUserId}|${dob}`);
           const lookupSnap = await getDoc(doc(db, "card_lookup_line", lineLookupId));
           if (!lookupSnap.exists() || String(lookupSnap.data().status || "Active").trim() === "Cancel") {
-            throw new Error("ไม่พบข้อมูลการผูกบัญชี LINE หรือวันเกิดไม่ถูกต้อง (สามารถกดผูกบัญชีใหม่ หรือเข้าผ่านแท็บ 'ไม่ได้ผูก LINE' ได้)");
+            throw new Error("วันเดือนปีเกิดไม่ถูกต้อง กรุณาตรวจสอบและลองใหม่อีกครั้ง");
           }
 
-          const lookupData = lookupSnap.data();
-          const cardDocId = lookupData.cardDocId;
+          const cardDocId = lookupSnap.data().cardDocId;
 
-          isLineLinkedActive = true;
-          currentVerifiedDob8 = dob;
-          currentLineLookupId = lineLookupId;
-
-          // โหลดข้อมูลส่วนตัวถ้ามี
           try {
             const pSnap = await getDoc(doc(db, "line_profiles", lineLookupId));
             currentProfileData = (pSnap.exists() && pSnap.data().status !== "Cancel") ? pSnap.data() : null;
@@ -2114,7 +2059,6 @@
             docId: cardDocId, dob8: dob, lookupId: lineLookupId, isLine: true
           }));
 
-          // เช็กว่ามีบัตรใน checkup_cards แล้วหรือยัง (ถ้า Admin เพิ่มรายชื่อให้แล้วจะเปิดบัตรให้อัตโนมัติทันที)
           const cardSnap = await getDoc(doc(db, "checkup_cards", cardDocId));
           if (cardSnap.exists()) {
             subscribeToCard(cardDocId);
@@ -2133,10 +2077,7 @@
             throw new Error("ไม่พบข้อมูลบุคลากร หรือเลขบัตรประชาชน/วันเกิดไม่ถูกต้อง");
           }
 
-          currentVerifiedDob8 = "";
-          currentLineLookupId = "";
           currentProfileData = null;
-
           sessionStorage.setItem("klang_card_session", JSON.stringify({
             docId: cardDocId, dob8: "", lookupId: "", isLine: false
           }));
@@ -2178,7 +2119,7 @@
           if (currentProfileData) {
             showUnverifiedScreen(currentProfileData);
           } else {
-            logoutCard();
+            resetToAuth();
           }
           return;
         }
@@ -2315,7 +2256,6 @@
         ? "⚠️ งดน้ำ-อาหาร 8–12 ชม. ก่อนเจาะเลือด"
         : "✅ ไม่ต้องงดน้ำ-อาหาร ก่อนเจาะเลือด";
 
-      // อัปเดตหน้าบัตรบนหน้าจอ (แสดงข้อมูลล็อกตามฐาน Database_Master เท่านั้น)
       document.getElementById("frontShortCode").textContent = shortCode;
       document.getElementById("backShortCode").textContent = shortCode;
       document.getElementById("frontProgLine1").textContent = line1;
