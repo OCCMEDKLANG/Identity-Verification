@@ -23,7 +23,7 @@
     body {
       min-height: 100vh;
       color: var(--text);
-      padding: 16px 14px 44px;
+      padding: 16px 14px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -50,7 +50,7 @@
       padding: 0 2px;
       gap: 8px;
     }
-    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .brand-icon {
       width: 40px; height: 40px; border-radius: 10px;
       background: linear-gradient(135deg, #0f5132, #198754);
@@ -58,36 +58,34 @@
       font-size: 20px; font-weight: 800; box-shadow: 0 4px 10px rgba(15, 81, 50, 0.22);
       flex-shrink: 0; overflow: hidden;
     }
-    .brand-icon.has-logo {
-      background: transparent;
-      box-shadow: none;
-      border-radius: 8px;
-    }
-    .brand-logo-img {
-      width: 40px; height: 40px; object-fit: contain; display: none;
-    }
-    .brand-fallback {
-      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-    }
-    .brand-title { font-size: 16.5px; font-weight: 800; color: #0b3d26; line-height: 1.15; }
+    .brand-icon.has-logo { background: transparent; box-shadow: none; border-radius: 8px; }
+    .brand-logo-img { width: 40px; height: 40px; object-fit: contain; display: none; }
+    .brand-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .brand-title { font-size: 16.5px; font-weight: 800; color: #0b3d26; line-height: 1.2; }
     .brand-sub { font-size: 11.5px; color: #2d6a4f; white-space: nowrap; }
+    .brand-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .btn-logout-mini {
       background: rgba(255,255,255,0.92); border: 1px solid rgba(15,81,50,0.25);
-      color: #0f5132; font-size: 12px; font-weight: 700; padding: 5px 11px;
-      border-radius: 999px; cursor: pointer; flex-shrink: 0;
+      color: #0f5132; font-size: 11.5px; font-weight: 700; padding: 5px 10px;
+      border-radius: 999px; cursor: pointer; flex-shrink: 0; white-space: nowrap;
+    }
+    .btn-profile-mini {
+      background: #0f5132; border: 1px solid #0f5132;
+      color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 5px 10px;
+      border-radius: 999px; cursor: pointer; flex-shrink: 0; white-space: nowrap;
     }
 
-    /* ================= หน้ายืนยันตัวตน ================= */
+    /* ================= หน้ายืนยันตัวตน / PDPA / ฟอร์มผูกบัญชี (กันฟอนต์ซ้อน 100%) ================= */
     .auth-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-radius: 18px;
       padding: 20px 18px;
       box-shadow: 0 10px 26px rgba(15, 81, 50, 0.1);
       border: 1px solid rgba(15, 81, 50, 0.12);
     }
-    .auth-title { font-size: 17px; font-weight: 800; color: #0f5132; margin-bottom: 4px; }
-    .auth-sub { font-size: 13px; color: #475569; margin-bottom: 14px; line-height: 1.45; }
+    .auth-title { font-size: 17px; font-weight: 800; color: #0f5132; margin-bottom: 4px; line-height: 1.35; }
+    .auth-sub { font-size: 13px; color: #475569; margin-bottom: 14px; line-height: 1.5; }
 
     .mode-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
@@ -95,34 +93,167 @@
     }
     .mode-tab {
       border: none; background: transparent; color: #475569; font-size: 13px; font-weight: 700;
-      padding: 8px 6px; border-radius: 9px; cursor: pointer; transition: all 0.2s;
+      padding: 9px 6px; border-radius: 9px; cursor: pointer; transition: all 0.2s; line-height: 1.3;
     }
     .mode-tab.active { background: #0f5132; color: #ffffff; box-shadow: 0 2px 6px rgba(15, 81, 50, 0.25); }
 
     .liff-badge {
-      font-size: 12px; padding: 7px 10px; border-radius: 9px; margin-bottom: 12px;
-      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+      font-size: 12.5px; padding: 8px 11px; border-radius: 10px; margin-bottom: 12px;
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; line-height: 1.45;
     }
-    .form-group { margin-bottom: 12px; }
-    .form-label { display: block; font-size: 13.5px; font-weight: 700; color: #1e293b; margin-bottom: 5px; }
+    .liff-badge.warn {
+      background: #fffbeb; color: #92400e; border-color: #fcd34d;
+    }
+
+    .form-group { margin-bottom: 13px; position: relative; }
+    .form-label {
+      display: block; font-size: 13.5px; font-weight: 700; color: #1e293b;
+      margin-bottom: 5px; line-height: 1.4;
+    }
+    .req-star { color: #dc2626; }
     .form-control {
-      width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
-      font-size: 15px; outline: none; background: #fff;
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 16px;
+      line-height: 1.45;
+      outline: none;
+      background: #fff;
+      color: #0f172a;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    select.form-control {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
     }
     .form-control:focus { border-color: #0f5132; box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12); }
-    .input-hint { font-size: 11.5px; color: #64748b; margin-top: 3px; }
+    .form-control[readonly] { background: #f1f5f9; color: #475569; }
+    .input-hint { font-size: 12px; color: #64748b; margin-top: 4px; line-height: 1.4; }
+    .profile-note-short {
+      font-size: 12px; font-weight: 700; color: #b45309; background: #fffbeb;
+      border: 1px solid #fde68a; border-radius: 9px; padding: 8px 10px;
+      margin-top: 4px; margin-bottom: 10px; line-height: 1.45;
+    }
+
+    /* กล่องค้นหาหน่วยงานแบบ Custom (แทน datalist ป้องกันฟอนต์ซ้อนบน Android/iOS 100%) */
+    .dept-suggest-box {
+      position: relative;
+      margin-top: 4px;
+      background: #ffffff;
+      border: 1.5px solid #0f5132;
+      border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      z-index: 30;
+    }
+    .dept-suggest-item {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: none;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #0f172a;
+      cursor: pointer;
+      display: block;
+      word-break: break-word;
+    }
+    .dept-suggest-item:last-child { border-bottom: none; }
+    .dept-suggest-item:active, .dept-suggest-item:hover { background: #ecfdf5; color: #0f5132; font-weight: 700; }
 
     .btn-unlock {
-      width: 100%; border: none; border-radius: 12px; padding: 12px 14px;
+      width: 100%; border: none; border-radius: 12px; padding: 12px 14px; min-height: 46px;
       background: linear-gradient(135deg, #0f5132, #157347); color: #ffffff;
-      font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px;
-      box-shadow: 0 6px 14px rgba(15, 81, 50, 0.25);
+      font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 6px;
+      box-shadow: 0 6px 14px rgba(15, 81, 50, 0.25); line-height: 1.3;
     }
-    .btn-unlock:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-unlock:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+    .btn-secondary {
+      width: 100%; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 11px 14px; min-height: 44px;
+      background: #ffffff; color: #334155; font-size: 14.5px; font-weight: 700;
+      cursor: pointer; margin-top: 8px; line-height: 1.3;
+    }
+    .btn-danger-outline {
+      width: 100%; border: 1.5px solid #fca5a5; border-radius: 12px; padding: 10px 14px; min-height: 42px;
+      background: #fef2f2; color: #b91c1c; font-size: 14px; font-weight: 700;
+      cursor: pointer; margin-top: 10px; line-height: 1.3;
+    }
+    .btn-link-inline {
+      width: 100%; margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      border: 1px dashed #157347; background: #f0fdf4; color: #0f5132;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
     .auth-error {
       margin-top: 12px; padding: 10px 12px; border-radius: 10px;
       background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
-      font-size: 13px; font-weight: 600;
+      font-size: 13px; font-weight: 600; line-height: 1.45;
+    }
+    .info-banner {
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      line-height: 1.45; margin-bottom: 12px;
+    }
+    .info-banner.ok { background: #ecfdf5; border: 1px solid #86efac; color: #166534; }
+    .info-banner.warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+
+    /* ================= หน้าข้อตกลงและยินยอม (PDPA สไตล์เรียบหรูคล้ายตัวอย่าง) ================= */
+    .pdpa-wrap {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px;
+      padding: 18px 16px; text-align: center;
+    }
+    .pdpa-icon-circle {
+      width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 10px;
+      background: #ffffff; border: 1px solid #bbf7d0;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(15, 81, 50, 0.08);
+    }
+    .pdpa-title { font-size: 18px; font-weight: 800; color: #0f5132; margin-bottom: 10px; }
+    .pdpa-scroll-body {
+      text-align: left; background: #ffffff; border: 1px solid #dcfce7; border-radius: 12px;
+      padding: 12px 13px; max-height: 44dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      font-size: 13.5px; color: #334155; line-height: 1.6; margin-bottom: 14px;
+    }
+    .pdpa-scroll-body p { margin-bottom: 8px; }
+    .pdpa-scroll-body ol { padding-left: 19px; margin-bottom: 8px; }
+    .pdpa-scroll-body li { margin-bottom: 5px; }
+    .pdpa-check-card {
+      display: flex; align-items: center; gap: 10px; text-align: left;
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 11px 12px; margin-bottom: 12px; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pdpa-check-card.checked { border-color: #16a34a; background: #f0fdf4; }
+    .pdpa-check-card input[type="checkbox"] {
+      width: 22px; height: 22px; accent-color: #15803d; flex-shrink: 0; cursor: pointer;
+    }
+    .pdpa-check-text { font-size: 13.5px; font-weight: 700; color: #0f172a; line-height: 1.4; }
+
+    /* ================= การ์ดแจ้งเตือน "รอการยืนยันข้อมูล" (บุคลากรใหม่/ไม่พบชื่อในฐานตรวจ) ================= */
+    .unverified-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 26px rgba(180, 83, 9, 0.12);
+      margin-bottom: 14px;
+    }
+    .unv-badge {
+      display: inline-block; background: #fef3c7; color: #92400e;
+      border: 1px solid #fcd34d; border-radius: 999px;
+      padding: 3px 12px; font-size: 12px; font-weight: 800; margin-bottom: 8px;
+    }
+    .unv-title { font-size: 19px; font-weight: 800; color: #92400e; margin-bottom: 8px; }
+    .unv-body { font-size: 13.8px; color: #334155; line-height: 1.6; }
+    .unv-body p { margin-bottom: 8px; }
+    .unv-profile-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 11px 13px; margin-top: 12px; font-size: 13.2px; color: #1e293b; line-height: 1.55;
     }
 
     /* ================= 3D CREDIT CARD ================= */
@@ -179,14 +310,12 @@
     }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; display: inline-block; animation: livePulse 1.5s infinite; }
 
-    /* จัดหน้าบัตร: แก้วรรณยุกต์ไทยไม่ให้โดนตัด + ขยาย QR ซ้อนลอยด้านขวาใต้บรรทัดแรกโดยไม่ขยายบัตร */
+    /* จัดหน้าบัตร: แก้วรรณยุกต์ไทย + ขยาย QR ซ้อนลอย + ตำแหน่ง/หน่วยงาน/กำหนดตรวจขนาดเท่ากันตัดบรรทัดสวย */
     .front-body {
       position: relative; z-index: 2; flex: 1; padding: 7px 14px 8px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .prog-top-full {
-      width: 100%; margin-bottom: 2px; position: relative; z-index: 2;
-    }
+    .prog-top-full { width: 100%; margin-bottom: 2px; position: relative; z-index: 2; }
     .prog-line1 {
       font-size: 13.2px; font-weight: 800; color: #fef08a;
       line-height: 1.5; padding-top: 2px;
@@ -196,16 +325,12 @@
       font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.95);
       line-height: 1.4; padding-right: 130px; margin-top: -1px;
     }
-    .front-middle-row {
-      flex: 1; display: flex; align-items: center; position: relative; z-index: 2;
-    }
-    .person-block {
-      width: 100%; min-width: 0; line-height: 1.38; padding-right: 130px;
-    }
+    .front-middle-row { flex: 1; display: flex; align-items: center; position: relative; z-index: 2; }
+    .person-block { width: 100%; min-width: 0; line-height: 1.38; padding-right: 130px; }
     .person-name {
       font-size: 17px; font-weight: 800; line-height: 1.45; padding-top: 2px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      margin-bottom: 1px; text-shadow: 0 1px 2px rgba(0,0,0,0.22);
+      margin-bottom: 2px; text-shadow: 0 1px 2px rgba(0,0,0,0.22);
     }
     .person-sub {
       font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.95);
@@ -213,7 +338,6 @@
     }
     .person-line { overflow-wrap: break-word; word-break: break-word; }
 
-    /* กล่อง QR ซ้อนลอยชิดขวาใต้บรรทัดแรก (ไม่ดันขนาดบัตรให้สูงขึ้น) */
     .front-qr-float {
       position: absolute; right: 12px; top: 31px; bottom: 37px;
       display: flex; align-items: center; justify-content: flex-end;
@@ -242,35 +366,18 @@
 
     /* แก้บั๊กพลิกบัตรกลับด้านบน iPhone / LINE WebKit */
     .card-face-front {
-      transform: rotateY(0deg) translateZ(1px);
-      -webkit-transform: rotateY(0deg) translateZ(1px);
-      z-index: 2;
-      opacity: 1;
-      visibility: visible;
+      transform: rotateY(0deg) translateZ(1px); -webkit-transform: rotateY(0deg) translateZ(1px);
+      z-index: 2; opacity: 1; visibility: visible;
       transition: opacity 0.18s ease 0.16s, visibility 0.18s ease 0.16s;
     }
     .card-back {
-      transform: rotateY(180deg) translateZ(1px);
-      -webkit-transform: rotateY(180deg) translateZ(1px);
+      transform: rotateY(180deg) translateZ(1px); -webkit-transform: rotateY(180deg) translateZ(1px);
       background: linear-gradient(135deg, #0f5132, #198754);
-      z-index: 1;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      z-index: 1; opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity 0.18s ease 0.16s, visibility 0.18s ease 0.16s;
     }
-    .card-flipper.is-flipped .card-face-front {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .card-flipper.is-flipped .card-back {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      z-index: 2;
-    }
+    .card-flipper.is-flipped .card-face-front { opacity: 0; visibility: hidden; pointer-events: none; z-index: 1; }
+    .card-flipper.is-flipped .card-back { opacity: 1; visibility: visible; pointer-events: auto; z-index: 2; }
     .card-back-inner { background: #ffffff; color: var(--text); }
     .back-top-ribbon { background: #0f5132; color: #ffffff; padding: 6px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .back-body { padding: 8px 13px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
@@ -291,38 +398,23 @@
     /* ================= กล่องแสดงลำดับคิว Real-time ================= */
     .queue-card {
       background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-      border: 2px solid #16a34a;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.14);
+      border: 2px solid #16a34a; border-radius: 16px; padding: 14px 16px;
+      margin-bottom: 14px; text-align: center; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.14);
       animation: popIn 0.35s ease-out;
     }
     .queue-card.is-processing {
       background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-      border-color: #2563eb;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
+      border-color: #2563eb; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
     }
-    @keyframes popIn {
-      from { transform: scale(0.95); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
+    @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     .queue-label { font-size: 14px; font-weight: 700; color: #0f5132; }
-    .queue-number {
-      font-size: 46px; font-weight: 800; color: #15803d;
-      line-height: 1.05; margin: 2px 0 4px; letter-spacing: 2px;
-    }
+    .queue-number { font-size: 46px; font-weight: 800; color: #15803d; line-height: 1.05; margin: 2px 0 4px; letter-spacing: 2px; }
     .queue-card.is-processing .queue-number { color: #1d4ed8; }
     .queue-status-pill {
       display: inline-block; margin: 4px 0 6px; padding: 4px 14px;
-      border-radius: 999px; font-size: 14px; font-weight: 800;
-      background: #dcfce7; color: #166534;
+      border-radius: 999px; font-size: 14px; font-weight: 800; background: #dcfce7; color: #166534;
     }
-    .queue-status-pill.processing {
-      background: #dbeafe; color: #1d4ed8;
-      animation: slowBlink 1.8s ease-in-out infinite;
-    }
+    .queue-status-pill.processing { background: #dbeafe; color: #1d4ed8; animation: slowBlink 1.8s ease-in-out infinite; }
     .queue-meta { font-size: 12px; color: #475569; }
 
     /* ปุ่มบันทึกไฟล์ */
@@ -345,17 +437,37 @@
       margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;
     }
     .prep-card-title { font-size: 15.5px; font-weight: 800; color: #0f5132; }
-    .fasting-badge {
-      display: inline-block; font-size: 12.5px; font-weight: 700; padding: 4px 12px;
-      border-radius: 999px; line-height: 1.35;
-    }
+    .fasting-badge { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 4px 12px; border-radius: 999px; line-height: 1.35; }
     .fasting-yes { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
     .fasting-no  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .prep-ol { padding-left: 20px; font-size: 13.5px; color: #334155; line-height: 1.55; }
     .prep-ol li { margin-bottom: 6px; }
     .prep-ol li:last-child { margin-bottom: 0; }
 
-    /* ================= ป๊อปอัพกลางจอเมื่อ PAD บันทึกข้อมูลเสร็จสมบูรณ์ ================= */
+    /* ================= Modals (ป๊อปอัพต่างๆ) ================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9990; padding: 16px;
+    }
+    .modal-card {
+      background: #ffffff; width: 100%; max-width: 360px; max-height: 84dvh;
+      border-radius: 18px; padding: 18px 16px; display: flex; flex-direction: column;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32); animation: popIn 0.25s ease-out;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+    .modal-title { font-size: 17px; font-weight: 800; color: #0f5132; margin-bottom: 8px; line-height: 1.35; }
+    .modal-text { font-size: 14px; color: #334155; line-height: 1.55; margin-bottom: 10px; }
+    .modal-note {
+      font-size: 12.5px; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 10px; padding: 8px 10px; line-height: 1.45; margin-bottom: 14px;
+    }
+    .recheck-summary {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 11px 12px; font-size: 13.5px; color: #1e293b; line-height: 1.6; margin-bottom: 12px;
+    }
+
+    /* ป๊อปอัพกลางจอเมื่อ PAD บันทึกข้อมูลเสร็จสมบูรณ์ */
     .done-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
       display: flex; align-items: center; justify-content: center;
@@ -364,14 +476,13 @@
     .done-modal {
       background: #ffffff; width: 100%; max-width: 340px; border-radius: 22px;
       padding: 26px 22px 22px; text-align: center;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.3);
-      border: 2px solid #16a34a;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.3); border: 2px solid #16a34a;
       animation: popIn 0.3s ease-out;
     }
     .done-icon {
-      width: 64px; height: 64px; margin: 0 auto 12px;
-      border-radius: 50%; background: #dcfce7; color: #15803d;
-      font-size: 34px; display: flex; align-items: center; justify-content: center;
+      width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%;
+      background: #dcfce7; color: #15803d; font-size: 34px;
+      display: flex; align-items: center; justify-content: center;
     }
     .done-title { font-size: 21px; font-weight: 800; color: #0f5132; margin-bottom: 6px; }
     .done-sub { font-size: 17px; font-weight: 700; color: #1e293b; margin-bottom: 18px; }
@@ -379,10 +490,9 @@
       width: 100%; border: none; border-radius: 12px; padding: 12px;
       background: linear-gradient(135deg, #0f5132, #15803d); color: #ffffff;
       font-size: 16px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 6px 14px rgba(15, 81, 50, 0.25);
     }
 
-    /* ================= ป๊อปอัพแสดงรูปบัตร (.png) — ย่อขนาดพอดีจอ ไม่โดนแถบบน/ล่างมือถือบัง ================= */
+    /* ป๊อปอัพแสดงรูปบัตร (.png) */
     .save-modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
       display: flex; align-items: center; justify-content: center;
@@ -390,15 +500,11 @@
     }
     .save-modal-box {
       background: #ffffff; width: 100%; max-width: 340px;
-      max-height: 76vh;
-      max-height: 76dvh;
+      max-height: 76vh; max-height: 76dvh;
       border-radius: 16px; padding: 12px; display: flex; flex-direction: column;
       box-shadow: 0 18px 40px rgba(0,0,0,0.35);
     }
-    .save-modal-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 8px; flex-shrink: 0;
-    }
+    .save-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-shrink: 0; }
     .save-modal-title { font-size: 15px; font-weight: 800; color: #0f5132; }
     .btn-save-close {
       padding: 4px 12px; border-radius: 999px; border: 1px solid #cbd5e1;
@@ -410,26 +516,14 @@
       line-height: 1.35; margin-bottom: 8px; text-align: center; flex-shrink: 0;
     }
     .save-preview-scroll {
-      overflow-y: auto; -webkit-overflow-scrolling: touch;
-      flex: 1; min-height: 0;
-      border-radius: 10px; border: 1px solid #cbd5e1;
-      background: #f1f5f9; padding: 6px; text-align: center;
+      overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; min-height: 0;
+      border-radius: 10px; border: 1px solid #cbd5e1; background: #f1f5f9; padding: 6px; text-align: center;
     }
-    .save-preview-scroll img {
-      width: 100%; max-width: 275px; height: auto; margin: 0 auto;
-      border-radius: 8px; display: block;
-      -webkit-touch-callout: default;
-    }
-    .save-modal-actions {
-      display: flex; gap: 6px; margin-top: 9px; flex-shrink: 0;
-    }
+    .save-preview-scroll img { width: 100%; max-width: 275px; height: auto; margin: 0 auto; border-radius: 8px; display: block; -webkit-touch-callout: default; }
+    .save-modal-actions { display: flex; gap: 6px; margin-top: 9px; flex-shrink: 0; }
     .btn-dl-png {
       flex: 1; border: none; border-radius: 10px; padding: 9px 8px;
       background: #0f5132; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .btn-share-png {
-      flex: 1; border: none; border-radius: 10px; padding: 9px 8px;
-      background: #1d4ed8; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .btn-close-bottom {
       border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 14px;
@@ -438,36 +532,24 @@
 
     /* ================= เทมเพลตซ่อนนอกจอสำหรับสร้างไฟล์ PNG (แนวตั้งใบเดียวจบ) ================= */
     .png-export-stage {
-      position: fixed;
-      left: -9999px;
-      top: 0;
-      width: 480px;
+      position: fixed; left: -9999px; top: 0; width: 480px;
       background: linear-gradient(160deg, #e7f6ec 0%, #d5eedf 50%, #e9f7ee 100%);
-      padding: 20px;
-      color: #0f172a;
-      z-index: -1;
+      padding: 20px; color: #0f172a; z-index: -1;
     }
-    .exp-brand {
-      display: flex; align-items: center; gap: 12px;
-      padding-bottom: 12px; margin-bottom: 14px;
-      border-bottom: 1.5px solid rgba(15, 81, 50, 0.16);
-    }
+    .exp-brand { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px solid rgba(15, 81, 50, 0.16); }
     .exp-logo-box {
       width: 46px; height: 46px; border-radius: 11px;
-      background: linear-gradient(135deg, #0f5132, #198754);
-      color: #fff; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0f5132, #198754); color: #fff;
+      display: flex; align-items: center; justify-content: center;
       font-size: 24px; font-weight: 800; flex-shrink: 0; overflow: hidden;
     }
     .exp-logo-box.has-logo { background: transparent; }
     .exp-logo-box img { width: 46px; height: 46px; object-fit: contain; display: none; }
     .exp-brand-title { font-size: 19px; font-weight: 800; color: #0b3d26; line-height: 1.2; }
     .exp-brand-sub { font-size: 13px; font-weight: 600; color: #2d6a4f; }
-
     .exp-card {
       border-radius: 16px; overflow: hidden; color: #ffffff;
-      border: 2px solid rgba(255,255,255,0.65);
-      box-shadow: 0 8px 20px rgba(15, 45, 30, 0.2);
-      margin-bottom: 14px;
+      border: 2px solid rgba(255,255,255,0.65); box-shadow: 0 8px 20px rgba(15, 45, 30, 0.2); margin-bottom: 14px;
     }
     .exp-card-ribbon {
       background: rgba(15, 23, 42, 0.44); border-bottom: 1px solid rgba(255,255,255,0.22);
@@ -479,19 +561,11 @@
       font-size: 12.5px; font-weight: 800; background: rgba(255,255,255,0.2);
       border: 1px solid rgba(255,255,255,0.45); padding: 2px 11px; border-radius: 999px; color: #fef08a;
     }
-    .exp-card-body {
-      position: relative; padding: 12px 15px 15px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 196px;
-    }
-    .exp-prog-top {
-      width: 100%; margin-bottom: 8px;
-    }
+    .exp-card-body { position: relative; padding: 12px 15px 15px; display: flex; flex-direction: column; justify-content: space-between; min-height: 204px; }
+    .exp-prog-top { width: 100%; margin-bottom: 8px; }
     .exp-prog-line1 { font-size: 14.5px; font-weight: 800; color: #fef08a; line-height: 1.48; }
     .exp-prog-line2 { font-size: 13px; font-weight: 600; color: #ffffff; opacity: 0.95; line-height: 1.4; padding-right: 146px; }
-    .exp-mid-row {
-      flex: 1; display: flex; align-items: center;
-    }
+    .exp-mid-row { flex: 1; display: flex; align-items: center; }
     .exp-person-block { width: 100%; min-width: 0; padding-right: 146px; }
     .exp-person-name { font-size: 20.5px; font-weight: 800; line-height: 1.4; margin-bottom: 4px; }
     .exp-person-meta {
@@ -499,52 +573,27 @@
       display: flex; flex-direction: column; gap: 3px;
     }
     .exp-person-line { overflow-wrap: break-word; word-break: break-word; }
-    .exp-qr-float {
-      position: absolute; right: 14px; top: 38px; bottom: 12px;
-      display: flex; align-items: center; justify-content: flex-end;
-    }
-    .exp-qr-box {
-      background: #ffffff; padding: 8px 8px 6px; border-radius: 12px;
-      width: 136px; text-align: center; box-shadow: 0 5px 14px rgba(0,0,0,0.24); flex-shrink: 0;
-    }
+    .exp-qr-float { position: absolute; right: 14px; top: 38px; bottom: 12px; display: flex; align-items: center; justify-content: flex-end; }
+    .exp-qr-box { background: #ffffff; padding: 8px 8px 6px; border-radius: 12px; width: 136px; text-align: center; box-shadow: 0 5px 14px rgba(0,0,0,0.24); flex-shrink: 0; }
     .exp-qr-target { width: 118px; height: 118px; margin: 0 auto; }
     .exp-qr-target img, .exp-qr-target canvas { width: 118px !important; height: 118px !important; display: block; }
     .exp-qr-cap { font-size: 9.5px; font-weight: 800; color: #0f172a; margin-top: 4px; line-height: 1.15; white-space: nowrap; }
-
-    .exp-info-card {
-      background: #ffffff; border-radius: 14px; padding: 14px 16px;
-      border: 1px solid rgba(15, 81, 50, 0.16); margin-bottom: 13px;
-    }
-    .exp-sec-head-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid #e2e8f0;
-    }
-    .exp-sec-head-col {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 7px;
-      padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0;
-    }
+    .exp-info-card { background: #ffffff; border-radius: 14px; padding: 14px 16px; border: 1px solid rgba(15, 81, 50, 0.16); margin-bottom: 13px; }
+    .exp-sec-head-row { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 9px; border-bottom: 1px solid #e2e8f0; }
+    .exp-sec-head-col { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
     .exp-sec-title { font-size: 15px; font-weight: 800; color: #0f5132; }
-    .exp-prog-pill {
-      font-size: 11.5px; font-weight: 800; background: #0f5132; color: #fef08a;
-      padding: 2px 10px; border-radius: 999px;
-    }
+    .exp-prog-pill { font-size: 11.5px; font-weight: 800; background: #0f5132; color: #fef08a; padding: 2px 10px; border-radius: 999px; }
     .exp-prog-group { margin-bottom: 8px; }
     .exp-prog-group:last-of-type { margin-bottom: 9px; }
     .exp-group-head { font-size: 13.5px; font-weight: 800; color: #0f5132; line-height: 1.48; margin-bottom: 2px; }
     .exp-occ-group { margin-top: 8px; }
     .exp-occ-head { color: #0f5132; }
     .exp-exam-text { font-size: 13px; color: #1e293b; line-height: 1.5; }
-    .exp-red-note {
-      font-size: 11.5px; font-weight: 700; color: #dc2626; line-height: 1.4;
-      padding-top: 8px; border-top: 1px dashed #fca5a5;
-    }
+    .exp-red-note { font-size: 11.5px; font-weight: 700; color: #dc2626; line-height: 1.4; padding-top: 8px; border-top: 1px dashed #fca5a5; }
     .exp-prep-list { padding-left: 20px; font-size: 13.5px; color: #334155; line-height: 1.55; }
     .exp-prep-list li { margin-bottom: 5px; }
     .exp-prep-list li:last-child { margin-bottom: 0; }
-    .exp-footer-note {
-      background: #0f5132; color: #ffffff; border-radius: 10px;
-      padding: 9px 12px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.4;
-    }
+    .exp-footer-note { background: #0f5132; color: #ffffff; border-radius: 10px; padding: 9px 12px; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.4; }
 
     @media (prefers-reduced-motion: reduce) {
       .card-face-front::before, .card-front-inner::after, .live-dot, .queue-status-pill.processing { animation: none !important; }
@@ -553,7 +602,87 @@
 </head>
 <body>
 
-  <!-- ป๊อปอัพกลางจอเมื่อ PAD บันทึกข้อมูลส่งตรวจเสร็จสมบูรณ์ -->
+  <!-- 1. ป๊อปอัพชวนผูกบัญชี (แสดงเมื่อเปิดผ่าน LINE แต่ยังไม่เคยผูกบัญชี) -->
+  <div id="linkPromptModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-title">ยังไม่ได้ผูกบัญชี LINE</div>
+      <div class="modal-text">
+        ท่านยังไม่เคยยืนยันตัวตนเพื่อผูกบัญชี LINE ข้อมูลประวัติบุคลากรโรงพยาบาลกลาง<br />
+        ต้องการผูกบัญชีตอนนี้เพื่อใช้การเข้าถึงข้อมูลบริการด้านสุขภาพหรือไม่
+      </div>
+      <div class="modal-note">
+        หมายเหตุ: การดำเนินการนี้เพื่อความสะดวกรวดเร็ว ในการเข้าถึงการรับบริการเท่านั้น
+      </div>
+      <button type="button" class="btn-unlock" onclick="startLinkFlow()">ตกลง (ผูกบัญชี)</button>
+      <button type="button" class="btn-secondary" onclick="declineLinkFlow()">ไม่ใช่ตอนนี้ (เข้าดูบัตรโดยไม่ผูกบัญชี)</button>
+    </div>
+  </div>
+
+  <!-- 2. ป๊อปอัพทวนความถูกต้องก่อนยืนยันผูกบัญชี -->
+  <div id="linkRecheckModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-title">ตรวจสอบความถูกต้องของข้อมูล</div>
+      <div style="font-size:12.5px; color:#475569; margin-bottom:10px;">กรุณาทวนข้อมูลก่อนกดยืนยันการผูกบัญชี</div>
+      <div class="recheck-summary" id="linkRecheckBody">-</div>
+      <div id="linkRecheckErr" class="auth-error hidden" style="margin-top:0; margin-bottom:10px;"></div>
+      <button type="button" id="btnConfirmLinkSubmit" class="btn-unlock" onclick="submitLinkAccount()">ยืนยันผูกบัญชี</button>
+      <button type="button" id="btnBackLinkEdit" class="btn-secondary" onclick="closeLinkRecheck()">ย้อนกลับแก้ไข</button>
+    </div>
+  </div>
+
+  <!-- 3. ป๊อปอัพจัดการข้อมูลส่วนตัว & ยกเลิกผูกบัญชี (เฉพาะผู้ที่ผูกบัญชี LINE) -->
+  <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="modal-title" style="margin-bottom:0;">ข้อมูลส่วนตัวของฉัน</div>
+        <button type="button" class="btn-save-close" onclick="closeProfileModal()">✕ ปิด</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ชื่อ-นามสกุล <span class="req-star">*</span></label>
+        <input type="text" id="epFullName" class="form-control" placeholder="เช่น นายสมชาย ใจดี" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">ตำแหน่ง <span class="req-star">*</span></label>
+        <input type="text" id="epPosition" class="form-control" placeholder="ระบุตำแหน่งปัจจุบัน" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">ประเภทบุคลากร <span class="req-star">*</span></label>
+        <select id="epStaffType" class="form-control" onchange="toggleOtherStaffType('ep')">
+          <option value="">-- เลือกประเภทบุคลากร --</option>
+          <option value="ข้าราชการ">ข้าราชการ</option>
+          <option value="ลูกจ้างประจำ">ลูกจ้างประจำ</option>
+          <option value="ลูกจ้างชั่วคราว">ลูกจ้างชั่วคราว</option>
+          <option value="พนักงานประกันสังคม">พนักงานประกันสังคม</option>
+          <option value="ลูกจ้างรายวัน">ลูกจ้างรายวัน</option>
+          <option value="ลูกจ้างรายวัน (สายการแพทย์)">ลูกจ้างรายวัน (สายการแพทย์)</option>
+          <option value="ลูกจ้างห้วงเวลา">ลูกจ้างห้วงเวลา</option>
+          <option value="อื่นๆ">อื่นๆ (โปรดระบุ)</option>
+        </select>
+        <input type="text" id="epStaffTypeOther" class="form-control hidden" style="margin-top:8px;" placeholder="ระบุประเภทบุคลากร" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">หน่วยงานที่ปฏิบัติงานจริง <span class="req-star">*</span></label>
+        <input type="text" id="epDept" class="form-control" autocomplete="off" placeholder="พิมพ์ค้นหา หรือพิมพ์ชื่อหน่วยงาน" oninput="renderDeptSuggestions('ep')" onfocus="renderDeptSuggestions('ep')" />
+        <div id="epDeptSuggest" class="dept-suggest-box hidden"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">เบอร์โทรศัพท์ <span class="req-star">*</span></label>
+        <input type="tel" id="epPhone" class="form-control" maxlength="10" placeholder="เช่น 0812345678" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+      </div>
+
+      <div class="profile-note-short">
+        **ข้อมูลตำแหน่งและหน่วยงานที่ท่านแก้ไขในหน้านี้จะบันทึกไว้ในประวัติส่วนบุคคล เท่านั้น
+      </div>
+
+      <div id="epMsg" class="auth-error hidden" style="margin-top:0; margin-bottom:10px;"></div>
+
+      <button type="button" id="btnSaveProfileEdit" class="btn-unlock" onclick="saveProfileEdit()">บันทึกการแก้ไขข้อมูล</button>
+      <button type="button" id="btnCancelLineLink" class="btn-danger-outline" onclick="confirmCancelLink()">ยกเลิกการผูกบัญชี LINE</button>
+    </div>
+  </div>
+
+  <!-- 4. ป๊อปอัพกลางจอเมื่อ PAD บันทึกข้อมูลส่งตรวจเสร็จสมบูรณ์ -->
   <div id="doneBackdrop" class="done-backdrop hidden">
     <div class="done-modal">
       <div class="done-icon">✓</div>
@@ -563,16 +692,14 @@
     </div>
   </div>
 
-  <!-- ป๊อปอัพแสดงไฟล์รูปบัตร (.png) กดปิดง่าย ไม่โดนแถบบน/ล่างบัง -->
+  <!-- 5. ป๊อปอัพแสดงไฟล์รูปบัตร (.png) -->
   <div id="saveImgModal" class="save-modal-backdrop hidden" onclick="if(event.target===this) closeSaveModal()">
     <div class="save-modal-box">
       <div class="save-modal-head">
         <div class="save-modal-title">รูปบัตรตรวจสุขภาพ (.png)</div>
         <button type="button" class="btn-save-close" onclick="closeSaveModal()">✕ ปิด</button>
       </div>
-      <div class="save-tip-banner" id="saveTipBanner">
-        แตะค้างที่รูปด้านล่าง แล้วเลือก "บันทึกรูปภาพ"
-      </div>
+      <div class="save-tip-banner" id="saveTipBanner">แตะค้างที่รูปด้านล่าง แล้วเลือก "บันทึกรูปภาพ"</div>
       <div class="save-preview-scroll">
         <img id="savedCardPreviewImg" src="" alt="บัตรตรวจสุขภาพอิเล็กทรอนิกส์" />
       </div>
@@ -599,10 +726,13 @@
           <div class="brand-sub">บัตรตรวจสุขภาพอิเล็กทรอนิกส์ ประจำปี 2570</div>
         </div>
       </div>
-      <button id="btnSignOutCard" class="btn-logout-mini hidden" onclick="logoutCard()">เปลี่ยนบัญชี</button>
+      <div class="brand-actions">
+        <button id="btnOpenProfile" class="btn-profile-mini hidden" onclick="openProfileModal()">ข้อมูลส่วนตัว</button>
+        <button id="btnSignOutCard" class="btn-logout-mini hidden" onclick="logoutCard()">เปลี่ยนบัญชี</button>
+      </div>
     </div>
 
-    <!-- ส่วนที่ 1: หน้ายืนยันตัวตน -->
+    <!-- ส่วนที่ 1: หน้ายืนยันตัวตน (เข้าดูบัตร) -->
     <div id="authSection" class="auth-card">
       <div class="auth-title">ยืนยันตัวตนเพื่อเปิดบัตรตรวจสุขภาพ</div>
       <div class="auth-sub">เลือกช่องทางที่สะดวกเพื่อตรวจสอบโปรแกรมตรวจและการเตรียมตัวของท่าน</div>
@@ -614,11 +744,14 @@
 
       <div id="panelLine">
         <div id="liffStatusBox" class="liff-badge">กำลังตรวจสอบการเชื่อมต่อ LINE...</div>
-        <div class="form-group">
+        <div class="form-group" id="lineDobGroup">
           <label class="form-label" for="dobLine">วัน/เดือน/ปีเกิด (พ.ศ. 8 หลัก)</label>
           <input type="tel" id="dobLine" class="form-control" maxlength="10" placeholder="เช่น 05/01/2530 หรือ 05012530" oninput="formatDobInput(this)" />
           <div class="input-hint">กรอกเฉพาะตัวเลข เช่น เกิด 5 ม.ค. 2530 พิมพ์ 05012530</div>
         </div>
+        <button id="btnStartLinkInline" class="btn-link-inline hidden" type="button" onclick="startLinkFlow()">
+          ผูกบัญชี LINE เพื่อใช้งานสะดวกในครั้งถัดไป
+        </button>
       </div>
 
       <div id="panelWeb" class="hidden">
@@ -636,7 +769,143 @@
       <div id="authError" class="auth-error hidden"></div>
     </div>
 
-    <!-- ส่วนที่ 2: หน้าแสดงบัตรตรวจสุขภาพ -->
+    <!-- ส่วนที่ 1.5: หน้าข้อตกลงและยินยอม (PDPA) -->
+    <div id="pdpaSection" class="auth-card hidden">
+      <div class="pdpa-wrap">
+        <div class="pdpa-icon-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f5132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="pdpa-title">ข้อตกลงและยินยอม</div>
+        <div class="pdpa-scroll-body">
+          <p>กลุ่มงานอาชีวเวชกรรม โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร มีความจำเป็นต้องเก็บรวบรวม ใช้ และเชื่อมโยงข้อมูลส่วนบุคคลของท่าน ได้แก่ บัญชี LINE, ชื่อ-นามสกุล, เลขประจำตัวประชาชน, วันเดือนปีเกิด, หมายเลขโทรศัพท์, ตำแหน่ง, ประเภทบุคลากร, หน่วยงาน และข้อมูลที่เกี่ยวข้องกับการรับบริการด้านสุขภาพ เพื่อวัตถุประสงค์ดังต่อไปนี้</p>
+          <ol>
+            <li>เพื่อยืนยันตัวตน ผูกบัญชี LINE และอำนวยความสะดวกในการเข้าถึงบริการด้านอาชีวเวชกรรม</li>
+            <li>เพื่อใช้ในการตรวจสุขภาพประจำปี การรายงานผลการตรวจสุขภาพ การสำรวจและบันทึกประวัติวัคซีน รวมถึงการแจ้งเตือนนัดหมายและสถานะบริการ</li>
+            <li>เพื่อจัดทำฐานข้อมูล ประมวลผลสถิติ และนำไปใช้ในการพัฒนาการจัดบริการหรือกิจกรรมส่งเสริมสุขภาพบุคลากรโรงพยาบาลกลางต่อไป</li>
+          </ol>
+          <p style="margin-bottom:0;">ข้อมูลของท่านจะถูกเก็บรักษาไว้เป็นความลับตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) และไม่เปิดเผยแก่บุคคลภายนอกที่ไม่เกี่ยวข้อง ทั้งนี้ ท่านสามารถขอแก้ไขข้อมูลส่วนบุคคล หรือยกเลิกการผูกบัญชีได้ตลอดเวลา</p>
+        </div>
+
+        <label class="pdpa-check-card" id="pdpaCheckCard">
+          <input type="checkbox" id="chkPdpaConsent" onchange="onPdpaCheckChange()" />
+          <span class="pdpa-check-text">ข้าพเจ้ายินยอมให้ใช้ข้อมูลส่วนบุคคลตามวัตถุประสงค์ข้างต้น</span>
+        </label>
+
+        <button type="button" id="btnPdpaContinue" class="btn-unlock" disabled onclick="proceedToLinkForm()">ดำเนินการต่อ</button>
+        <button type="button" class="btn-secondary" onclick="cancelLinkFlowToAuth()">ย้อนกลับ</button>
+      </div>
+    </div>
+
+    <!-- ส่วนที่ 1.6: ฟอร์มกรอกข้อมูลเพื่อผูกบัญชี LINE (2 ขั้นตอนย่อย กันฟอนต์ซ้อน 100%) -->
+    <div id="linkFormSection" class="auth-card hidden">
+      <div class="auth-title">ผูกบัญชี LINE บุคลากรโรงพยาบาลกลาง</div>
+      <div class="auth-sub" id="linkFormSub">ขั้นที่ 1: กรอกเลขบัตรประชาชนและวันเกิดเพื่อตรวจสอบประวัติ</div>
+
+      <!-- ขั้นที่ 1: ตรวจสอบเลขบัตร + วันเกิด -->
+      <div id="linkStep1">
+        <div class="form-group">
+          <label class="form-label" for="lfIdCard">เลขบัตรประชาชน 13 หลัก <span class="req-star">*</span></label>
+          <input type="tel" id="lfIdCard" class="form-control" maxlength="13" placeholder="กรอกเฉพาะตัวเลข 13 หลัก" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lfDob">วัน/เดือน/ปีเกิด (พ.ศ. 8 หลัก) <span class="req-star">*</span></label>
+          <input type="tel" id="lfDob" class="form-control" maxlength="10" placeholder="เช่น 05/01/2530 หรือ 05012530" oninput="formatDobInput(this)" />
+          <div class="input-hint">กรอกเฉพาะตัวเลข พ.ศ. เช่น เกิด 1 ม.ค. 2542 พิมพ์ 01012542</div>
+        </div>
+        <div id="linkStep1Err" class="auth-error hidden" style="margin-top:0; margin-bottom:10px;"></div>
+        <button type="button" id="btnCheckMaster" class="btn-unlock" onclick="checkMasterForLink()">ตรวจสอบข้อมูล</button>
+        <button type="button" class="btn-secondary" onclick="cancelLinkFlowToAuth()">ยกเลิก</button>
+      </div>
+
+      <!-- ขั้นที่ 2: ตรวจสอบ/กรอกข้อมูลส่วนตัว -->
+      <div id="linkStep2" class="hidden">
+        <div id="linkMatchBanner" class="info-banner ok"></div>
+
+        <div class="form-group">
+          <label class="form-label">เลขบัตรประชาชน / วันเกิด (พ.ศ.)</label>
+          <input type="text" id="lfReadonlyIdDob" class="form-control" readonly />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lfPrefix">คำนำหน้า <span class="req-star">*</span></label>
+          <select id="lfPrefix" class="form-control" onchange="toggleOtherPrefix()">
+            <option value="">-- เลือกคำนำหน้า --</option>
+            <option value="นาย">นาย</option>
+            <option value="นาง">นาง</option>
+            <option value="นางสาว">นางสาว</option>
+            <option value="อื่นๆ">อื่นๆ (โปรดระบุ)</option>
+          </select>
+          <input type="text" id="lfPrefixOther" class="form-control hidden" style="margin-top:8px;" placeholder="ระบุคำนำหน้า เช่น พญ. / นพ. / ทพ." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lfFirstName">ชื่อจริง <span class="req-star">*</span></label>
+          <input type="text" id="lfFirstName" class="form-control" placeholder="ไม่ต้องใส่คำนำหน้า" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lfLastName">นามสกุล <span class="req-star">*</span></label>
+          <input type="text" id="lfLastName" class="form-control" placeholder="ระบุนามสกุล" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lfPosition">ตำแหน่ง <span class="req-star">*</span></label>
+          <input type="text" id="lfPosition" class="form-control" placeholder="เช่น พยาบาลวิชาชีพปฏิบัติการ" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lfStaffType">ประเภทบุคลากร <span class="req-star">*</span></label>
+          <select id="lfStaffType" class="form-control" onchange="toggleOtherStaffType('lf')">
+            <option value="">-- เลือกประเภทบุคลากร --</option>
+            <option value="ข้าราชการ">ข้าราชการ</option>
+            <option value="ลูกจ้างประจำ">ลูกจ้างประจำ</option>
+            <option value="ลูกจ้างชั่วคราว">ลูกจ้างชั่วคราว</option>
+            <option value="พนักงานประกันสังคม">พนักงานประกันสังคม</option>
+            <option value="ลูกจ้างรายวัน">ลูกจ้างรายวัน</option>
+            <option value="ลูกจ้างรายวัน (สายการแพทย์)">ลูกจ้างรายวัน (สายการแพทย์)</option>
+            <option value="ลูกจ้างห้วงเวลา">ลูกจ้างห้วงเวลา</option>
+            <option value="อื่นๆ">อื่นๆ (โปรดระบุ)</option>
+          </select>
+          <input type="text" id="lfStaffTypeOther" class="form-control hidden" style="margin-top:8px;" placeholder="ระบุประเภทบุคลากร" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lfDept">หน่วยงานที่ปฏิบัติงานจริง <span class="req-star">*</span></label>
+          <input type="text" id="lfDept" class="form-control" autocomplete="off" placeholder="พิมพ์ค้นหา หรือพิมพ์ชื่อหน่วยงานของท่าน" oninput="renderDeptSuggestions('lf')" onfocus="renderDeptSuggestions('lf')" />
+          <div id="lfDeptSuggest" class="dept-suggest-box hidden"></div>
+          <div class="input-hint">หากไม่พบหน่วยงานในรายการ สามารถพิมพ์ชื่อหน่วยงานของท่านลงไปได้เลย</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lfPhone">เบอร์โทรศัพท์ <span class="req-star">*</span></label>
+          <input type="tel" id="lfPhone" class="form-control" maxlength="10" placeholder="กรอกตัวเลข 10 หลัก เช่น 0812345678" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+        </div>
+
+        <div class="profile-note-short">
+          **ข้อมูลตำแหน่งและหน่วยงานที่ท่านแก้ไขในหน้านี้จะบันทึกไว้ในประวัติส่วนบุคคล เท่านั้น
+        </div>
+
+        <div id="linkStep2Err" class="auth-error hidden" style="margin-top:0; margin-bottom:10px;"></div>
+
+        <button type="button" class="btn-unlock" onclick="openLinkRecheck()">ตรวจสอบข้อมูลก่อนผูกบัญชี</button>
+        <button type="button" class="btn-secondary" onclick="backToLinkStep1()">แก้ไขเลขบัตร / วันเกิด</button>
+      </div>
+    </div>
+
+    <!-- ส่วนที่ 2A: การ์ดแจ้งเตือนกรณี "รอการยืนยันข้อมูล" (ผูกบัญชีแล้วแต่ยังไม่พบชื่อในฐานตรวจปี 2570) -->
+    <div id="unverifiedSection" class="hidden">
+      <div class="unverified-card">
+        <span class="unv-badge">ผูกบัญชี LINE เรียบร้อยแล้ว</span>
+        <div class="unv-title">รอการยืนยันข้อมูล</div>
+        <div class="unv-body">
+          <p>ระบบได้รับข้อมูลการลงทะเบียนของท่านแล้ว แต่ยังไม่พบข้อมูลสิทธิ์และโปรแกรมตรวจสุขภาพประจำปี 2570 ในฐานข้อมูลบุคลากรโรงพยาบาลกลาง (อาจเป็นบุคลากรบรรจุใหม่หรืออยู่ระหว่างปรับปรุงรายชื่อ)</p>
+          <p style="margin-bottom:0; font-weight:700; color:#0f5132;">กรุณาติดต่อเจ้าหน้าที่ กลุ่มงานอาชีวเวชกรรม โรงพยาบาลกลาง เพื่อตรวจสอบสิทธิ์และบันทึกข้อมูลบัตรตรวจสุขภาพของท่านต่อไป</p>
+        </div>
+        <div class="unv-profile-box" id="unvProfileSummary">-</div>
+      </div>
+    </div>
+
+    <!-- ส่วนที่ 2B: หน้าแสดงบัตรตรวจสุขภาพ -->
     <div id="cardSection" class="hidden">
       <div class="card-scene">
         <div class="card-flipper" id="cardFlipper" onclick="toggleFlip()">
@@ -653,13 +922,11 @@
               </div>
 
               <div class="front-body">
-                <!-- โปรแกรมและช่วงอายุ เต็มความกว้างด้านบน ไม่มีกรอบ -->
                 <div class="prog-top-full">
                   <div class="prog-line1" id="frontProgLine1">-</div>
                   <div class="prog-line2" id="frontProgLine2">-</div>
                 </div>
 
-                <!-- ชื่อ-ตำแหน่ง-หน่วยงาน -->
                 <div class="front-middle-row">
                   <div class="person-block">
                     <div class="person-name" id="pName">-</div>
@@ -671,7 +938,6 @@
                   </div>
                 </div>
 
-                <!-- QR Code ขยายใหญ่ซ้อนลอยด้านขวา ใต้บรรทัดแรก -->
                 <div class="front-qr-float">
                   <div class="qr-badge-box">
                     <div class="qr-target" id="frontQr"></div>
@@ -845,13 +1111,55 @@
 
     const LIFF_ID = "2010419960-S64z2D27";
     // =========================================================================
+    
+    // ลิงก์ GAS Web App จากไฟล์ Google Sheets หลัก (อันเดียวกับใน admin-card.html)
+    const GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyQglzYtAQeH9J9IIsLiAyqmaeVJc3NZ5rO4ltZANZO17FGelTeLM3BSfQy9CMO3oPN/exec";
+    // =========================================================================
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    // รายชื่อหน่วยงานเบื้องต้นสำหรับช่องค้นหา (สามารถเพิ่มชื่อหน่วยงานของ รพ.กลาง ต่อท้ายได้เลย)
+    const COMMON_DEPARTMENTS = [
+      "กลุ่มงานอาชีวเวชกรรม",
+      "กลุ่มงานการพยาบาล",
+      "กลุ่มงานบริหารทั่วไป",
+      "กลุ่มงานเทคนิคการแพทย์",
+      "กลุ่มงานรังสีวิทยา",
+      "กลุ่มงานเภสัชกรรม",
+      "กลุ่มงานเวชศาสตร์ฉุกเฉินและนิติเวชวิทยา",
+      "ฝ่ายโภชนาการ",
+      "งานซ่อมบำรุง",
+      "งานจ่ายกลาง (CSSD)",
+      "งานซักฟอก",
+      "หอผู้ป่วยใน",
+      "งานผู้ป่วยนอก (OPD)",
+      "ห้องผ่าตัด",
+      "งานการเงินและบัญชี",
+      "งานทรัพยากรบุคคล"
+    ];
+
+    const STANDARD_STAFF_TYPES = [
+      "ข้าราชการ",
+      "ลูกจ้างประจำ",
+      "ลูกจ้างชั่วคราว",
+      "พนักงานประกันสังคม",
+      "ลูกจ้างรายวัน",
+      "ลูกจ้างรายวัน (สายการแพทย์)",
+      "ลูกจ้างห้วงเวลา"
+    ];
+
+    const STANDARD_PREP_STEPS = [
+      "ขอความร่วมมือบุคลากรทุกคน ลงทะเบียนล่วงหน้าก่อนเข้ารับการตรวจสุขภาพและตรวจสอบข้อมูลให้เป็นปัจจุบัน",
+      "โปรดแสดงบัตรตรวจสุขภาพให้กับเจ้าหน้าที่ จุดคัดกรอง ในวันที่เข้ารับการตรวจ",
+      "โปรดตรวจสอบวัน เวลา และสถานที่ที่กำหนดก่อนเข้ารับการตรวจสุขภาพ"
+    ];
+
     let authMode = "line";
     let liffUserId = "";
+    let liffDisplayName = "";
     let isInLineClient = false;
+    let isLineLinkedActive = false;
     let programCatalog = {};
 
     let unsubscribeCard = null;
@@ -859,20 +1167,22 @@
     let listeningDateKey = "";
 
     let currentCardDocId = "";
+    let currentVerifiedDob8 = "";
+    let currentLineLookupId = "";
+    let currentProfileData = null;
     let latestUserData = null;
     let latestDoneQueues = [];
     let previousPadStatus = null;
 
+    // ตัวแปรสำหรับขั้นตอนผูกบัญชี
+    let pendingLinkIdCard = "";
+    let pendingLinkDob8 = "";
+    let pendingLinkMasterData = null;
+    let pendingLinkSubmitPayload = null;
+
     let generatedPngDataUrl = "";
     let generatedPngBlob = null;
     let generatedPngFileName = "บัตรตรวจสุขภาพ.png";
-
-    // รายการขั้นตอนการเตรียมตัวมาตรฐาน (แสดงใต้ป้ายงดน้ำ-อาหาร)
-    const STANDARD_PREP_STEPS = [
-      "ขอความร่วมมือบุคลากรทุกคน ลงทะเบียนล่วงหน้าก่อนเข้ารับการตรวจสุขภาพผ่าน หมอ กทม. และตรวจสอบข้อมูลให้เป็นปัจจุบัน",
-      "โปรดแสดงบัตรตรวจสุขภาพให้กับเจ้าหน้าที่ จุดคัดกรอง ในวันที่เข้ารับการตรวจ",
-      "โปรดตรวจสอบวัน เวลา และสถานที่ที่กำหนดก่อนเข้ารับการตรวจสุขภาพ"
-    ];
 
     async function sha256(text) {
       const data = new TextEncoder().encode(text);
@@ -890,6 +1200,12 @@
         .replace(/"/g, "&quot;");
     }
 
+    function formatDobSlash(digits8) {
+      const d = cleanDigits(digits8);
+      if (d.length === 8) return `${d.substring(0,2)}/${d.substring(2,4)}/${d.substring(4,8)}`;
+      return String(digits8 || "").trim();
+    }
+
     function getTodayKeyBkk() {
       const now = new Date();
       const bkk = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Bangkok" }));
@@ -904,6 +1220,62 @@
       const [y, m, d] = isoDate.split("-");
       const months = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
       return `${parseInt(d, 10)} ${months[parseInt(m, 10)]} ${parseInt(y, 10) + 543}`;
+    }
+
+    function splitFullName(fullName) {
+      const raw = String(fullName || "").trim();
+      if (!raw) return { prefix: "", otherPrefix: "", firstName: "", lastName: "" };
+      const known = ["นางสาว", "นาย", "นาง"];
+      for (const p of known) {
+        if (raw.startsWith(p)) {
+          const rest = raw.substring(p.length).trim();
+          const parts = rest.split(/\s+/);
+          return { prefix: p, otherPrefix: "", firstName: parts[0] || "", lastName: parts.slice(1).join(" ") };
+        }
+      }
+      const parts = raw.split(/\s+/);
+      if (parts.length >= 3) {
+        return { prefix: "อื่นๆ", otherPrefix: parts[0], firstName: parts[1], lastName: parts.slice(2).join(" ") };
+      }
+      return { prefix: "", otherPrefix: "", firstName: parts[0] || "", lastName: parts.slice(1).join(" ") };
+    }
+
+    function showMainSection(name) {
+      const sections = ["authSection", "pdpaSection", "linkFormSection", "unverifiedSection", "cardSection"];
+      sections.forEach(id => document.getElementById(id).classList.toggle("hidden", id !== name));
+
+      const isLoggedInView = (name === "cardSection" || name === "unverifiedSection");
+      document.getElementById("btnSignOutCard").classList.toggle("hidden", !isLoggedInView);
+      document.getElementById("btnOpenProfile").classList.toggle("hidden", !(isLoggedInView && isLineLinkedActive && currentVerifiedDob8));
+    }
+
+    async function callGasApi(payloadObj) {
+      if (!GAS_WEBHOOK_URL || GAS_WEBHOOK_URL.startsWith("PUT_") || GAS_WEBHOOK_URL.startsWith("*")) {
+        throw new Error("ยังไม่ได้ตั้งค่า GAS_WEBHOOK_URL ในไฟล์ card.html");
+      }
+      const bodyStr = JSON.stringify(payloadObj);
+      let lastErr = "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้";
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const res = await fetch(GAS_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: bodyStr
+          });
+          const json = await res.json();
+          if (json && json.status === "ok") return json;
+          throw new Error((json && json.message) ? json.message : "ดำเนินการไม่สำเร็จ");
+        } catch (err) {
+          lastErr = err.message;
+          // หากเป็น Error เชิงเงื่อนไขข้อมูล (เช่น ผูกซ้ำ) ไม่ต้อง Retry
+          if (attempt === 1 && /Failed to fetch|NetworkError|JSON/i.test(lastErr)) {
+            await new Promise(r => setTimeout(r, 1000));
+            continue;
+          }
+          throw new Error(lastErr);
+        }
+      }
+      throw new Error(lastErr);
     }
 
     window.formatDobInput = function(input) {
@@ -926,7 +1298,493 @@
       document.getElementById("cardFlipper").classList.toggle("is-flipped");
     };
 
-    // ================= สร้างและบันทึกไฟล์ PNG (รองรับทั้ง iPhone/LINE/Android/PC) =================
+    // ================= Custom Department Search (แก้ฟอนต์ซ้อนบน Android/iOS 100%) =================
+    window.renderDeptSuggestions = function(prefix) {
+      const inp = document.getElementById(prefix + "Dept");
+      const box = document.getElementById(prefix + "DeptSuggest");
+      const val = String(inp.value || "").trim().toLowerCase();
+      if (!val) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      const matches = COMMON_DEPARTMENTS.filter(d => d.toLowerCase().includes(val) && d.toLowerCase() !== val).slice(0, 4);
+      if (matches.length === 0) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = matches.map(d =>
+        `<button type="button" class="dept-suggest-item" data-prefix="${prefix}" data-val="${escHtml(d)}">${escHtml(d)}</button>`
+      ).join("");
+      box.querySelectorAll(".dept-suggest-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.dataset.prefix + "Dept").value = btn.dataset.val;
+          box.classList.add("hidden");
+        });
+      });
+      box.classList.remove("hidden");
+    };
+
+    document.addEventListener("click", (e) => {
+      ["lf", "ep"].forEach(p => {
+        const inp = document.getElementById(p + "Dept");
+        const box = document.getElementById(p + "DeptSuggest");
+        if (inp && box && !inp.contains(e.target) && !box.contains(e.target)) {
+          box.classList.add("hidden");
+        }
+      });
+    });
+
+    window.toggleOtherPrefix = function() {
+      const v = document.getElementById("lfPrefix").value;
+      document.getElementById("lfPrefixOther").classList.toggle("hidden", v !== "อื่นๆ");
+    };
+
+    window.toggleOtherStaffType = function(prefix) {
+      const v = document.getElementById(prefix + "StaffType").value;
+      document.getElementById(prefix + "StaffTypeOther").classList.toggle("hidden", v !== "อื่นๆ");
+    };
+
+    function setStaffTypeSelect(prefix, rawVal) {
+      const sel = document.getElementById(prefix + "StaffType");
+      const oth = document.getElementById(prefix + "StaffTypeOther");
+      const v = String(rawVal || "").trim();
+      if (!v) {
+        sel.value = "";
+        oth.value = "";
+        oth.classList.add("hidden");
+      } else if (STANDARD_STAFF_TYPES.includes(v)) {
+        sel.value = v;
+        oth.value = "";
+        oth.classList.add("hidden");
+      } else {
+        sel.value = "อื่นๆ";
+        oth.value = v;
+        oth.classList.remove("hidden");
+      }
+    }
+
+    // ================= Flow ชวนผูกบัญชี -> PDPA -> กรอกข้อมูล -> Recheck -> บันทึก =================
+    window.startLinkFlow = function() {
+      document.getElementById("linkPromptModal").classList.add("hidden");
+      if (!liffUserId) {
+        alert("กรุณาเปิดลิงก์นี้ผ่านแอป LINE เพื่อทำการผูกบัญชี");
+        return;
+      }
+      document.getElementById("chkPdpaConsent").checked = false;
+      document.getElementById("pdpaCheckCard").classList.remove("checked");
+      document.getElementById("btnPdpaContinue").disabled = true;
+      showMainSection("pdpaSection");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.declineLinkFlow = function() {
+      document.getElementById("linkPromptModal").classList.add("hidden");
+      showMainSection("authSection");
+      switchAuthMode("web");
+    };
+
+    window.cancelLinkFlowToAuth = function() {
+      showMainSection("authSection");
+      if (isLineLinkedActive) {
+        switchAuthMode("line");
+      } else {
+        switchAuthMode("web");
+      }
+    };
+
+    window.onPdpaCheckChange = function() {
+      const checked = document.getElementById("chkPdpaConsent").checked;
+      document.getElementById("pdpaCheckCard").classList.toggle("checked", checked);
+      document.getElementById("btnPdpaContinue").disabled = !checked;
+    };
+
+    window.proceedToLinkForm = function() {
+      if (!document.getElementById("chkPdpaConsent").checked) return;
+      document.getElementById("linkStep1").classList.remove("hidden");
+      document.getElementById("linkStep2").classList.add("hidden");
+      document.getElementById("linkStep1Err").classList.add("hidden");
+      document.getElementById("linkFormSub").textContent = "ขั้นที่ 1: กรอกเลขบัตรประชาชนและวันเกิดเพื่อตรวจสอบประวัติ";
+      showMainSection("linkFormSection");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.backToLinkStep1 = function() {
+      document.getElementById("linkStep2").classList.add("hidden");
+      document.getElementById("linkStep1").classList.remove("hidden");
+      document.getElementById("linkFormSub").textContent = "ขั้นที่ 1: กรอกเลขบัตรประชาชนและวันเกิดเพื่อตรวจสอบประวัติ";
+    };
+
+    window.checkMasterForLink = async function() {
+      const errEl = document.getElementById("linkStep1Err");
+      const btn = document.getElementById("btnCheckMaster");
+      errEl.classList.add("hidden");
+
+      const cid = cleanDigits(document.getElementById("lfIdCard").value);
+      const dob8 = cleanDigits(document.getElementById("lfDob").value);
+
+      if (cid.length !== 13) {
+        errEl.textContent = "กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (dob8.length !== 8) {
+        errEl.textContent = "กรุณากรอกวันเดือนปีเกิด พ.ศ. ให้ครบ 8 หลัก (เช่น 01012542)";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      const yearNum = parseInt(dob8.substring(4, 8), 10);
+      if (yearNum < 2450 || yearNum > 2600) {
+        errEl.textContent = "กรุณากรอกปีเกิดเป็น พ.ศ. 4 หลักให้ถูกต้อง (เช่น 2530 หรือ 2542)";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "กำลังตรวจสอบฐานข้อมูล...";
+
+      try {
+        pendingLinkIdCard = cid;
+        pendingLinkDob8 = dob8;
+        const cardDocId = await sha256(`${cid}|${dob8}`);
+        const snap = await getDoc(doc(db, "checkup_cards", cardDocId));
+
+        const banner = document.getElementById("linkMatchBanner");
+        document.getElementById("lfReadonlyIdDob").value = `${cid}  |  เกิด ${formatDobSlash(dob8)}`;
+
+        if (snap.exists()) {
+          pendingLinkMasterData = snap.data();
+          const u = pendingLinkMasterData;
+          banner.className = "info-banner ok";
+          banner.textContent = "พบข้อมูลของท่านในฐานบุคลากรโรงพยาบาลกลาง กรุณาตรวจสอบข้อมูล (แก้ไขตำแหน่ง/หน่วยงานได้) และกรอกเบอร์โทรศัพท์";
+
+          const sp = splitFullName(u.fullName);
+          document.getElementById("lfPrefix").value = sp.prefix;
+          document.getElementById("lfPrefixOther").value = sp.otherPrefix;
+          window.toggleOtherPrefix();
+          document.getElementById("lfFirstName").value = sp.firstName;
+          document.getElementById("lfLastName").value = sp.lastName;
+          document.getElementById("lfPosition").value = u.position || "";
+          setStaffTypeSelect("lf", u.staffType || "");
+          document.getElementById("lfDept").value = u.dept || "";
+        } else {
+          pendingLinkMasterData = null;
+          banner.className = "info-banner warn";
+          banner.textContent = "ยังไม่พบข้อมูลของท่านในฐานตรวจสุขภาพประจำปี 2570 ท่านสามารถกรอกข้อมูลเพื่อผูกบัญชีไว้ก่อนได้ (สถานะ: รอการยืนยันข้อมูล)";
+
+          document.getElementById("lfPrefix").value = "";
+          document.getElementById("lfPrefixOther").value = "";
+          window.toggleOtherPrefix();
+          document.getElementById("lfFirstName").value = "";
+          document.getElementById("lfLastName").value = "";
+          document.getElementById("lfPosition").value = "";
+          setStaffTypeSelect("lf", "");
+          document.getElementById("lfDept").value = "";
+        }
+
+        document.getElementById("linkStep2Err").classList.add("hidden");
+        document.getElementById("linkStep1").classList.add("hidden");
+        document.getElementById("linkStep2").classList.remove("hidden");
+        document.getElementById("linkFormSub").textContent = "ขั้นที่ 2: ตรวจสอบและกรอกข้อมูลส่วนบุคคล";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        errEl.textContent = "ตรวจสอบข้อมูลไม่สำเร็จ: " + e.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ตรวจสอบข้อมูล";
+      }
+    };
+
+    window.openLinkRecheck = function() {
+      const errEl = document.getElementById("linkStep2Err");
+      errEl.classList.add("hidden");
+
+      const prefixSel = document.getElementById("lfPrefix").value;
+      const prefixOth = document.getElementById("lfPrefixOther").value.trim();
+      const firstName = document.getElementById("lfFirstName").value.trim();
+      const lastName  = document.getElementById("lfLastName").value.trim();
+      const position  = document.getElementById("lfPosition").value.trim();
+      const typeSel   = document.getElementById("lfStaffType").value;
+      const typeOth   = document.getElementById("lfStaffTypeOther").value.trim();
+      const dept      = document.getElementById("lfDept").value.trim();
+      const phone     = cleanDigits(document.getElementById("lfPhone").value);
+
+      if (!prefixSel || (prefixSel === "อื่นๆ" && !prefixOth)) {
+        errEl.textContent = "กรุณาระบุคำนำหน้า"; errEl.classList.remove("hidden"); return;
+      }
+      if (!firstName || !lastName) {
+        errEl.textContent = "กรุณากรอกชื่อจริงและนามสกุลให้ครบถ้วน"; errEl.classList.remove("hidden"); return;
+      }
+      if (!position) {
+        errEl.textContent = "กรุณากรอกตำแหน่ง"; errEl.classList.remove("hidden"); return;
+      }
+      if (!typeSel || (typeSel === "อื่นๆ" && !typeOth)) {
+        errEl.textContent = "กรุณาเลือกหรือระบุประเภทบุคลากร"; errEl.classList.remove("hidden"); return;
+      }
+      if (!dept) {
+        errEl.textContent = "กรุณาระบุหน่วยงานที่ปฏิบัติงานจริง"; errEl.classList.remove("hidden"); return;
+      }
+      if (phone.length < 9 || phone.length > 10) {
+        errEl.textContent = "กรุณากรอกเบอร์โทรศัพท์ 9–10 หลักให้ถูกต้อง"; errEl.classList.remove("hidden"); return;
+      }
+
+      const finalPrefix = prefixSel === "อื่นๆ" ? (prefixOth + " ") : prefixSel;
+      const fullName = `${finalPrefix}${firstName} ${lastName}`.trim();
+      const staffType = typeSel === "อื่นๆ" ? typeOth : typeSel;
+
+      let profileNote = "ลงทะเบียนใหม่ (รอตรวจสอบสิทธิ์)";
+      if (pendingLinkMasterData) {
+        const changedPos  = position !== String(pendingLinkMasterData.position || "").trim();
+        const changedDept = dept !== String(pendingLinkMasterData.dept || "").trim();
+        profileNote = (changedPos || changedDept) ? "บุคลากรแก้ไขตำแหน่ง/หน่วยงานเอง" : "ตรงกับฐานข้อมูล";
+      }
+
+      pendingLinkSubmitPayload = {
+        fullName,
+        idCard: pendingLinkIdCard,
+        dob: pendingLinkDob8,
+        position,
+        staffType,
+        dept,
+        phone,
+        consentStatus: "ยินยอม v1.0",
+        profileNote
+      };
+
+      document.getElementById("linkRecheckBody").innerHTML = `
+        <div><strong>ชื่อ-นามสกุล:</strong> ${escHtml(fullName)}</div>
+        <div><strong>เลขบัตร ปชช.:</strong> ${escHtml(pendingLinkIdCard)}</div>
+        <div><strong>วันเกิด (พ.ศ.):</strong> ${escHtml(formatDobSlash(pendingLinkDob8))}</div>
+        <div><strong>ตำแหน่ง:</strong> ${escHtml(position)}</div>
+        <div><strong>ประเภทบุคลากร:</strong> ${escHtml(staffType)}</div>
+        <div><strong>หน่วยงาน:</strong> ${escHtml(dept)}</div>
+        <div><strong>เบอร์โทรศัพท์:</strong> ${escHtml(phone)}</div>
+      `;
+      document.getElementById("linkRecheckErr").classList.add("hidden");
+      document.getElementById("linkRecheckModal").classList.remove("hidden");
+    };
+
+    window.closeLinkRecheck = function() {
+      document.getElementById("linkRecheckModal").classList.add("hidden");
+    };
+
+    window.submitLinkAccount = async function() {
+      if (!pendingLinkSubmitPayload) return;
+      const btn = document.getElementById("btnConfirmLinkSubmit");
+      const backBtn = document.getElementById("btnBackLinkEdit");
+      const errEl = document.getElementById("linkRecheckErr");
+      errEl.classList.add("hidden");
+
+      const accessToken = (typeof liff !== "undefined" && liff.isLoggedIn()) ? liff.getAccessToken() : "";
+      if (!accessToken) {
+        errEl.textContent = "ไม่พบเซสชัน LINE กรุณาปิดหน้านี้แล้วเปิดใหม่ผ่านแอป LINE";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      backBtn.disabled = true;
+      btn.textContent = "กำลังบันทึกข้อมูลผูกบัญชี...";
+
+      try {
+        const res = await callGasApi({
+          action: "linkAccount",
+          accessToken: accessToken,
+          ...pendingLinkSubmitPayload
+        });
+
+        isLineLinkedActive = true;
+        currentVerifiedDob8 = pendingLinkSubmitPayload.dob;
+        currentLineLookupId = res.lookupId || (await sha256(`${liffUserId}|${currentVerifiedDob8}`));
+        currentProfileData = {
+          ...pendingLinkSubmitPayload,
+          dob: formatDobSlash(pendingLinkSubmitPayload.dob),
+          status: "Active",
+          verifyStatus: res.verifyStatus
+        };
+
+        document.getElementById("linkRecheckModal").classList.add("hidden");
+
+        // บันทึกเซสชันเฉพาะการเปิดหน้าต่างรอบนี้ (ปิด LINE เปิดใหม่จะถามวันเกิดยืนยันอีกรอบ)
+        sessionStorage.setItem("klang_card_session", JSON.stringify({
+          docId: res.cardDocId,
+          dob8: currentVerifiedDob8,
+          lookupId: currentLineLookupId,
+          isLine: true
+        }));
+
+        if (res.hasCard) {
+          subscribeToCard(res.cardDocId);
+        } else {
+          showUnverifiedScreen(currentProfileData);
+        }
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        backBtn.disabled = false;
+        btn.textContent = "ยืนยันผูกบัญชี";
+      }
+    };
+
+    // ================= หน้าจอ "รอการยืนยันข้อมูล" (บุคลากรใหม่) =================
+    function showUnverifiedScreen(profile) {
+      if (unsubscribeCard) { unsubscribeCard(); unsubscribeCard = null; }
+      stopCounterListener();
+
+      const p = profile || {};
+      document.getElementById("unvProfileSummary").innerHTML = `
+        <div style="font-weight:800; color:#0f5132; margin-bottom:4px;">ข้อมูลที่ลงทะเบียนไว้:</div>
+        <div><strong>ชื่อ-นามสกุล:</strong> ${escHtml(p.fullName || "-")}</div>
+        <div><strong>ตำแหน่ง:</strong> ${escHtml(p.position || "-")}</div>
+        <div><strong>ประเภทบุคลากร:</strong> ${escHtml(p.staffType || "-")}</div>
+        <div><strong>หน่วยงาน:</strong> ${escHtml(p.dept || "-")}</div>
+        <div><strong>เบอร์โทรศัพท์:</strong> ${escHtml(p.phone || "-")}</div>
+      `;
+      showMainSection("unverifiedSection");
+    }
+
+    // ================= จัดการข้อมูลส่วนตัว & ยกเลิกผูกบัญชี (Cancel) =================
+    window.openProfileModal = async function() {
+      const errEl = document.getElementById("epMsg");
+      errEl.classList.add("hidden");
+
+      // ดึงข้อมูลล่าสุดจาก line_profiles ถ้ามี
+      if (currentLineLookupId) {
+        try {
+          const pSnap = await getDoc(doc(db, "line_profiles", currentLineLookupId));
+          if (pSnap.exists() && pSnap.data().status !== "Cancel") {
+            currentProfileData = pSnap.data();
+          }
+        } catch (_) {}
+      }
+
+      const src = currentProfileData || latestUserData || {};
+      document.getElementById("epFullName").value = src.fullName || "";
+      document.getElementById("epPosition").value = src.position || "";
+      setStaffTypeSelect("ep", src.staffType || "");
+      document.getElementById("epDept").value = src.dept || "";
+      document.getElementById("epPhone").value = cleanDigits(src.phone || "");
+
+      document.getElementById("profileModal").classList.remove("hidden");
+    };
+
+    window.closeProfileModal = function() {
+      document.getElementById("profileModal").classList.add("hidden");
+    };
+
+    window.saveProfileEdit = async function() {
+      const errEl = document.getElementById("epMsg");
+      const btn = document.getElementById("btnSaveProfileEdit");
+      errEl.classList.add("hidden");
+
+      const fullName  = document.getElementById("epFullName").value.trim();
+      const position  = document.getElementById("epPosition").value.trim();
+      const typeSel   = document.getElementById("epStaffType").value;
+      const typeOth   = document.getElementById("epStaffTypeOther").value.trim();
+      const dept      = document.getElementById("epDept").value.trim();
+      const phone     = cleanDigits(document.getElementById("epPhone").value);
+
+      if (!fullName || !position || !dept) {
+        errEl.textContent = "กรุณากรอกชื่อ-นามสกุล ตำแหน่ง และหน่วยงานให้ครบถ้วน";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!typeSel || (typeSel === "อื่นๆ" && !typeOth)) {
+        errEl.textContent = "กรุณาเลือกหรือระบุประเภทบุคลากร";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (phone.length < 9 || phone.length > 10) {
+        errEl.textContent = "กรุณากรอกเบอร์โทรศัพท์ 9–10 หลักให้ถูกต้อง";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const staffType = typeSel === "อื่นๆ" ? typeOth : typeSel;
+      const accessToken = (typeof liff !== "undefined" && liff.isLoggedIn()) ? liff.getAccessToken() : "";
+      if (!accessToken) {
+        errEl.textContent = "เซสชัน LINE หมดอายุ กรุณาปิดแล้วเปิดใหม่ผ่านแอป LINE";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "กำลังบันทึก...";
+
+      try {
+        await callGasApi({
+          action: "updateProfile",
+          accessToken: accessToken,
+          dob: currentVerifiedDob8,
+          fullName,
+          position,
+          staffType,
+          dept,
+          phone
+        });
+
+        currentProfileData = {
+          ...(currentProfileData || {}),
+          fullName, position, staffType, dept, phone
+        };
+
+        if (!document.getElementById("unverifiedSection").classList.contains("hidden")) {
+          showUnverifiedScreen(currentProfileData);
+        }
+
+        closeProfileModal();
+        alert("บันทึกการแก้ไขข้อมูลส่วนตัวเรียบร้อยแล้ว");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "บันทึกการแก้ไขข้อมูล";
+      }
+    };
+
+    window.confirmCancelLink = async function() {
+      if (!confirm("ยืนยันการยกเลิกผูกบัญชี LINE หรือไม่?\n(ท่านยังสามารถกลับมาผูกบัญชีใหม่ได้ภายหลัง)")) {
+        return;
+      }
+      const btn = document.getElementById("btnCancelLineLink");
+      const errEl = document.getElementById("epMsg");
+      errEl.classList.add("hidden");
+
+      const accessToken = (typeof liff !== "undefined" && liff.isLoggedIn()) ? liff.getAccessToken() : "";
+      if (!accessToken) {
+        errEl.textContent = "เซสชัน LINE หมดอายุ กรุณาปิดแล้วเปิดใหม่ผ่านแอป LINE";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "กำลังยกเลิกการผูกบัญชี...";
+
+      try {
+        await callGasApi({
+          action: "cancelLink",
+          accessToken: accessToken
+        });
+        isLineLinkedActive = false;
+        closeProfileModal();
+        alert("ยกเลิกการผูกบัญชี LINE เรียบร้อยแล้ว");
+        window.logoutCard();
+        updateLineAuthUI();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ยกเลิกการผูกบัญชี LINE";
+      }
+    };
+
+    // ================= สร้างและบันทึกไฟล์ PNG (รองรับ iPhone/LINE/Android/PC) =================
     window.closeSaveModal = function() {
       document.getElementById("saveImgModal").classList.add("hidden");
     };
@@ -946,8 +1804,6 @@
         generatedPngBlob = dataUrlToBlob(generatedPngDataUrl);
       }
       if (!generatedPngBlob) return;
-
-      // ใช้ Blob URL แทน Base64 ตรงๆ เพื่อให้ดาวน์โหลดได้เสถียรบนคอมพิวเตอร์และ Android Chrome
       const blobUrl = URL.createObjectURL(generatedPngBlob);
       const a = document.createElement("a");
       a.href = blobUrl;
@@ -973,7 +1829,6 @@
           });
         }
       } catch (err) {
-        // กรณีผู้ใช้กดยกเลิกหน้าต่างแชร์เอง ไม่ต้องแจ้ง Error
         if (err && err.name !== "AbortError") {
           alert("ไม่สามารถเปิดเมนูบันทึกได้ กรุณาแตะค้างที่รูปภาพด้านบนแล้วเลือก 'บันทึกรูปภาพ'");
         }
@@ -992,9 +1847,7 @@
       btnTxt.textContent = "กำลังสร้างรูปบัตร...";
 
       try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
         const expQrEl = document.getElementById("expQr");
         const qrCanvas = expQrEl.querySelector("canvas");
@@ -1008,11 +1861,7 @@
         let canvas;
         try {
           canvas = await html2canvas(stage, {
-            scale: 2,
-            useCORS: true,
-            allowTaint: false,
-            backgroundColor: "#e4f3e9",
-            logging: false
+            scale: 2, useCORS: true, allowTaint: false, backgroundColor: "#e4f3e9", logging: false
           });
           generatedPngDataUrl = canvas.toDataURL("image/png");
         } catch (taintErr) {
@@ -1022,10 +1871,7 @@
           expLogoImg.style.display = "none";
           expLogoFb.style.display = "inline";
           canvas = await html2canvas(stage, {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: "#e4f3e9",
-            logging: false
+            scale: 2, useCORS: true, backgroundColor: "#e4f3e9", logging: false
           });
           generatedPngDataUrl = canvas.toDataURL("image/png");
           expLogoImg.style.display = prevDisplay;
@@ -1052,17 +1898,14 @@
 
         const tipEl = document.getElementById("saveTipBanner");
         if (isMobile && canShareFile) {
-          // บนมือถือ (iPhone/LINE/Android) ที่รองรับ Share Sheet: ซ่อนปุ่มดาวน์โหลดที่ iOS/LINE บล็อก แล้วใช้ปุ่ม "บันทึกรูป / แชร์" เป็นปุ่มหลัก
           dlBtn.classList.add("hidden");
           shareBtn.classList.remove("hidden");
           tipEl.textContent = "กดปุ่ม 'บันทึกรูป / แชร์' แล้วเลือก 'บันทึกรูปภาพ' (หรือแตะค้างที่รูปด้านล่าง)";
         } else if (isMobile) {
-          // มือถือบางรุ่นที่ไม่รองรับ Share Sheet: ใช้ดาวน์โหลดผ่าน Blob + แนะนำแตะค้างที่รูป
           dlBtn.classList.remove("hidden");
           shareBtn.classList.add("hidden");
           tipEl.textContent = "แตะค้างที่รูปด้านล่าง แล้วเลือก 'บันทึกรูปภาพ' (หรือกดปุ่มดาวน์โหลด)";
         } else {
-          // บนคอมพิวเตอร์: ดาวน์โหลดไฟล์ .png ลงโฟลเดอร์ Downloads อัตโนมัติทันที
           dlBtn.classList.remove("hidden");
           shareBtn.classList.add("hidden");
           tipEl.textContent = "ดาวน์โหลดไฟล์รูปบัตร (.png) ลงเครื่องให้แล้ว สามารถเปิดดูหรือสั่งพิมพ์ได้ทันที";
@@ -1085,18 +1928,12 @@
 
     window.dismissDoneModal = function() {
       document.getElementById("doneBackdrop").classList.add("hidden");
-      if (currentCardDocId) {
-        localStorage.setItem(getAckKey(), "1");
-      }
+      if (currentCardDocId) localStorage.setItem(getAckKey(), "1");
     };
 
     function triggerDonePopupAndAlert() {
       document.getElementById("doneBackdrop").classList.remove("hidden");
-
-      if (navigator.vibrate) {
-        navigator.vibrate([250, 100, 250, 100, 250]);
-      }
-
+      if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 250]);
       if ("Notification" in window && Notification.permission === "granted") {
         try {
           new Notification("โรงพยาบาลกลาง - บันทึกข้อมูลสำเร็จ", {
@@ -1118,17 +1955,37 @@
       if (unsubscribeCard) { unsubscribeCard(); unsubscribeCard = null; }
       stopCounterListener();
       currentCardDocId = "";
+      currentVerifiedDob8 = "";
+      currentLineLookupId = "";
+      currentProfileData = null;
       latestUserData = null;
       latestDoneQueues = [];
       previousPadStatus = null;
-      localStorage.removeItem("klang_card_doc_id");
+      sessionStorage.removeItem("klang_card_session");
       document.getElementById("doneBackdrop").classList.add("hidden");
       document.getElementById("saveImgModal").classList.add("hidden");
-      document.getElementById("cardSection").classList.add("hidden");
-      document.getElementById("btnSignOutCard").classList.add("hidden");
-      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("profileModal").classList.add("hidden");
       document.getElementById("cardFlipper").classList.remove("is-flipped");
+      showMainSection("authSection");
     };
+
+    function updateLineAuthUI() {
+      const statusBox = document.getElementById("liffStatusBox");
+      const linkBtn = document.getElementById("btnStartLinkInline");
+      if (!liffUserId) {
+        linkBtn.classList.add("hidden");
+        return;
+      }
+      if (isLineLinkedActive) {
+        statusBox.className = "liff-badge";
+        statusBox.textContent = `เชื่อมต่อบัญชี LINE แล้ว (${liffDisplayName}) — กรุณากรอกวันเกิดเพื่อยืนยันตัวตน`;
+        linkBtn.classList.add("hidden");
+      } else {
+        statusBox.className = "liff-badge warn";
+        statusBox.textContent = `บัญชี LINE (${liffDisplayName}) ยังไม่ได้ผูกกับระบบ — ท่านสามารถผูกบัญชี หรือสลับไปแท็บ "ไม่ได้ผูก LINE"`;
+        linkBtn.classList.remove("hidden");
+      }
+    }
 
     async function loadPrograms() {
       try {
@@ -1142,35 +1999,74 @@
     async function initApp() {
       await loadPrograms();
 
-      const savedSession = localStorage.getItem("klang_card_doc_id");
-      if (savedSession) {
-        try {
-          const parsed = JSON.parse(savedSession);
-          if (parsed.docId && Date.now() - parsed.ts < 86400000) {
-            subscribeToCard(parsed.docId);
-          }
-        } catch (_) {}
-      }
-
       const statusBox = document.getElementById("liffStatusBox");
+      let restoredSession = null;
+      try {
+        const rawSess = sessionStorage.getItem("klang_card_session");
+        if (rawSess) restoredSession = JSON.parse(rawSess);
+      } catch (_) {}
+
       if (!LIFF_ID || LIFF_ID.startsWith("PUT_") || LIFF_ID.startsWith("*")) {
-        statusBox.textContent = "ยังไม่ได้ใส่ LIFF_ID — สามารถสลับไปแท็บ 'ไม่ได้ผูก LINE' เพื่อทดสอบได้ทันที";
+        statusBox.textContent = "ยังไม่ได้ใส่ LIFF_ID — สามารถใช้แท็บ 'ไม่ได้ผูก LINE' เพื่อทดสอบได้ทันที";
         switchAuthMode("web");
+        if (restoredSession && restoredSession.docId) {
+          subscribeToCard(restoredSession.docId);
+        }
         return;
       }
 
       try {
         await liff.init({ liffId: LIFF_ID });
         isInLineClient = liff.isInClient();
+
         if (liff.isLoggedIn()) {
           const profile = await liff.getProfile();
           liffUserId = profile.userId;
-          statusBox.textContent = `เชื่อมต่อบัญชี LINE แล้ว (${profile.displayName})`;
+          liffDisplayName = profile.displayName || "ผู้ใช้ LINE";
+
+          // เช็กสถานะผูกบัญชีจาก Firebase ทันที (< 0.2 วิ)
+          const lineLinkId = await sha256(liffUserId);
+          const linkSnap = await getDoc(doc(db, "line_links", lineLinkId));
+          isLineLinkedActive = linkSnap.exists() && String(linkSnap.data().status || "Active").trim() === "Active";
+
+          updateLineAuthUI();
+
+          // หากมีเซสชันเดิมในรอบการเปิดหน้าต่างนี้ (เช่น สลับแอปขณะรอคิว) ให้เปิดต่อได้เลย
+          if (restoredSession && restoredSession.docId) {
+            currentVerifiedDob8 = restoredSession.dob8 || "";
+            currentLineLookupId = restoredSession.lookupId || "";
+            const cSnap = await getDoc(doc(db, "checkup_cards", restoredSession.docId));
+            if (cSnap.exists()) {
+              subscribeToCard(restoredSession.docId);
+              return;
+            } else if (currentLineLookupId) {
+              const pSnap = await getDoc(doc(db, "line_profiles", currentLineLookupId));
+              if (pSnap.exists() && pSnap.data().status === "Active") {
+                currentProfileData = pSnap.data();
+                showUnverifiedScreen(currentProfileData);
+                return;
+              }
+            }
+          }
+
+          if (isLineLinkedActive) {
+            // เคยผูกแล้ว -> แสดงหน้ายืนยันตัวตนด้วยวันเกิด 8 หลัก
+            showMainSection("authSection");
+            switchAuthMode("line");
+          } else {
+            // ยังไม่เคยผูก -> เด้งป๊อปอัพชวนผูกบัญชีทันที
+            showMainSection("authSection");
+            switchAuthMode("web");
+            document.getElementById("linkPromptModal").classList.remove("hidden");
+          }
         } else if (isInLineClient) {
           liff.login();
         } else {
           statusBox.textContent = "เปิดผ่านเบราว์เซอร์ทั่วไป — กรุณาใช้แท็บ 'ไม่ได้ผูก LINE'";
           switchAuthMode("web");
+          if (restoredSession && restoredSession.docId) {
+            subscribeToCard(restoredSession.docId);
+          }
         }
       } catch (err) {
         statusBox.textContent = "ไม่สามารถเชื่อมต่อ LINE ได้ — กรุณาใช้แท็บ 'ไม่ได้ผูก LINE'";
@@ -1190,8 +2086,6 @@
       }
 
       try {
-        let cardDocId = "";
-
         if (authMode === "line") {
           const dob = cleanDigits(document.getElementById("dobLine").value);
           if (!liffUserId) throw new Error("ไม่พบบัญชี LINE กรุณาสลับไปใช้แท็บ 'ไม่ได้ผูก LINE'");
@@ -1199,25 +2093,55 @@
 
           const lineLookupId = await sha256(`${liffUserId}|${dob}`);
           const lookupSnap = await getDoc(doc(db, "card_lookup_line", lineLookupId));
-          if (!lookupSnap.exists()) {
-            throw new Error("ไม่พบข้อมูลการผูกบัญชี LINE หรือวันเกิดไม่ถูกต้อง (สามารถลองเข้าผ่านแท็บ 'ไม่ได้ผูก LINE' ได้)");
+          if (!lookupSnap.exists() || String(lookupSnap.data().status || "Active").trim() === "Cancel") {
+            throw new Error("ไม่พบข้อมูลการผูกบัญชี LINE หรือวันเกิดไม่ถูกต้อง (สามารถกดผูกบัญชีใหม่ หรือเข้าผ่านแท็บ 'ไม่ได้ผูก LINE' ได้)");
           }
-          cardDocId = lookupSnap.data().cardDocId;
+
+          const lookupData = lookupSnap.data();
+          const cardDocId = lookupData.cardDocId;
+
+          isLineLinkedActive = true;
+          currentVerifiedDob8 = dob;
+          currentLineLookupId = lineLookupId;
+
+          // โหลดข้อมูลส่วนตัวถ้ามี
+          try {
+            const pSnap = await getDoc(doc(db, "line_profiles", lineLookupId));
+            currentProfileData = (pSnap.exists() && pSnap.data().status !== "Cancel") ? pSnap.data() : null;
+          } catch (_) { currentProfileData = null; }
+
+          sessionStorage.setItem("klang_card_session", JSON.stringify({
+            docId: cardDocId, dob8: dob, lookupId: lineLookupId, isLine: true
+          }));
+
+          // เช็กว่ามีบัตรใน checkup_cards แล้วหรือยัง (ถ้า Admin เพิ่มรายชื่อให้แล้วจะเปิดบัตรให้อัตโนมัติทันที)
+          const cardSnap = await getDoc(doc(db, "checkup_cards", cardDocId));
+          if (cardSnap.exists()) {
+            subscribeToCard(cardDocId);
+          } else {
+            showUnverifiedScreen(currentProfileData);
+          }
         } else {
           const cid = cleanDigits(document.getElementById("cidWeb").value);
           const dob = cleanDigits(document.getElementById("dobWeb").value);
           if (cid.length !== 13) throw new Error("กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก");
           if (dob.length !== 8) throw new Error("กรุณากรอกวันเดือนปีเกิด พ.ศ. ให้ครบ 8 หลัก (เช่น 05012530)");
 
-          cardDocId = await sha256(`${cid}|${dob}`);
+          const cardDocId = await sha256(`${cid}|${dob}`);
           const checkSnap = await getDoc(doc(db, "checkup_cards", cardDocId));
           if (!checkSnap.exists()) {
             throw new Error("ไม่พบข้อมูลบุคลากร หรือเลขบัตรประชาชน/วันเกิดไม่ถูกต้อง");
           }
-        }
 
-        localStorage.setItem("klang_card_doc_id", JSON.stringify({ docId: cardDocId, ts: Date.now() }));
-        subscribeToCard(cardDocId);
+          currentVerifiedDob8 = "";
+          currentLineLookupId = "";
+          currentProfileData = null;
+
+          sessionStorage.setItem("klang_card_session", JSON.stringify({
+            docId: cardDocId, dob8: "", lookupId: "", isLine: false
+          }));
+          subscribeToCard(cardDocId);
+        }
       } catch (e) {
         errEl.textContent = e.message;
         errEl.classList.remove("hidden");
@@ -1251,7 +2175,11 @@
 
       unsubscribeCard = onSnapshot(doc(db, "checkup_cards", cardDocId), (snap) => {
         if (!snap.exists()) {
-          logoutCard();
+          if (currentProfileData) {
+            showUnverifiedScreen(currentProfileData);
+          } else {
+            logoutCard();
+          }
           return;
         }
         const data = snap.data();
@@ -1274,9 +2202,7 @@
         }
         previousPadStatus = padSt;
 
-        document.getElementById("authSection").classList.add("hidden");
-        document.getElementById("cardSection").classList.remove("hidden");
-        document.getElementById("btnSignOutCard").classList.remove("hidden");
+        showMainSection("cardSection");
         renderCardData(cardDocId, data);
       });
     }
@@ -1389,7 +2315,7 @@
         ? "⚠️ งดน้ำ-อาหาร 8–12 ชม. ก่อนเจาะเลือด"
         : "✅ ไม่ต้องงดน้ำ-อาหาร ก่อนเจาะเลือด";
 
-      // อัปเดตหน้าบัตรบนหน้าจอ
+      // อัปเดตหน้าบัตรบนหน้าจอ (แสดงข้อมูลล็อกตามฐาน Database_Master เท่านั้น)
       document.getElementById("frontShortCode").textContent = shortCode;
       document.getElementById("backShortCode").textContent = shortCode;
       document.getElementById("frontProgLine1").textContent = line1;
