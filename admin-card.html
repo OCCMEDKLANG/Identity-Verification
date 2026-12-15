@@ -479,7 +479,7 @@
     // ======= 3. วางลิงก์ GAS Web App (จากชีท Checkup_2570) ตรงนี้ =======
     const GAS_CHECKIN_WEBHOOK = "https://script.google.com/macros/s/AKfycbyQglzYtAQeH9J9IIsLiAyqmaeVJc3NZ5rO4ltZANZO17FGelTeLM3BSfQy9CMO3oPN/exec";
     // =========================================================================
-    
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -938,8 +938,19 @@
           staffCount++;
 
           if (lineId) {
+            const nowIso = new Date().toISOString();
+            const lineLinkId = await sha256(lineId);
             const lineLookupId = await sha256(`${lineId}|${dob}`);
-            ops.push({ col: "card_lookup_line", id: lineLookupId, data: { cardDocId } });
+            ops.push({
+              col: "line_links",
+              id: lineLinkId,
+              data: { status: "Active", verifyStatus: "ยืนยันแล้ว", updatedAt: nowIso }
+            });
+            ops.push({
+              col: "card_lookup_line",
+              id: lineLookupId,
+              data: { cardDocId, status: "Active", verifyStatus: "ยืนยันแล้ว", updatedAt: nowIso }
+            });
             lineLinkCount++;
           }
         }
